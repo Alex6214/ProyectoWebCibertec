@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración naturaleza">
+  <rect width="400" height="260" fill="#d6e8e2"/>
+  <circle cx="318" cy="62" r="26" fill="#e8a65a"/>
+  <path d="M0 260 L90 150 L190 260 Z" fill="#5f9e86"/>
+  <path d="M240 260 L320 130 L400 220 L400 260 Z" fill="#3d7a5a"/>
+  <path d="M200 66 L310 260 H90 Z" fill="#1f5a5e"/>
+  <path d="M201 72 C186 116 220 146 198 186 C186 211 210 232 196 260" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M0 244 Q100 228 200 244 T400 240 V260 H0 Z" fill="#2e6b4f"/>
+</svg>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detalle de tu reserva en AdrenaLima.">
+  <title>Detalle de reserva · AdrenaLima</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Estilos del proyecto -->
+  <link href="../css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../images/logo.svg" alt="" width="30" height="30">
+          <span>Adrena<span class="brand-lima">Lima</span></span>
+        </a>
+
+        <!-- Menú móvil sin JavaScript: el checkbox controla el despliegue vía CSS -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+        <div class="navbar-actions d-flex align-items-center gap-2 order-lg-last ms-lg-3">
+          <a class="btn btn-terracota btn-sm" href="reservar.html">Reservar ahora</a>
+          <label for="menu-toggle" class="navbar-toggler d-lg-none mb-0" title="Menú">
+            <i class="bi bi-list"></i>
+          </label>
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-end">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="excursiones.html">Excursiones</a></li>
+            <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes turísticos</a></li>
+            <li class="nav-item"><a class="nav-link active" href="mis-reservas.html" aria-current="page">Mis reservas</a></li>
+            <li class="nav-item"><a class="nav-link nav-cuenta" href="../index.html">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item"><a href="mis-reservas.html">Mis reservas</a></li><li class="breadcrumb-item active" aria-current="page">AL-2611-0042</li></ol></nav>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
+          <div>
+            <small class="text-muted-al">Código AL-2611-0042 · Reservado el 09/11/2026</small>
+            <h1 class="mt-1">Canotaje en el río Cañete</h1>
+            <div class="d-flex gap-1"><span class="chip bg-white">Agua</span><span class="chip chip-moderada">●● Moderada</span></div>
+          </div>
+          <span class="chip chip-confirmada fs-6 px-3 py-2"><i class="bi bi-check2"></i> Confirmada</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <article class="al-panel p-3 mb-4">
+              <h2 class="h6 mb-3">Datos de la reserva</h2>
+              <dl class="row small mb-0">
+                <div class="col-6 col-md-4 mb-2"><dt class="fw-normal text-muted-al">Fecha</dt><dd class="fw-semibold mb-0">Sábado 21/11/2026</dd></div>
+                <div class="col-6 col-md-4 mb-2"><dt class="fw-normal text-muted-al">Salida</dt><dd class="fw-semibold mb-0">6:00 a. m.</dd></div>
+                <div class="col-6 col-md-4 mb-2"><dt class="fw-normal text-muted-al">Duración</dt><dd class="fw-semibold mb-0">12 h aprox.</dd></div>
+                <div class="col-6 col-md-4"><dt class="fw-normal text-muted-al">Personas</dt><dd class="fw-semibold mb-0">2</dd></div>
+                <div class="col-6 col-md-4"><dt class="fw-normal text-muted-al">Precio por persona</dt><dd class="fw-semibold mb-0">S/ 189</dd></div>
+                <div class="col-6 col-md-4"><dt class="fw-normal text-muted-al">Total</dt><dd class="fw-semibold mb-0">S/ 378</dd></div>
+              </dl>
+            </article>
+
+            
+            <h2 class="h5 mb-3">Punto de encuentro</h2>
+            <div class="al-panel overflow-hidden mb-4">
+              <div class="row g-0">
+                <div class="col-md-6 mapa"><img src="../images/mapa.svg" alt="Mapa del punto de encuentro en Miraflores"></div>
+                <div class="col-md-6 p-3">
+                  <p class="fw-semibold mb-1"><i class="bi bi-geo-alt-fill text-terracota"></i> Av. José Larco 101, Miraflores</p>
+                  <p class="small text-muted-al">Frente al Parque Kennedy. Llega a las 5:45 a. m.; salimos puntual a las 6:00 a. m.</p>
+                  <a href="#" class="link-arrow">Ver en el mapa <i class="bi bi-arrow-right"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <article class="al-panel p-3 mb-4">
+              <h2 class="h6 mb-3">Estado de la reserva</h2>
+              <ol class="linea-tiempo">
+                <li class="hecho"><span class="punto"><i class="bi bi-check"></i></span><div><strong>Reserva creada</strong><small>09/11/2026 · 10:24 a. m.</small></div></li>
+                <li class="hecho"><span class="punto"><i class="bi bi-check"></i></span><div><strong>Reserva confirmada</strong><small>09/11/2026 · 10:25 a. m.</small></div></li>
+                <li class="actual"><span class="punto"><i class="bi bi-circle-fill"></i></span><div><strong>Salida confirmada</strong><small>Se confirma el 20/11/2026 según el clima</small></div></li>
+                <li><span class="punto"></span><div><strong>Excursión realizada</strong><small>21/11/2026</small></div></li>
+              </ol>
+            </article>
+
+            <article class="al-panel p-3">
+              <h2 class="h6 mb-2">Qué llevar</h2>
+              <ul class="lista-check row mb-0">
+                <li class="col-sm-6">Ropa de cambio y toalla</li>
+                <li class="col-sm-6">Bloqueador y gorra</li>
+                <li class="col-sm-6">Sandalias con tira</li>
+                <li class="col-sm-6">Documento de identidad</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-lg-4">
+            <aside class="al-panel p-3 mb-3">
+              <h2 class="h6 mb-1">Titular</h2>
+              <p class="fw-semibold small mb-0">María Pérez Quispe</p>
+              <p class="small text-muted-al mb-0">maria.perez@correo.com · +51 987 654 321</p>
+            </aside>
+            <aside class="al-panel p-3 mb-3">
+              <h2 class="h6 mb-3">Acciones</h2>
+              <div class="d-grid gap-2">
+                <a href="#" class="btn btn-petroleo btn-sm"><i class="bi bi-download"></i> Descargar comprobante (PDF)</a>
+                <a href="#" class="btn btn-outline-petroleo btn-sm"><i class="bi bi-calendar-plus"></i> Agregar a mi calendario</a>
+                <a href="#" class="btn btn-link btn-sm text-danger fw-semibold"><i class="bi bi-x-lg"></i> Cancelar reserva</a>
+              </div>
+              <p class="small-xs text-muted-al text-center mb-0 mt-1">Puedes cancelar sin costo hasta 48 h antes de la salida.</p>
+            </aside>
+            <aside class="al-panel p-3 bg-menta-claro">
+              <h2 class="h6 mb-1">¿Necesitas ayuda?</h2>
+              <p class="small mb-0">Escríbenos a <a href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a> o al +51 900 000 000 con tu código de reserva.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand mb-3" href="../index.html">
+            <img src="../images/logo.svg" alt="" width="30" height="30">
+            <span>Adrena<span class="brand-lima">Lima</span></span>
+          </a>
+          <p class="lema mb-2">Aventura de un día, cerca de casa</p>
+          <p class="mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+          <h2>Explora</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="excursiones.html">Excursiones</a></li>
+            <li><a href="paquetes.html">Paquetes turísticos</a></li>
+            <li><a href="reservar.html">Reservar</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Tu cuenta</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="login.html#registro">Crear cuenta</a></li>
+            <li><a href="mis-reservas.html">Mis reservas</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h2>Contacto</h2>
+          <ul class="list-unstyled">
+            <li><a href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a></li>
+            <li><a href="tel:+51900000000">+51 900 000 000</a></li>
+            <li>Lima, Perú</li>
+          </ul>
+          <div class="redes d-flex gap-2">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 AdrenaLima · Proyecto académico. Precios, fechas, cupos y contactos son datos de muestra.</p>
+        <p class="mb-0">Diseñado por <a href="#">Jimmy Lucero Vasquez</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
