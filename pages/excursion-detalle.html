@@ -3,323 +3,392 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Detalle de la excursión de canotaje en el río Cañete.">
+  <meta name="description" content="Canotaje en el río Cañete, Lunahuaná: duración, requisitos, punto de encuentro y precio.">
   <title>Canotaje en el río Cañete · AdrenaLima</title>
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
 
-  <!-- Fuentes -->
+  <!-- Poppins para títulos; el texto usa la fuente del sistema (guía visual) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 + Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap e íconos en archivos locales (carpeta css) -->
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Estilos del proyecto -->
+  <!-- Colores de la guía: va al final para sobrescribir a Bootstrap -->
   <link href="../css/styles.css" rel="stylesheet">
 </head>
 <body>
-  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+  <a class="visually-hidden-focusable" href="#mainContenido">Saltar al contenido</a>
 
-  <header class="site-header">
-    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+  <header class="bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg bg-dark py-3" data-bs-theme="dark" aria-label="Navegación principal">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
-          <img src="../images/logo.svg" alt="" width="30" height="30">
-          <span>Adrena<span class="brand-lima">Lima</span></span>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <img src="../images/logo.svg" alt="" width="32" height="32">
+          <span>Adrena<span class="text-warning">Lima</span></span>
         </a>
-
-        <!-- Menú móvil sin JavaScript: el checkbox controla el despliegue vía CSS -->
-        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
-        <div class="navbar-actions d-flex align-items-center gap-2 order-lg-last ms-lg-3">
-          <a class="btn btn-terracota btn-sm" href="reservar.html">Reservar ahora</a>
-          <label for="menu-toggle" class="navbar-toggler d-lg-none mb-0" title="Menú">
-            <i class="bi bi-list"></i>
-          </label>
+        <!-- En contorno: la acción terracota de esta pantalla está en la página -->
+        <div class="d-flex align-items-center gap-2 order-lg-last ms-lg-3">
+          <a class="btn btn-outline-light btn-sm" href="reservar.html">Reservar ahora</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#divMenuPrincipal" aria-controls="divMenuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
         </div>
-
-        <div class="collapse navbar-collapse justify-content-end">
+        <div class="collapse navbar-collapse justify-content-end" id="divMenuPrincipal">
           <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link active" href="excursiones.html" aria-current="page">Excursiones</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="excursiones.html">Excursiones</a></li>
             <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes turísticos</a></li>
-            <li class="nav-item"><a class="nav-link nav-cuenta" href="login.html">Iniciar sesión</a></li>
+            <li class="nav-item"><a class="nav-link link-warning" href="login.html">Iniciar sesión</a></li>
           </ul>
         </div>
       </div>
     </nav>
+
+    <div class="container py-4">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="excursiones.html">Excursiones</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Canotaje en el río Cañete</li>
+        </ol>
+      </nav>
+      <p class="d-flex gap-1 mb-2"><span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Agua</span> <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">●● Moderada</span></p>
+      <h1 class="h2 mb-1">Canotaje en el río Cañete</h1>
+      <p class="small text-body-secondary mb-0"><i class="bi bi-geo-alt" aria-hidden="true"></i> Lunahuaná, Cañete · Lima provincias · Salida desde Miraflores</p>
+    </div>
   </header>
 
-  <main id="contenido">
+  <main class="container py-5" id="mainContenido">
 
-    <div class="container pt-4">
-      <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item"><a href="excursiones.html">Excursiones</a></li><li class="breadcrumb-item active" aria-current="page">Canotaje en el río Cañete</li></ol></nav>
-      <div class="d-flex gap-1 mb-2"><span class="chip">Agua</span><span class="chip chip-moderada">●● Moderada</span></div>
-      <h1 class="mb-1">Canotaje en el río Cañete</h1>
-      <p class="small text-muted-al mb-4"><i class="bi bi-geo-alt"></i> Lunahuaná, Cañete · Lima provincias · Salida desde Miraflores</p>
-      
-        <div class="galeria mb-4">
-          <figure><img src="../images/agua.svg" alt="Canotaje en el río Cañete"></figure>
-          <figure><img src="../images/agua.svg" alt="" loading="lazy"></figure><figure><img src="../images/naturaleza.svg" alt="" loading="lazy"></figure><figure><img src="../images/agua.svg" alt="" loading="lazy"></figure>
-          <figure><img src="../images/tierra.svg" alt=""><a href="#" class="ver-mas"><i class="bi bi-images me-2"></i> Ver las 8 fotos</a></figure>
-        </div>
-
-      <div class="row g-4 pb-5">
-        <div class="col-lg-8">
-          <div class="row g-2 mb-4">
-              <div class="col-6 col-md-4"><div class="dato-clave"><i class="bi bi-clock"></i><div><small>Duración</small><strong>Día completo · 12 h</strong></div></div></div>
-              <div class="col-6 col-md-4"><div class="dato-clave"><i class="bi bi-calendar3"></i><div><small>Salida</small><strong>6:00 a. m. desde Miraflores</strong></div></div></div>
-              <div class="col-6 col-md-4"><div class="dato-clave"><i class="bi bi-speedometer2"></i><div><small>Dificultad</small><strong>●● Moderada</strong></div></div></div>
-              <div class="col-6 col-md-4"><div class="dato-clave"><i class="bi bi-people"></i><div><small>Cupos</small><strong>8 disponibles</strong></div></div></div>
-              <div class="col-6 col-md-4"><div class="dato-clave"><i class="bi bi-person"></i><div><small>Edad mínima</small><strong>12 años</strong></div></div></div>
-              <div class="col-6 col-md-4"><div class="dato-clave"><i class="bi bi-shield-check"></i><div><small>Grupo</small><strong>Hasta 16 personas</strong></div></div></div>
-            </div>
-
-          <!-- Acordeones nativos: abiertos en escritorio, plegables en móvil -->
-          <div class="acordeon">
-            <details open>
-              <summary>Sobre la excursión</summary>
-              <div class="contenido">
-                <p class="mb-0">Recorre en balsa los rápidos del río Cañete con un guía certificado. Antes de entrar al agua recibes una charla de seguridad y todo el equipo. El tramo tiene rápidos de clase II y III: ideal si es tu primera vez y quieres algo de emoción.</p>
-              </div>
-            </details>
-            <details open>
-              <summary>Qué incluye</summary>
-              <div class="contenido">
-            <div class="row">
-              <div class="col-sm-6">
-                <p class="small fw-semibold mb-1">Incluye</p>
-                <ul class="lista-check">
-                  <li>Transporte ida y vuelta desde Miraflores</li>
-                  <li>Guía certificado y charla de seguridad</li>
-                  <li>Equipo: chaleco, casco y remo</li>
-                  <li>Seguro de accidentes</li>
-                  <li>Almuerzo campestre</li>
-                </ul>
-              </div>
-              <div class="col-sm-6">
-                <p class="small fw-semibold mb-1">No incluye</p>
-                <ul class="lista-check lista-no">
-                  <li>Bebidas adicionales</li>
-                  <li>Fotos y video del recorrido (S/ 30)</li>
-                </ul>
-              </div>
-            </div></div>
-            </details>
-          </div>
-          
-            <h2 class="h5 mt-4 mb-3">Punto de encuentro</h2>
-            <div class="al-panel overflow-hidden mb-4">
-              <div class="row g-0">
-                <div class="col-md-6 mapa"><img src="../images/mapa.svg" alt="Mapa del punto de encuentro en Miraflores"></div>
-                <div class="col-md-6 p-3">
-                  <p class="fw-semibold mb-1"><i class="bi bi-geo-alt-fill text-terracota"></i> Av. José Larco 101, Miraflores</p>
-                  <p class="small text-muted-al">Frente al Parque Kennedy. Llega a las 5:45 a. m.; salimos puntual a las 6:00 a. m.</p>
-                  <a href="#" class="link-arrow">Ver en el mapa <i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div>
-          
-            <h2 class="h5 mb-3">Requisitos</h2>
-            <ul class="lista-check">
-              <li>Necesitas saber nadar. Te prestamos el chaleco.</li>
-              <li>Edad mínima: 12 años. Menores de 18 van con un adulto.</li>
-              <li>No se recomienda a gestantes ni a personas con lesiones de columna.</li>
-              <li>Lleva ropa de cambio, bloqueador y sandalias con tira.</li>
-            </ul>
-            <div class="alerta-info"><i class="bi bi-cloud-sun me-1"></i> <strong>Revisa el clima.</strong> Confirmamos la salida el día anterior.</div>
-        </div>
-
-        <div class="col-lg-4 d-none d-lg-block">
-            <aside class="al-panel p-4 reserva-box">
-              <small class="text-muted-al">Desde</small>
-              <p class="mb-3"><span class="fs-4 fw-bold text-petroleo">S/ 189</span> <small class="text-muted-al">por persona</small></p>
-              
-              <form action="reservar.html">
-                <div class="mb-3">
-                  <label for="fecha" class="form-label">Fecha</label>
-                  <input type="date" id="fecha" class="form-control" value="2026-11-21">
-                  <div class="form-text">Elige una fecha desde mañana.</div>
-                </div>
-                <div class="mb-3">
-                  <label for="personas" class="form-label">Personas</label>
-                  <div class="input-group contador">
-                    <button class="btn btn-outline-secondary" type="button" aria-label="Quitar una persona">−</button>
-                    <input type="number" id="personas" class="form-control" value="2" min="1" max="8">
-                    <button class="btn btn-outline-secondary" type="button" aria-label="Agregar una persona">+</button>
-                  </div>
-                  <div class="form-text">Quedan 8 cupos para esa fecha.</div>
-                </div>
-                <hr>
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <span class="fw-semibold">Total estimado</span>
-                  <span class="total">S/ 378</span>
-                </div>
-                <div class="d-grid"><button type="submit" class="btn btn-terracota">Reservar ahora</button></div>
-                <p class="small-xs text-muted-al text-center mt-2">Aún no pagas nada. Revisas y confirmas en el siguiente paso.</p>
-              </form>
-              <ul class="list-unstyled small text-muted-al mb-0">
-                <li><i class="bi bi-shield-check"></i> Seguro de accidentes incluido</li>
-                <li><i class="bi bi-calendar-event"></i> Cambia la fecha hasta 48 h antes</li>
-              </ul>
-            </aside>
-        </div>
-      </div>
-    </div>
-
-    <!-- También te puede gustar -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
-          <h2 class="section-title mb-0">También te puede gustar</h2>
-          <a href="excursiones.html" class="link-arrow">Ver todas <i class="bi bi-arrow-right"></i></a>
-        </div>
-        <div class="row g-3">
-          <div class="col-sm-6 col-lg-3">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/aire.svg" alt="" loading="lazy">
-                <span class="card-tag">Aire</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Tirolesa y puente colgante</h3>
-                <p class="card-meta mb-2"><i class="bi bi-geo-alt"></i> Lunahuaná · Lima provincias</p>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 10 h</span>
-                  <span class="chip chip-moderada">●● Moderada</span>
-                  <span class="chip"><i class="bi bi-people"></i> Cupos: 9</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Desde</small><strong>S/ 175</strong> <small>por persona</small></div>
-                  <a href="excursion-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/agua.svg" alt="" loading="lazy">
-                <span class="card-tag">Agua</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Surf para principiantes en Punta Hermosa</h3>
-                <p class="card-meta mb-2"><i class="bi bi-geo-alt"></i> Punta Hermosa · Lima Metropolitana</p>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 3 h</span>
-                  <span class="chip chip-facil">● Fácil</span>
-                  <span class="chip"><i class="bi bi-people"></i> Cupos: 10</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Desde</small><strong>S/ 120</strong> <small>por persona</small></div>
-                  <a href="excursion-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/aire.svg" alt="" loading="lazy">
-                <span class="card-tag">Aire</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Parapente en la Costa Verde</h3>
-                <p class="card-meta mb-2"><i class="bi bi-geo-alt"></i> Miraflores · Lima Metropolitana</p>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 3 h</span>
-                  <span class="chip chip-facil">● Fácil</span>
-                  <span class="chip"><i class="bi bi-people"></i> Cupos: 6</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Desde</small><strong>S/ 250</strong> <small>por persona</small></div>
-                  <a href="excursion-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/naturaleza.svg" alt="" loading="lazy">
-                <span class="card-tag">Naturaleza</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Trekking en las Lomas de Lúcumo</h3>
-                <p class="card-meta mb-2"><i class="bi bi-geo-alt"></i> Pachacámac · Lima Metropolitana</p>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 5 h</span>
-                  <span class="chip chip-facil">● Fácil</span>
-                  <span class="chip"><i class="bi bi-people"></i> Cupos: 12</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Desde</small><strong>S/ 79</strong> <small>por persona</small></div>
-                  <a href="excursion-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
+    <section class="row g-2 mb-5" aria-label="Galería de fotos">
+      <figure class="col-md-6 mb-0">
+        <img src="../images/agua.svg" class="img-fluid rounded-3 w-100" alt="Canotaje en el río Cañete">
+      </figure>
+      <div class="col-md-6 d-none d-md-block">
+        <div class="row g-2">
+          <figure class="col-6 position-relative mb-0">
+            <img src="../images/agua.svg" class="img-fluid rounded-3 w-100" alt="" loading="lazy">
+          </figure>
+          <figure class="col-6 position-relative mb-0">
+            <img src="../images/naturaleza.svg" class="img-fluid rounded-3 w-100" alt="" loading="lazy">
+          </figure>
+          <figure class="col-6 position-relative mb-0">
+            <img src="../images/agua.svg" class="img-fluid rounded-3 w-100" alt="" loading="lazy">
+          </figure>
+          <figure class="col-6 position-relative mb-0">
+            <img src="../images/tierra.svg" class="img-fluid rounded-3 w-100" alt="" loading="lazy">
+            <a href="#" class="btn btn-light btn-sm position-absolute bottom-0 end-0 m-2"><i class="bi bi-images" aria-hidden="true"></i> Ver las 8 fotos</a>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Barra fija inferior (solo móvil) -->
-    <div class="barra-reserva-movil d-lg-none">
-      <div class="container d-flex justify-content-between align-items-center">
-        <div><small class="d-block text-muted-al small-xs">Desde</small><strong class="fs-5 text-petroleo">S/ 189</strong> <small class="text-muted-al">por persona</small></div>
-        <a href="reservar.html" class="btn btn-terracota px-4">Reservar ahora</a>
+    <section class="row g-4 mb-5" aria-label="Información y reserva">
+      <article class="col-lg-8" aria-label="Información de la excursión">
+        <ul class="row row-cols-2 row-cols-md-3 g-2 list-unstyled mb-4" aria-label="Datos clave">
+          <li class="col">
+            <p class="d-flex gap-2 bg-body-tertiary rounded-3 p-3 h-100 mb-0">
+              <i class="bi bi-clock text-primary" aria-hidden="true"></i>
+              <span><small class="d-block text-body-secondary">Duración</small><strong class="small">Día completo · 12 h</strong></span>
+            </p>
+          </li>
+          <li class="col">
+            <p class="d-flex gap-2 bg-body-tertiary rounded-3 p-3 h-100 mb-0">
+              <i class="bi bi-calendar3 text-primary" aria-hidden="true"></i>
+              <span><small class="d-block text-body-secondary">Salida</small><strong class="small">6:00 a. m. desde Miraflores</strong></span>
+            </p>
+          </li>
+          <li class="col">
+            <p class="d-flex gap-2 bg-body-tertiary rounded-3 p-3 h-100 mb-0">
+              <i class="bi bi-speedometer2 text-primary" aria-hidden="true"></i>
+              <span><small class="d-block text-body-secondary">Dificultad</small><strong class="small">●● Moderada</strong></span>
+            </p>
+          </li>
+          <li class="col">
+            <p class="d-flex gap-2 bg-body-tertiary rounded-3 p-3 h-100 mb-0">
+              <i class="bi bi-people text-primary" aria-hidden="true"></i>
+              <span><small class="d-block text-body-secondary">Cupos</small><strong class="small">8 disponibles</strong></span>
+            </p>
+          </li>
+          <li class="col">
+            <p class="d-flex gap-2 bg-body-tertiary rounded-3 p-3 h-100 mb-0">
+              <i class="bi bi-person text-primary" aria-hidden="true"></i>
+              <span><small class="d-block text-body-secondary">Edad mínima</small><strong class="small">12 años</strong></span>
+            </p>
+          </li>
+          <li class="col">
+            <p class="d-flex gap-2 bg-body-tertiary rounded-3 p-3 h-100 mb-0">
+              <i class="bi bi-shield-check text-primary" aria-hidden="true"></i>
+              <span><small class="d-block text-body-secondary">Grupo</small><strong class="small">Hasta 16 personas</strong></span>
+            </p>
+          </li>
+        </ul>
+
+        <!-- Acordeón de Bootstrap: ambos paneles abiertos para no esconder información -->
+        <div class="accordion mb-4" id="divAcordeonExcursion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#divSobreExcursion" aria-expanded="true" aria-controls="divSobreExcursion">Sobre la excursión</button>
+            </h2>
+            <div class="accordion-collapse collapse show" id="divSobreExcursion">
+              <p class="accordion-body mb-0">Recorre en balsa los rápidos del río Cañete con un guía certificado. Antes de entrar al agua recibes una charla de seguridad y todo el equipo. El tramo tiene rápidos de clase II y III: ideal si es tu primera vez y quieres algo de emoción.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#divQueIncluye" aria-expanded="true" aria-controls="divQueIncluye">Qué incluye</button>
+            </h2>
+            <div class="accordion-collapse collapse show" id="divQueIncluye">
+              <div class="accordion-body row">
+                <section class="col-sm-6" aria-labelledby="h3Incluye">
+                  <h3 class="h6" id="h3Incluye">Incluye</h3>
+                  <ul class="list-unstyled small">
+                    <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Transporte ida y vuelta desde Miraflores</li>
+                    <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Guía certificado y charla de seguridad</li>
+                    <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Equipo: chaleco, casco y remo</li>
+                    <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Seguro de accidentes</li>
+                    <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Almuerzo campestre</li>
+                  </ul>
+                </section>
+                <section class="col-sm-6" aria-labelledby="h3NoIncluye">
+                  <h3 class="h6" id="h3NoIncluye">No incluye</h3>
+                  <ul class="list-unstyled small mb-0">
+                    <li class="mb-1"><i class="bi bi-x-lg text-body-secondary" aria-hidden="true"></i> Bebidas adicionales</li>
+                    <li class="mb-1"><i class="bi bi-x-lg text-body-secondary" aria-hidden="true"></i> Fotos y video del recorrido (S/ 30)</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="mb-4" aria-labelledby="h2PuntoEncuentro">
+          <h2 class="h5 mb-3" id="h2PuntoEncuentro">Punto de encuentro</h2>
+          <article class="card shadow-sm overflow-hidden">
+            <div class="row g-0">
+              <figure class="col-md-6 mb-0">
+                <img src="../images/mapa.svg" class="img-fluid w-100 h-100 object-fit-cover" alt="Mapa del punto de encuentro en Miraflores">
+              </figure>
+              <div class="col-md-6">
+                <div class="card-body">
+                  <p class="fw-semibold mb-1"><i class="bi bi-geo-alt-fill text-primary" aria-hidden="true"></i> Av. José Larco 101, Miraflores</p>
+                  <p class="small text-body-secondary">Frente al Parque Kennedy. Llega a las 5:45 a. m.; salimos puntual a las 6:00 a. m.</p>
+                  <a href="#" class="small fw-semibold">Ver en el mapa <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section aria-labelledby="h2Requisitos">
+          <h2 class="h5 mb-3" id="h2Requisitos">Requisitos</h2>
+          <ul class="list-unstyled small mb-3">
+            <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Necesitas saber nadar. Te prestamos el chaleco.</li>
+            <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Edad mínima: 12 años. Menores de 18 van con un adulto.</li>
+            <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> No se recomienda a gestantes ni a personas con lesiones de columna.</li>
+            <li class="mb-1"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Lleva ropa de cambio, bloqueador y sandalias con tira.</li>
+          </ul>
+          <p class="alert alert-warning small mb-0"><i class="bi bi-cloud-sun" aria-hidden="true"></i> <strong>Revisa el clima.</strong> Confirmamos la salida el día anterior.</p>
+        </section>
+      </article>
+
+      <!-- En móvil se oculta: la barra inferior cumple esa función -->
+      <div class="col-lg-4 d-none d-lg-block">
+        <aside class="card shadow-sm sticky-lg-top" aria-labelledby="h2FichaReserva">
+          <div class="card-body p-4">
+            <h2 class="visually-hidden" id="h2FichaReserva">Reserva esta actividad</h2>
+            <p class="mb-3"><small class="d-block text-body-secondary">Desde</small><strong class="fs-4 text-primary">S/ 189</strong> <small class="text-body-secondary">por persona</small></p>
+
+            <form id="formFicha" action="reservar.html">
+              <div class="form-floating mb-1">
+                <input type="date" class="form-control" id="inputFecha" value="2026-11-21">
+                <label for="inputFecha">Fecha</label>
+              </div>
+              <p class="form-text mt-0 mb-3">Elige una fecha desde mañana.</p>
+
+              <label class="form-label small fw-semibold" for="inputPersonas">Personas</label>
+              <div class="input-group mb-1">
+                <button class="btn btn-outline-secondary" type="button" id="buttonQuitarPersona" aria-label="Quitar una persona"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                <input type="number" class="form-control text-center" id="inputPersonas" value="2" min="1" max="8">
+                <button class="btn btn-outline-secondary" type="button" id="buttonAgregarPersona" aria-label="Agregar una persona"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+              </div>
+              <p class="form-text mt-0 mb-3">Quedan 8 cupos para esa fecha.</p>
+
+              <hr>
+              <p class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fw-semibold">Total estimado</span>
+                <strong class="fs-4 text-primary" id="resultadoTotal">S/ 378</strong>
+              </p>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-terracota btn-lg" id="buttonReservar">Reservar ahora</button>
+              </div>
+              <p class="small text-body-secondary text-center mt-2">Aún no pagas nada. Revisas y confirmas en el siguiente paso.</p>
+            </form>
+            <ul class="list-unstyled small text-body-secondary mb-0">
+              <li><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro de accidentes incluido</li>
+              <li><i class="bi bi-calendar-event" aria-hidden="true"></i> Cambia la fecha hasta 48 h antes</li>
+            </ul>
+          </div>
+        </aside>
       </div>
-    </div>
+    </section>
+
+    <section class="bg-body-tertiary rounded-3 p-4 p-lg-5" aria-labelledby="h2Relacionadas">
+      <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+        <h2 class="h3 mb-0" id="h2Relacionadas">También te puede gustar</h2>
+        <a href="excursiones.html" class="small fw-semibold text-nowrap">Ver todas <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/aire.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-light position-absolute top-0 start-0 m-2">Aire</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Tirolesa y puente colgante</h3>
+              <p class="card-text small text-body-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> Lunahuaná · Lima provincias</p>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 10 h</span>
+                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">●● Moderada</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-people" aria-hidden="true"></i> Cupos: 9</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Desde</small><strong class="fs-5 text-primary">S/ 175</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="excursion-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/agua.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-light position-absolute top-0 start-0 m-2">Agua</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Surf para principiantes en Punta Hermosa</h3>
+              <p class="card-text small text-body-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> Punta Hermosa · Lima Metropolitana</p>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 3 h</span>
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">● Fácil</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-people" aria-hidden="true"></i> Cupos: 10</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Desde</small><strong class="fs-5 text-primary">S/ 120</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="excursion-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/aire.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-light position-absolute top-0 start-0 m-2">Aire</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Parapente en la Costa Verde</h3>
+              <p class="card-text small text-body-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> Miraflores · Lima Metropolitana</p>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 3 h</span>
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">● Fácil</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-people" aria-hidden="true"></i> Cupos: 6</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Desde</small><strong class="fs-5 text-primary">S/ 250</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="excursion-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/naturaleza.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-light position-absolute top-0 start-0 m-2">Naturaleza</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Trekking en las Lomas de Lúcumo</h3>
+              <p class="card-text small text-body-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> Pachacámac · Lima Metropolitana</p>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 5 h</span>
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">● Fácil</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-people" aria-hidden="true"></i> Cupos: 12</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Desde</small><strong class="fs-5 text-primary">S/ 79</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="excursion-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <footer class="site-footer">
+  <!-- Barra fija inferior solo en móvil (sticky-bottom de Bootstrap) -->
+  <aside class="sticky-bottom bg-body border-top shadow-sm py-2 d-lg-none" aria-label="Reservar desde el móvil">
+    <div class="container d-flex justify-content-between align-items-center">
+      <p class="mb-0"><small class="d-block text-body-secondary">Desde</small><strong class="fs-5 text-primary">S/ 189</strong> <small class="text-body-secondary">por persona</small></p>
+      <a href="reservar.html" class="btn btn-terracota px-4">Reservar ahora</a>
+    </div>
+  </aside>
+
+  <!-- text-body: toma el color claro del tema oscuro -->
+  <footer class="bg-dark text-body py-5 mt-5" data-bs-theme="dark">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4">
-          <a class="navbar-brand mb-3" href="../index.html">
-            <img src="../images/logo.svg" alt="" width="30" height="30">
-            <span>Adrena<span class="brand-lima">Lima</span></span>
+        <section class="col-lg-4" aria-label="Sobre AdrenaLima">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 fs-5 text-white mb-3" href="../index.html">
+            <img src="../images/logo.svg" alt="" width="32" height="32">
+            <span>Adrena<span class="text-warning">Lima</span></span>
           </a>
-          <p class="lema mb-2">Aventura de un día, cerca de casa</p>
-          <p class="mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-          <h2>Explora</h2>
-          <ul class="list-unstyled mb-0">
-            <li><a href="excursiones.html">Excursiones</a></li>
-            <li><a href="paquetes.html">Paquetes turísticos</a></li>
-            <li><a href="reservar.html">Reservar</a></li>
+          <p class="text-warning fw-semibold mb-2">Aventura de un día, cerca de casa</p>
+          <p class="small text-body-secondary mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
+        </section>
+        <nav class="col-6 col-md-4 col-lg-2 offset-lg-1" aria-labelledby="h2PieExplora">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieExplora">Explora</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="excursiones.html">Excursiones</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="paquetes.html">Paquetes turísticos</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="reservar.html">Reservar</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h2>Tu cuenta</h2>
-          <ul class="list-unstyled mb-0">
-            <li><a href="login.html">Iniciar sesión</a></li>
-            <li><a href="login.html#registro">Crear cuenta</a></li>
-            <li><a href="mis-reservas.html">Mis reservas</a></li>
+        </nav>
+        <nav class="col-6 col-md-4 col-lg-2" aria-labelledby="h2PieCuenta">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieCuenta">Tu cuenta</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="login.html">Iniciar sesión</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="login.html#formRegistro">Crear cuenta</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="mis-reservas.html">Mis reservas</a></li>
           </ul>
-        </div>
-        <div class="col-md-4 col-lg-3">
-          <h2>Contacto</h2>
-          <ul class="list-unstyled">
-            <li><a href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a></li>
-            <li><a href="tel:+51900000000">+51 900 000 000</a></li>
-            <li>Lima, Perú</li>
+        </nav>
+        <section class="col-md-4 col-lg-3" aria-labelledby="h2PieContacto">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieContacto">Contacto</h2>
+          <!-- address: datos de contacto del sitio -->
+          <address class="small mb-3">
+            <a class="link-light link-underline-opacity-0 d-block mb-2" href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a>
+            <a class="link-light link-underline-opacity-0 d-block mb-2" href="tel:+51900000000">+51 900 000 000</a>
+            Lima, Perú
+          </address>
+          <ul class="list-inline mb-0">
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
           </ul>
-          <div class="redes d-flex gap-2">
-            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-          </div>
-        </div>
+        </section>
       </div>
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 border-top border-secondary-subtle pt-3 mt-4 small text-body-secondary">
         <p class="mb-0">© 2026 AdrenaLima · Proyecto académico. Precios, fechas, cupos y contactos son datos de muestra.</p>
-        <p class="mb-0">Diseñado por <a href="#">Jimmy Lucero Vasquez</a></p>
+        <p class="mb-0">Diseñado por <a class="link-warning fw-semibold" href="#">Jimmy Lucero Vasquez</a></p>
       </div>
     </div>
   </footer>
 
+  <!-- Librería de Bootstrap: activa el menú móvil, el acordeón y los avisos -->
+  <script src="../js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

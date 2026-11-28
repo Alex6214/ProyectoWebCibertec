@@ -3,298 +3,361 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Paquetes de varias actividades de aventura en un solo día.">
+  <meta name="description" content="Paquetes de aventura de un día en Lima: varias actividades, transporte y comida incluidos.">
   <title>Paquetes turísticos · AdrenaLima</title>
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
 
-  <!-- Fuentes -->
+  <!-- Poppins para títulos; el texto usa la fuente del sistema (guía visual) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 + Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap e íconos en archivos locales (carpeta css) -->
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Estilos del proyecto -->
+  <!-- Colores de la guía: va al final para sobrescribir a Bootstrap -->
   <link href="../css/styles.css" rel="stylesheet">
 </head>
 <body>
-  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+  <a class="visually-hidden-focusable" href="#mainContenido">Saltar al contenido</a>
 
-  <header class="site-header">
-    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+  <header class="bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg bg-dark py-3" data-bs-theme="dark" aria-label="Navegación principal">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
-          <img src="../images/logo.svg" alt="" width="30" height="30">
-          <span>Adrena<span class="brand-lima">Lima</span></span>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <img src="../images/logo.svg" alt="" width="32" height="32">
+          <span>Adrena<span class="text-warning">Lima</span></span>
         </a>
-
-        <!-- Menú móvil sin JavaScript: el checkbox controla el despliegue vía CSS -->
-        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
-        <div class="navbar-actions d-flex align-items-center gap-2 order-lg-last ms-lg-3">
+        <!-- Reservar ahora queda fuera del menú para verse siempre en móvil -->
+        <div class="d-flex align-items-center gap-2 order-lg-last ms-lg-3">
           <a class="btn btn-terracota btn-sm" href="reservar.html">Reservar ahora</a>
-          <label for="menu-toggle" class="navbar-toggler d-lg-none mb-0" title="Menú">
-            <i class="bi bi-list"></i>
-          </label>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#divMenuPrincipal" aria-controls="divMenuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
         </div>
-
-        <div class="collapse navbar-collapse justify-content-end">
+        <div class="collapse navbar-collapse justify-content-end" id="divMenuPrincipal">
           <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="excursiones.html">Excursiones</a></li>
-            <li class="nav-item"><a class="nav-link active" href="paquetes.html" aria-current="page">Paquetes turísticos</a></li>
-            <li class="nav-item"><a class="nav-link nav-cuenta" href="login.html">Iniciar sesión</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="paquetes.html">Paquetes turísticos</a></li>
+            <li class="nav-item"><a class="nav-link link-warning" href="login.html">Iniciar sesión</a></li>
           </ul>
         </div>
       </div>
     </nav>
+
+    <div class="container py-4">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Paquetes turísticos</li>
+        </ol>
+      </nav>
+      <h1 class="h2 mb-1">Paquetes turísticos</h1>
+      <p class="text-body-secondary mb-0">Combina dos o más actividades en un solo día. Transporte, comida y seguro incluidos; tú solo eliges la fecha.</p>
+    </div>
   </header>
 
-  <main id="contenido">
+  <main class="container py-5" id="mainContenido">
+    <section aria-label="Catálogo de paquetes">
 
-    <section class="page-header">
-      <div class="container">
-        <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item active" aria-current="page">Paquetes turísticos</li></ol></nav>
-        <h1>Paquetes turísticos</h1>
-        <p>Combina dos o más actividades en un solo día. Transporte, comida y seguro incluidos; tú solo eliges la fecha.</p>
+      <!-- aside: filtros en una sola fila (hay menos paquetes que excursiones) -->
+      <aside class="card shadow-sm mb-4" aria-label="Filtros">
+        <div class="card-body">
+          <form class="row g-2 align-items-center" id="formFiltrosPaquetes">
+            <div class="col-6 col-md-4 col-lg">
+              <div class="form-floating">
+                <select class="form-select" id="selectTipo">
+                  <option selected>Todos</option>
+                  <option>Aire</option>
+                  <option>Agua</option>
+                  <option>Tierra</option>
+                  <option>Naturaleza</option>
+                </select>
+                <label for="selectTipo">Tipo de aventura</label>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="form-floating">
+                <select class="form-select" id="selectDificultad">
+                  <option selected>Todas</option>
+                  <option>Fácil</option>
+                  <option>Moderada</option>
+                  <option>Exigente</option>
+                </select>
+                <label for="selectDificultad">Dificultad</label>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="form-floating">
+                <select class="form-select" id="selectDuracion">
+                  <option selected>Cualquiera</option>
+                  <option>Hasta 8 h</option>
+                  <option>Más de 8 h</option>
+                </select>
+                <label for="selectDuracion">Duración</label>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="form-floating">
+                <select class="form-select" id="selectPrecio">
+                  <option selected>Cualquiera</option>
+                  <option>Hasta S/ 200</option>
+                  <option>S/ 200 a S/ 300</option>
+                  <option>Más de S/ 300</option>
+                </select>
+                <label for="selectPrecio">Precio por persona</label>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="form-floating">
+                <select class="form-select" id="selectZona">
+                  <option selected>Todas</option>
+                  <option>Lima Metropolitana</option>
+                  <option>Lima provincias</option>
+                </select>
+                <label for="selectZona">Zona</label>
+              </div>
+            </div>
+            <div class="col-12 col-lg-auto d-grid">
+              <button type="reset" class="btn btn-link" id="buttonLimpiarFiltros">Limpiar</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <p class="small mb-0" id="resultado"><strong>6 paquetes</strong> <span class="text-body-secondary">· sin filtros aplicados</span></p>
+        <div class="form-floating">
+          <select class="form-select" id="selectOrden">
+            <option selected>Recomendados</option>
+            <option>Precio: menor a mayor</option>
+            <option>Precio: mayor a menor</option>
+          </select>
+          <label for="selectOrden">Ordenar por</label>
+        </div>
+      </div>
+
+      <div class="row g-3 g-lg-4" id="divListaPaquetes">
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/agua.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-dark position-absolute top-0 start-0 m-2">Paquete</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Lunahuaná aventura total</h3>
+              <p class="card-text small text-body-secondary mb-1">Incluye:</p>
+              <ul class="list-unstyled small mb-3">
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Canotaje en el río Cañete</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Tirolesa y puente colgante</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Almuerzo campestre</li>
+              </ul>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 13 h</span>
+                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">●● Moderada</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Todo incluido</small><strong class="fs-5 text-primary">S/ 249</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="paquete-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/aire.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-dark position-absolute top-0 start-0 m-2">Paquete</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Costa Verde extrema</h3>
+              <p class="card-text small text-body-secondary mb-1">Incluye:</p>
+              <ul class="list-unstyled small mb-3">
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Parapente biplaza</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Clase de surf</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Desayuno en Miraflores</li>
+              </ul>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 6 h</span>
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">● Fácil</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Todo incluido</small><strong class="fs-5 text-primary">S/ 329</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="paquete-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/naturaleza.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-dark position-absolute top-0 start-0 m-2">Paquete</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Lomas y valle de Pachacámac</h3>
+              <p class="card-text small text-body-secondary mb-1">Incluye:</p>
+              <ul class="list-unstyled small mb-3">
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Trekking en Lomas de Lúcumo</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Ciclismo de montaña</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Almuerzo en el valle</li>
+              </ul>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 9 h</span>
+                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">●● Moderada</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Todo incluido</small><strong class="fs-5 text-primary">S/ 159</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="paquete-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/tierra.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-dark position-absolute top-0 start-0 m-2">Paquete</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Cieneguilla off-road</h3>
+              <p class="card-text small text-body-secondary mb-1">Incluye:</p>
+              <ul class="list-unstyled small mb-3">
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Cuatrimotos</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Escalada en roca</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Almuerzo campestre</li>
+              </ul>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 8 h</span>
+                <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis">●●● Exigente</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Todo incluido</small><strong class="fs-5 text-primary">S/ 259</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="paquete-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/naturaleza.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-dark position-absolute top-0 start-0 m-2">Paquete</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Canta y Obrajillo activo</h3>
+              <p class="card-text small text-body-secondary mb-1">Incluye:</p>
+              <ul class="list-unstyled small mb-3">
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Trekking a la catarata</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Cabalgata</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Almuerzo típico</li>
+              </ul>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 12 h</span>
+                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">●● Moderada</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Todo incluido</small><strong class="fs-5 text-primary">S/ 199</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="paquete-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <article class="card h-100 shadow-sm">
+            <figure class="position-relative mb-0">
+              <img src="../images/agua.svg" class="card-img-top" alt="" loading="lazy">
+              <figcaption class="badge rounded-pill text-bg-dark position-absolute top-0 start-0 m-2">Paquete</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title h6">Atardecer en Punta Hermosa</h3>
+              <p class="card-text small text-body-secondary mb-1">Incluye:</p>
+              <ul class="list-unstyled small mb-3">
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Clase de surf</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Stand up paddle</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Fogata al atardecer</li>
+              </ul>
+              <p class="d-flex flex-wrap gap-1 mb-0">
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-clock" aria-hidden="true"></i> 7 h</span>
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">● Fácil</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"><i class="bi bi-shield-check" aria-hidden="true"></i> Seguro</span>
+              </p>
+            </div>
+            <footer class="card-footer bg-transparent border-0 d-flex flex-wrap justify-content-between align-items-end gap-2 pb-3">
+              <p class="mb-0"><small class="d-block text-body-secondary">Todo incluido</small><strong class="fs-5 text-primary">S/ 210</strong> <small class="text-body-secondary">por persona</small></p>
+              <a href="paquete-detalle.html" class="btn btn-sm btn-outline-primary text-nowrap">Ver detalle</a>
+            </footer>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section pt-4">
-      <div class="container">
-        <form class="al-panel p-3 mb-4">
-          <div class="row g-2 align-items-end">
-            
-            <div class="col-6 col-md-4 col-lg">
-              <label for="f-tipo" class="form-label">Tipo de aventura</label>
-              <select id="f-tipo" class="form-select form-select-sm"><option>Todos</option><option>Aire</option><option>Agua</option><option>Tierra</option><option>Naturaleza</option></select>
-            </div>
-            
-            <div class="col-6 col-md-4 col-lg">
-              <label for="f-dif" class="form-label">Dificultad</label>
-              <select id="f-dif" class="form-select form-select-sm"><option>Todas</option><option>Fácil</option><option>Moderada</option><option>Exigente</option></select>
-            </div>
-            
-            <div class="col-6 col-md-4 col-lg">
-              <label for="f-dur" class="form-label">Duración</label>
-              <select id="f-dur" class="form-select form-select-sm"><option>Cualquiera</option><option>Hasta 8 h</option><option>Más de 8 h</option></select>
-            </div>
-            
-            <div class="col-6 col-md-4 col-lg">
-              <label for="f-precio" class="form-label">Precio por persona</label>
-              <select id="f-precio" class="form-select form-select-sm"><option>Cualquiera</option><option>Hasta S/ 200</option><option>S/ 200 a S/ 300</option><option>Más de S/ 300</option></select>
-            </div>
-            
-            <div class="col-6 col-md-4 col-lg">
-              <label for="f-zona" class="form-label">Zona</label>
-              <select id="f-zona" class="form-select form-select-sm"><option>Todas</option><option>Lima Metropolitana</option><option>Lima provincias</option></select>
-            </div>
-            <div class="col-12 col-lg-auto"><button type="reset" class="btn btn-link btn-sm text-petroleo">Limpiar</button></div>
-          </div>
-        </form>
-
-        <div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
-          <p class="mb-0 small"><strong>6 paquetes</strong> <span class="text-muted-al">· sin filtros aplicados</span></p>
-          <div class="d-flex align-items-center gap-2">
-            <label for="orden-p" class="small text-muted-al text-nowrap">Ordenar por</label>
-            <select id="orden-p" class="form-select form-select-sm"><option>Recomendados</option><option>Precio: menor a mayor</option><option>Precio: mayor a menor</option></select>
-          </div>
-        </div>
-
-        <div class="row g-3 g-lg-4">
-          <div class="col-sm-6 col-lg-4">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/agua.svg" alt="" loading="lazy">
-                <span class="card-tag tag-oscuro">Paquete</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Lunahuaná aventura total</h3>
-                <p class="card-meta mb-1">Incluye:</p>
-                <ul class="lista-check mb-2"><li>Canotaje en el río Cañete</li><li>Tirolesa y puente colgante</li><li>Almuerzo campestre</li></ul>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 13 h</span>
-                  <span class="chip chip-moderada">●● Moderada</span>
-                  <span class="chip"><i class="bi bi-shield-check"></i> Seguro</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Todo incluido</small><strong>S/ 249</strong> <small>por persona</small></div>
-                  <a href="paquete-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/aire.svg" alt="" loading="lazy">
-                <span class="card-tag tag-oscuro">Paquete</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Costa Verde extrema</h3>
-                <p class="card-meta mb-1">Incluye:</p>
-                <ul class="lista-check mb-2"><li>Parapente biplaza</li><li>Clase de surf</li><li>Desayuno en Miraflores</li></ul>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 6 h</span>
-                  <span class="chip chip-facil">● Fácil</span>
-                  <span class="chip"><i class="bi bi-shield-check"></i> Seguro</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Todo incluido</small><strong>S/ 329</strong> <small>por persona</small></div>
-                  <a href="paquete-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/naturaleza.svg" alt="" loading="lazy">
-                <span class="card-tag tag-oscuro">Paquete</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Lomas y valle de Pachacámac</h3>
-                <p class="card-meta mb-1">Incluye:</p>
-                <ul class="lista-check mb-2"><li>Trekking en Lomas de Lúcumo</li><li>Ciclismo de montaña</li><li>Almuerzo en el valle</li></ul>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 9 h</span>
-                  <span class="chip chip-moderada">●● Moderada</span>
-                  <span class="chip"><i class="bi bi-shield-check"></i> Seguro</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Todo incluido</small><strong>S/ 159</strong> <small>por persona</small></div>
-                  <a href="paquete-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/tierra.svg" alt="" loading="lazy">
-                <span class="card-tag tag-oscuro">Paquete</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Cieneguilla off-road</h3>
-                <p class="card-meta mb-1">Incluye:</p>
-                <ul class="lista-check mb-2"><li>Cuatrimotos</li><li>Escalada en roca</li><li>Almuerzo campestre</li></ul>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 8 h</span>
-                  <span class="chip chip-exigente">●●● Exigente</span>
-                  <span class="chip"><i class="bi bi-shield-check"></i> Seguro</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Todo incluido</small><strong>S/ 259</strong> <small>por persona</small></div>
-                  <a href="paquete-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/naturaleza.svg" alt="" loading="lazy">
-                <span class="card-tag tag-oscuro">Paquete</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Canta y Obrajillo activo</h3>
-                <p class="card-meta mb-1">Incluye:</p>
-                <ul class="lista-check mb-2"><li>Trekking a la catarata</li><li>Cabalgata</li><li>Almuerzo típico</li></ul>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 12 h</span>
-                  <span class="chip chip-moderada">●● Moderada</span>
-                  <span class="chip"><i class="bi bi-shield-check"></i> Seguro</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Todo incluido</small><strong>S/ 199</strong> <small>por persona</small></div>
-                  <a href="paquete-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4">
-            <article class="card-al">
-              <div class="card-img-wrap">
-                <img src="../images/agua.svg" alt="" loading="lazy">
-                <span class="card-tag tag-oscuro">Paquete</span>
-              </div>
-              <div class="p-3 d-flex flex-column">
-                <h3 class="card-title">Atardecer en Punta Hermosa</h3>
-                <p class="card-meta mb-1">Incluye:</p>
-                <ul class="lista-check mb-2"><li>Clase de surf</li><li>Stand up paddle</li><li>Fogata al atardecer</li></ul>
-                <div class="d-flex flex-wrap gap-1 mb-3">
-                  <span class="chip"><i class="bi bi-clock"></i> 7 h</span>
-                  <span class="chip chip-facil">● Fácil</span>
-                  <span class="chip"><i class="bi bi-shield-check"></i> Seguro</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-end mt-auto">
-                  <div class="precio"><small class="d-block">Todo incluido</small><strong>S/ 210</strong> <small>por persona</small></div>
-                  <a href="paquete-detalle.html" class="btn btn-sm btn-outline-petroleo">Ver detalle</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="cta-banda d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-4">
-          <div>
-            <h2 class="h6 mb-1">¿Prefieres una sola actividad?</h2>
-            <p class="small text-muted-al mb-0">Las excursiones duran de 3 a 12 horas y puedes combinarlas a tu ritmo.</p>
-          </div>
-          <a href="excursiones.html" class="btn btn-outline-petroleo btn-sm">Ver excursiones <i class="bi bi-arrow-right"></i></a>
-        </div>
-      </div>
-    </section>
-
+    <aside class="bg-body-tertiary rounded-3 p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-5" aria-labelledby="h2SolaActividad">
+      <hgroup>
+        <h2 class="h6 mb-1" id="h2SolaActividad">¿Prefieres una sola actividad?</h2>
+        <p class="small text-body-secondary mb-0">Las excursiones duran de 3 a 12 horas y puedes combinarlas a tu ritmo.</p>
+      </hgroup>
+      <a href="excursiones.html" class="btn btn-outline-primary btn-sm">Ver excursiones <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </aside>
   </main>
 
-  <footer class="site-footer">
+  <!-- text-body: toma el color claro del tema oscuro -->
+  <footer class="bg-dark text-body py-5 mt-5" data-bs-theme="dark">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4">
-          <a class="navbar-brand mb-3" href="../index.html">
-            <img src="../images/logo.svg" alt="" width="30" height="30">
-            <span>Adrena<span class="brand-lima">Lima</span></span>
+        <section class="col-lg-4" aria-label="Sobre AdrenaLima">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 fs-5 text-white mb-3" href="../index.html">
+            <img src="../images/logo.svg" alt="" width="32" height="32">
+            <span>Adrena<span class="text-warning">Lima</span></span>
           </a>
-          <p class="lema mb-2">Aventura de un día, cerca de casa</p>
-          <p class="mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-          <h2>Explora</h2>
-          <ul class="list-unstyled mb-0">
-            <li><a href="excursiones.html">Excursiones</a></li>
-            <li><a href="paquetes.html">Paquetes turísticos</a></li>
-            <li><a href="reservar.html">Reservar</a></li>
+          <p class="text-warning fw-semibold mb-2">Aventura de un día, cerca de casa</p>
+          <p class="small text-body-secondary mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
+        </section>
+        <nav class="col-6 col-md-4 col-lg-2 offset-lg-1" aria-labelledby="h2PieExplora">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieExplora">Explora</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="excursiones.html">Excursiones</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="paquetes.html">Paquetes turísticos</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="reservar.html">Reservar</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h2>Tu cuenta</h2>
-          <ul class="list-unstyled mb-0">
-            <li><a href="login.html">Iniciar sesión</a></li>
-            <li><a href="login.html#registro">Crear cuenta</a></li>
-            <li><a href="mis-reservas.html">Mis reservas</a></li>
+        </nav>
+        <nav class="col-6 col-md-4 col-lg-2" aria-labelledby="h2PieCuenta">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieCuenta">Tu cuenta</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="login.html">Iniciar sesión</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="login.html#formRegistro">Crear cuenta</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="mis-reservas.html">Mis reservas</a></li>
           </ul>
-        </div>
-        <div class="col-md-4 col-lg-3">
-          <h2>Contacto</h2>
-          <ul class="list-unstyled">
-            <li><a href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a></li>
-            <li><a href="tel:+51900000000">+51 900 000 000</a></li>
-            <li>Lima, Perú</li>
+        </nav>
+        <section class="col-md-4 col-lg-3" aria-labelledby="h2PieContacto">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieContacto">Contacto</h2>
+          <!-- address: datos de contacto del sitio -->
+          <address class="small mb-3">
+            <a class="link-light link-underline-opacity-0 d-block mb-2" href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a>
+            <a class="link-light link-underline-opacity-0 d-block mb-2" href="tel:+51900000000">+51 900 000 000</a>
+            Lima, Perú
+          </address>
+          <ul class="list-inline mb-0">
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
           </ul>
-          <div class="redes d-flex gap-2">
-            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-          </div>
-        </div>
+        </section>
       </div>
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 border-top border-secondary-subtle pt-3 mt-4 small text-body-secondary">
         <p class="mb-0">© 2026 AdrenaLima · Proyecto académico. Precios, fechas, cupos y contactos son datos de muestra.</p>
-        <p class="mb-0">Diseñado por <a href="#">Jimmy Lucero Vasquez</a></p>
+        <p class="mb-0">Diseñado por <a class="link-warning fw-semibold" href="#">Jimmy Lucero Vasquez</a></p>
       </div>
     </div>
   </footer>
 
+  <!-- Librería de Bootstrap: activa el menú móvil, el acordeón y los avisos -->
+  <script src="../js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

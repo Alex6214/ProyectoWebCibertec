@@ -3,221 +3,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reserva tu excursión o paquete de aventura.">
+  <meta name="description" content="Reserva tu excursión o paquete de aventura en Lima.">
   <title>Reservar · AdrenaLima</title>
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
 
-  <!-- Fuentes -->
+  <!-- Poppins para títulos; el texto usa la fuente del sistema (guía visual) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 + Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap e íconos en archivos locales (carpeta css) -->
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Estilos del proyecto -->
+  <!-- Colores de la guía: va al final para sobrescribir a Bootstrap -->
   <link href="../css/styles.css" rel="stylesheet">
 </head>
 <body>
-  <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+  <a class="visually-hidden-focusable" href="#mainContenido">Saltar al contenido</a>
 
-  <header class="site-header">
-    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Navegación principal">
+  <header class="bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg bg-dark py-3" data-bs-theme="dark" aria-label="Navegación principal">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
-          <img src="../images/logo.svg" alt="" width="30" height="30">
-          <span>Adrena<span class="brand-lima">Lima</span></span>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <img src="../images/logo.svg" alt="" width="32" height="32">
+          <span>Adrena<span class="text-warning">Lima</span></span>
         </a>
-
-        <!-- Menú móvil sin JavaScript: el checkbox controla el despliegue vía CSS -->
-        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
-        <div class="navbar-actions d-flex align-items-center gap-2 order-lg-last ms-lg-3">
-          <a class="btn btn-terracota btn-sm" href="reservar.html">Reservar ahora</a>
-          <label for="menu-toggle" class="navbar-toggler d-lg-none mb-0" title="Menú">
-            <i class="bi bi-list"></i>
-          </label>
+        <!-- En contorno: la acción terracota de esta pantalla está en la página -->
+        <div class="d-flex align-items-center gap-2 order-lg-last ms-lg-3">
+          <a class="btn btn-outline-light btn-sm" href="reservar.html">Reservar ahora</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#divMenuPrincipal" aria-controls="divMenuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
         </div>
-
-        <div class="collapse navbar-collapse justify-content-end">
+        <div class="collapse navbar-collapse justify-content-end" id="divMenuPrincipal">
           <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="excursiones.html">Excursiones</a></li>
             <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes turísticos</a></li>
-            <li class="nav-item"><a class="nav-link nav-cuenta" href="login.html">Iniciar sesión</a></li>
+            <li class="nav-item"><a class="nav-link link-warning" href="login.html">Iniciar sesión</a></li>
           </ul>
         </div>
       </div>
     </nav>
+
+    <div class="container py-4">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Reservar</li>
+        </ol>
+      </nav>
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+        <hgroup>
+          <h1 class="h2 mb-1">Reserva tu aventura</h1>
+          <p class="text-body-secondary mb-0">Completa los datos. Confirmas en el último paso.</p>
+        </hgroup>
+        <ol class="list-inline small mb-0" aria-label="Paso 1 de 3">
+          <li class="list-inline-item" aria-current="step"><span class="badge rounded-pill text-bg-primary">1</span> <strong>Tu reserva</strong></li>
+          <li class="list-inline-item text-body-secondary"><span class="badge rounded-pill border text-body-secondary">2</span> Inicia sesión</li>
+          <li class="list-inline-item text-body-secondary"><span class="badge rounded-pill border text-body-secondary">3</span> Confirma</li>
+        </ol>
+      </div>
+    </div>
   </header>
 
-  <main id="contenido">
+  <main class="container py-5" id="mainContenido">
+    <section class="row g-4" aria-label="Registro de la reserva">
 
-    <section class="page-header">
-      <div class="container">
-        <nav aria-label="Ruta de navegación"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">Inicio</a></li><li class="breadcrumb-item active" aria-current="page">Reservar</li></ol></nav>
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
-          <div>
-            <h1>Reserva tu aventura</h1>
-            <p>Completa los datos. Confirmas en el último paso.</p>
-          </div>
-          <div class="pasos" aria-label="Paso 1 de 3"><div class="paso activo"><span class="paso-num">1</span><span class="d-none d-sm-inline">Tu reserva</span></div><span class="linea d-none d-sm-block"></span><div class="paso "><span class="paso-num">2</span><span class="d-none d-sm-inline">Inicia sesión</span></div><span class="linea d-none d-sm-block"></span><div class="paso "><span class="paso-num">3</span><span class="d-none d-sm-inline">Confirma</span></div></div>
-        </div>
-      </div>
-    </section>
+      <!-- aside: formulario de reserva -->
+      <aside class="col-lg-8" aria-labelledby="h2Formulario">
+        <h2 class="visually-hidden" id="h2Formulario">Formulario de reserva</h2>
+        <form class="card shadow-sm" id="formReserva" action="login.html" novalidate>
+          <div class="card-body p-4">
+            <!-- Resumen de errores: estado de ejemplo, luego lo mostrará JavaScript -->
+            <p class="alert alert-danger small" role="alert" id="mensajeErrores">
+              <strong><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Revisa 2 campos antes de continuar.</strong><br>
+              <a href="#inputFecha" class="alert-link">Fecha de la excursión</a> · <a href="#inputCorreo" class="alert-link">Correo electrónico</a>
+            </p>
 
-    <section class="section pt-4">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-lg-8">
-            <form class="al-panel p-3 p-md-4" action="login.html" novalidate>
-              <!-- Resumen de errores (estado de ejemplo) -->
-              <div class="alerta-error mb-4" role="alert">
-                <strong><i class="bi bi-exclamation-triangle"></i> Revisa 2 campos antes de continuar.</strong><br>
-                <a href="#fecha-exc">Fecha de la excursión</a> · <a href="#correo">Correo electrónico</a>
+            <fieldset class="mb-4">
+              <legend class="h5">1. ¿Qué quieres reservar?</legend>
+              <div class="btn-group w-100 mb-3" role="group" aria-label="Tipo de reserva">
+                <input type="radio" class="btn-check" name="tipo" id="inputTipoExcursion" checked>
+                <label class="btn btn-outline-primary" for="inputTipoExcursion">Excursión</label>
+                <input type="radio" class="btn-check" name="tipo" id="inputTipoPaquete">
+                <label class="btn btn-outline-primary" for="inputTipoPaquete">Paquete turístico</label>
               </div>
-
-              <h2 class="h5 mb-3">1. ¿Qué quieres reservar?</h2>
-              <div class="selector-tipo d-flex mb-3" role="group" aria-label="Tipo de reserva">
-                <input type="radio" class="btn-check" name="tipo" id="tipo-exc" checked>
-                <label class="btn flex-fill" for="tipo-exc"><i class="bi bi-record-circle"></i> Excursión</label>
-                <input type="radio" class="btn-check" name="tipo" id="tipo-paq">
-                <label class="btn flex-fill" for="tipo-paq"><i class="bi bi-circle"></i> Paquete turístico</label>
-              </div>
-              <div class="mb-4">
-                <label for="actividad" class="form-label">Excursión</label>
-                <select id="actividad" class="form-select">
-                  <option selected>Canotaje en el río Cañete · S/ 189</option><option>Parapente en la Costa Verde · S/ 250</option><option>Trekking en las Lomas de Lúcumo · S/ 79</option><option>Cuatrimotos en Cieneguilla · S/ 160</option><option>Escalada en roca en Chosica · S/ 140</option><option>Surf para principiantes en Punta Hermosa · S/ 120</option><option>Tirolesa y puente colgante · S/ 175</option><option>Ciclismo de montaña en Pachacámac · S/ 110</option><option>Caminata por las Lomas de Paraíso · S/ 65</option>
+              <div class="form-floating">
+                <select class="form-select" id="selectActividad">
+                  <option selected>Canotaje en el río Cañete · S/ 189</option>
+                  <option>Parapente en la Costa Verde · S/ 250</option>
+                  <option>Trekking en las Lomas de Lúcumo · S/ 79</option>
+                  <option>Cuatrimotos en Cieneguilla · S/ 160</option>
+                  <option>Escalada en roca en Chosica · S/ 140</option>
+                  <option>Surf para principiantes en Punta Hermosa · S/ 120</option>
+                  <option>Tirolesa y puente colgante · S/ 175</option>
+                  <option>Ciclismo de montaña en Pachacámac · S/ 110</option>
+                  <option>Caminata por las Lomas de Paraíso · S/ 65</option>
                 </select>
+                <label for="selectActividad">Excursión</label>
               </div>
-              <hr>
+            </fieldset>
 
-              <h2 class="h5 my-3">2. ¿Cuándo y cuántos?</h2>
-              <div class="row g-3 mb-4">
+            <fieldset class="border-top pt-4 mb-4">
+              <legend class="h5">2. ¿Cuándo y cuántos?</legend>
+              <div class="row g-3">
                 <div class="col-md-6">
-                  <label for="fecha-exc" class="form-label">Fecha de la excursión</label>
-                  <input type="date" id="fecha-exc" class="form-control is-invalid" value="2026-11-08" aria-describedby="fecha-error">
-                  <div id="fecha-error" class="invalid-feedback"><i class="bi bi-exclamation-triangle"></i> Esa fecha ya pasó. Elige una fecha desde mañana (26/11/2026).</div>
-                </div>
-                <div class="col-md-6">
-                  <label for="personas-r" class="form-label">Personas</label>
-                  <div class="input-group contador">
-                    <button class="btn btn-outline-secondary" type="button" aria-label="Quitar una persona">−</button>
-                    <input type="number" id="personas-r" class="form-control" value="2" min="1" max="8">
-                    <button class="btn btn-outline-secondary" type="button" aria-label="Agregar una persona">+</button>
+                  <div class="form-floating">
+                    <input type="date" class="form-control is-invalid" id="inputFecha" value="2026-11-08" aria-describedby="mensajeErrorFecha">
+                    <label for="inputFecha">Fecha de la excursión</label>
+                    <p class="invalid-feedback mb-0" id="mensajeErrorFecha"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Esa fecha ya pasó. Elige una fecha desde mañana (26/11/2026).</p>
                   </div>
-                  <div class="form-text">Mínimo 1. Quedan 8 cupos para esa fecha.</div>
-                </div>
-              </div>
-              <hr>
-
-              <h2 class="h5 my-3">3. Tus datos de contacto</h2>
-              <div class="row g-3 mb-3">
-                <div class="col-md-6">
-                  <label for="nombre" class="form-label">Nombres y apellidos</label>
-                  <input type="text" id="nombre" class="form-control" value="María Pérez Quispe" autocomplete="name">
                 </div>
                 <div class="col-md-6">
-                  <label for="celular" class="form-label">Celular</label>
-                  <input type="tel" id="celular" class="form-control" value="+51 987 654 321" autocomplete="tel">
-                  <div class="form-text">9 dígitos, empieza con 9.</div>
-                </div>
-                <div class="col-12">
-                  <label for="correo" class="form-label">Correo electrónico</label>
-                  <input type="email" id="correo" class="form-control is-invalid" value="maria.perez@correo" autocomplete="email" aria-describedby="correo-error">
-                  <div id="correo-error" class="invalid-feedback"><i class="bi bi-exclamation-triangle"></i> Revisa el correo: falta el dominio, por ejemplo «.com».</div>
-                </div>
-                <div class="col-12">
-                  <label for="comentarios" class="form-label">Comentarios <span class="fw-normal text-muted-al">(opcional)</span></label>
-                  <textarea id="comentarios" class="form-control" rows="3" placeholder="Cuéntanos si tienes alguna condición médica o alergia"></textarea>
+                  <div class="input-group input-group-lg">
+                    <button class="btn btn-outline-secondary" type="button" id="buttonQuitarPersona" aria-label="Quitar una persona"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                    <div class="form-floating">
+                      <input type="number" class="form-control text-center" id="inputPersonas" value="2" min="1" max="8" placeholder="Personas">
+                      <label for="inputPersonas">Personas</label>
+                    </div>
+                    <button class="btn btn-outline-secondary" type="button" id="buttonAgregarPersona" aria-label="Agregar una persona"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+                  </div>
+                  <p class="form-text mb-0">Mínimo 1. Quedan 8 cupos para esa fecha.</p>
                 </div>
               </div>
-              <div class="form-check mb-4">
-                <input class="form-check-input" type="checkbox" id="terminos" checked>
-                <label class="form-check-label small" for="terminos">Acepto los términos y la política de cancelación</label>
-              </div>
-              <hr>
-              <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
-                <button type="submit" class="btn btn-terracota px-4">Continuar <i class="bi bi-arrow-right"></i></button>
-                <a href="excursion-detalle.html" class="fw-semibold small">Volver a la excursión</a>
-                <span class="small-xs text-muted-al ms-md-auto">Guardamos tus datos mientras inicias sesión.</span>
-              </div>
-            </form>
-          </div>
+            </fieldset>
 
-          <div class="col-lg-4 order-first order-lg-last">
-            <aside class="al-panel overflow-hidden">
-              <img src="../images/agua.svg" alt="" class="w-100" style="aspect-ratio:16/8;object-fit:cover">
-              <div class="p-3">
-                <div class="d-flex gap-1 mb-2"><span class="chip">Agua</span><span class="chip chip-moderada">●● Moderada</span></div>
-                <h2 class="h6 mb-3">Canotaje en el río Cañete</h2>
-                <dl class="row small mb-0">
-                  <dt class="col-6 fw-normal text-muted-al">Fecha</dt><dd class="col-6 text-end text-terracota fw-semibold">Por corregir</dd>
-                  <dt class="col-6 fw-normal text-muted-al">Salida</dt><dd class="col-6 text-end fw-semibold">6:00 a. m. · Miraflores</dd>
-                  <dt class="col-6 fw-normal text-muted-al">Personas</dt><dd class="col-6 text-end fw-semibold">2</dd>
-                  <dt class="col-6 fw-normal text-muted-al">Precio por persona</dt><dd class="col-6 text-end fw-semibold">S/ 189</dd>
-                </dl>
-                <hr>
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="fw-semibold small">Total estimado</span>
-                  <span class="total">S/ 378</span>
+            <fieldset class="border-top pt-4 mb-4">
+              <legend class="h5">3. Tus datos de contacto</legend>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="inputNombre" value="María Pérez Quispe" autocomplete="name" placeholder="Nombres y apellidos">
+                    <label for="inputNombre">Nombres y apellidos</label>
+                  </div>
                 </div>
-                <p class="small-xs text-muted-al mb-0 mt-2">El total final se muestra en Confirmación.</p>
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="tel" class="form-control" id="inputCelular" value="+51 987 654 321" autocomplete="tel" placeholder="Celular" aria-describedby="ayudaCelular">
+                    <label for="inputCelular">Celular</label>
+                  </div>
+                  <p class="form-text mb-0" id="ayudaCelular">9 dígitos, empieza con 9.</p>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="email" class="form-control is-invalid" id="inputCorreo" value="maria.perez@correo" autocomplete="email" placeholder="Correo electrónico" aria-describedby="mensajeErrorCorreo">
+                    <label for="inputCorreo">Correo electrónico</label>
+                    <p class="invalid-feedback mb-0" id="mensajeErrorCorreo"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Revisa el correo: falta el dominio, por ejemplo «.com».</p>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control h-auto" id="textareaComentarios" rows="3" placeholder="Comentarios" aria-describedby="ayudaComentarios"></textarea>
+                    <label for="textareaComentarios">Comentarios (opcional)</label>
+                  </div>
+                  <p class="form-text mb-0" id="ayudaComentarios">Cuéntanos si tienes alguna condición médica o alergia.</p>
+                </div>
               </div>
-            </aside>
+            </fieldset>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="inputTerminos" checked>
+              <label class="form-check-label small" for="inputTerminos">Acepto los términos y la política de cancelación</label>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row align-items-md-center gap-3 border-top pt-4">
+              <button type="submit" class="btn btn-terracota btn-lg px-4" id="buttonContinuar">Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              <a href="excursion-detalle.html" class="small fw-semibold">Volver a la excursión</a>
+              <p class="small text-body-secondary ms-md-auto mb-0">Guardamos tus datos mientras inicias sesión.</p>
+            </div>
           </div>
-        </div>
-      </div>
+        </form>
+      </aside>
+
+      <!-- article con tabla: resumen de lo que se está reservando -->
+      <article class="col-lg-4 order-first order-lg-last" aria-labelledby="h2Resumen">
+        <section class="card shadow-sm overflow-hidden">
+          <img src="../images/agua.svg" class="card-img-top" alt="">
+          <div class="card-body">
+            <p class="d-flex gap-1 mb-2"><span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Agua</span> <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">●● Moderada</span></p>
+            <h2 class="h6 mb-3" id="h2Resumen">Canotaje en el río Cañete</h2>
+            <div class="table-responsive position-relative">
+              <table class="table table-sm table-borderless align-middle small mb-0" id="tableResumen">
+                <caption class="visually-hidden">Resumen de la reserva</caption>
+                <tbody id="tbodyResumen">
+                  <tr><th scope="row" class="fw-normal text-body-secondary">Fecha</th><td class="text-end fw-semibold text-danger">Por corregir</td></tr>
+                  <tr><th scope="row" class="fw-normal text-body-secondary">Salida</th><td class="text-end fw-semibold">6:00 a. m. · Miraflores</td></tr>
+                  <tr><th scope="row" class="fw-normal text-body-secondary">Personas</th><td class="text-end fw-semibold">2</td></tr>
+                  <tr><th scope="row" class="fw-normal text-body-secondary">Precio por persona</th><td class="text-end fw-semibold">S/ 189</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr class="border-top"><th scope="row">Total estimado</th><td class="text-end fs-5 fw-bold text-primary" id="resultadoTotal">S/ 378</td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="small text-body-secondary mb-0 mt-2">El total final se muestra en Confirmación.</p>
+          </div>
+        </section>
+      </article>
+
     </section>
-
   </main>
 
-  <footer class="site-footer">
+  <!-- text-body: toma el color claro del tema oscuro -->
+  <footer class="bg-dark text-body py-5 mt-5" data-bs-theme="dark">
     <div class="container">
       <div class="row g-4">
-        <div class="col-lg-4">
-          <a class="navbar-brand mb-3" href="../index.html">
-            <img src="../images/logo.svg" alt="" width="30" height="30">
-            <span>Adrena<span class="brand-lima">Lima</span></span>
+        <section class="col-lg-4" aria-label="Sobre AdrenaLima">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 fs-5 text-white mb-3" href="../index.html">
+            <img src="../images/logo.svg" alt="" width="32" height="32">
+            <span>Adrena<span class="text-warning">Lima</span></span>
           </a>
-          <p class="lema mb-2">Aventura de un día, cerca de casa</p>
-          <p class="mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-          <h2>Explora</h2>
-          <ul class="list-unstyled mb-0">
-            <li><a href="excursiones.html">Excursiones</a></li>
-            <li><a href="paquetes.html">Paquetes turísticos</a></li>
-            <li><a href="reservar.html">Reservar</a></li>
+          <p class="text-warning fw-semibold mb-2">Aventura de un día, cerca de casa</p>
+          <p class="small text-body-secondary mb-0">Excursiones y paquetes de aventura de menos de un día en Lima Metropolitana y Lima provincias.</p>
+        </section>
+        <nav class="col-6 col-md-4 col-lg-2 offset-lg-1" aria-labelledby="h2PieExplora">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieExplora">Explora</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="excursiones.html">Excursiones</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="paquetes.html">Paquetes turísticos</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="reservar.html">Reservar</a></li>
           </ul>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h2>Tu cuenta</h2>
-          <ul class="list-unstyled mb-0">
-            <li><a href="login.html">Iniciar sesión</a></li>
-            <li><a href="login.html#registro">Crear cuenta</a></li>
-            <li><a href="mis-reservas.html">Mis reservas</a></li>
+        </nav>
+        <nav class="col-6 col-md-4 col-lg-2" aria-labelledby="h2PieCuenta">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieCuenta">Tu cuenta</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="login.html">Iniciar sesión</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="login.html#formRegistro">Crear cuenta</a></li>
+            <li class="mb-2"><a class="link-light link-underline-opacity-0" href="mis-reservas.html">Mis reservas</a></li>
           </ul>
-        </div>
-        <div class="col-md-4 col-lg-3">
-          <h2>Contacto</h2>
-          <ul class="list-unstyled">
-            <li><a href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a></li>
-            <li><a href="tel:+51900000000">+51 900 000 000</a></li>
-            <li>Lima, Perú</li>
+        </nav>
+        <section class="col-md-4 col-lg-3" aria-labelledby="h2PieContacto">
+          <h2 class="h6 small text-uppercase text-warning" id="h2PieContacto">Contacto</h2>
+          <!-- address: datos de contacto del sitio -->
+          <address class="small mb-3">
+            <a class="link-light link-underline-opacity-0 d-block mb-2" href="mailto:hola@adrenalima.pe">hola@adrenalima.pe</a>
+            <a class="link-light link-underline-opacity-0 d-block mb-2" href="tel:+51900000000">+51 900 000 000</a>
+            Lima, Perú
+          </address>
+          <ul class="list-inline mb-0">
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+            <li class="list-inline-item"><a class="btn btn-outline-light btn-sm rounded-circle" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
           </ul>
-          <div class="redes d-flex gap-2">
-            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-          </div>
-        </div>
+        </section>
       </div>
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 border-top border-secondary-subtle pt-3 mt-4 small text-body-secondary">
         <p class="mb-0">© 2026 AdrenaLima · Proyecto académico. Precios, fechas, cupos y contactos son datos de muestra.</p>
-        <p class="mb-0">Diseñado por <a href="#">Jimmy Lucero Vasquez</a></p>
+        <p class="mb-0">Diseñado por <a class="link-warning fw-semibold" href="#">Jimmy Lucero Vasquez</a></p>
       </div>
     </div>
   </footer>
 
+  <!-- Librería de Bootstrap: activa el menú móvil, el acordeón y los avisos -->
+  <script src="../js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
