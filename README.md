@@ -1,6 +1,6 @@
 # AdrenaLima · Website
 
-Maquetación estática del sitio **AdrenaLima** (excursiones y paquetes de aventura de un día en Lima), construida a partir del documento *Wireframes de AdrenaLima* para el curso Desarrollo de entornos web — Cibertec.
+Maquetación estática del website **AdrenaLima** (excursiones y paquetes de aventura de un día en Lima), construida a partir del documento *Wireframes de AdrenaLima* para el curso Desarrollo de entornos web — Cibertec.
 
 > Etapa actual: **solo HTML + Bootstrap 5.3**. No hay JavaScript propio todavía; solo se carga la librería de Bootstrap.
 
