@@ -1,4 +1,4 @@
-# AdrenaLima · Sitio web
+# AdrenaLima · Website
 
 Maquetación estática del sitio **AdrenaLima** (excursiones y paquetes de aventura de un día en Lima), construida a partir del documento *Wireframes de AdrenaLima* para el curso Desarrollo de entornos web — Cibertec.
 
