@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración tierra">
-  <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a65a"/><stop offset="1" stop-color="#c0623a"/></linearGradient></defs>
-  <rect width="400" height="260" fill="url(#tg)"/>
-  <circle cx="310" cy="60" r="24" fill="#fbf3e6"/>
-  <path d="M0 260 L80 170 L170 260 Z" fill="#6e4a3a"/>
-  <path d="M240 260 L320 140 L400 230 L400 260 Z" fill="#12343b"/>
-  <path d="M190 64 L310 260 H70 Z" fill="#8a3b22"/>
-  <path d="M191 70 C176 114 210 144 188 184 C176 209 200 230 186 260" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-</svg>

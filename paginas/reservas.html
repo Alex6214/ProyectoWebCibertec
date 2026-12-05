@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AdrenaLima: descubre destinos, naturaleza y experiencias inolvidables en Lima, Perú.">
+  <meta name="theme-color" content="#092f3b">
+  <title>Reservas | AdrenaLima</title>
+  <link rel="icon" type="image/svg+xml" href="../imagenes/logo.png">
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../index.html">
+      <img src="../imagenes/logo.png" width="42" height="42" alt="Logo AdrenaLima">
+      <span>Adrena<span class="text-warning">Lima</span><small class="d-block text-white-50 fw-normal" style="font-size:.62rem;letter-spacing:.16em">VIVE LA AVENTURA</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+        <li class="nav-item"><a class="nav-link" href="experiencias.html">Experiencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservas.html">Reservar</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-warning fw-semibold px-3" href="reservas.html"><i class="bi bi-calendar-check me-1"></i>Planifica tu viaje</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="bg-dark text-white py-5"><div class="container py-3"><span class="badge text-bg-warning text-dark mb-3">PLANIFICA TU SALIDA</span><h1 class="display-4 fw-bold">Tu próxima historia<br><span class="text-warning">empieza aquí.</span></h1><p class="lead text-white-50 mb-0">Cuéntanos qué aventura te gustaría vivir.</p></div></header>
+<section class="container py-5">
+ <div class="row g-4">
+  <div class="col-lg-7"><div class="card border-0 shadow-sm"><div class="card-body p-4 p-lg-5">
+   <h2 class="h3 fw-bold mb-1">Solicitud de reserva</h2><p class="text-secondary mb-4">Completa tus datos. Te mostraremos un resumen antes de enviar.</p>
+   <form id="bookingForm" novalidate>
+    <div class="row g-3">
+     <div class="col-md-6"><label for="nombre" class="form-label fw-semibold">Nombre completo</label><input id="nombre" name="nombre" class="form-control form-control-lg" placeholder="Tu nombre"><div class="invalid-feedback">Escribe tu nombre completo.</div></div>
+     <div class="col-md-6"><label for="correo" class="form-label fw-semibold">Correo electrónico</label><input id="correo" name="correo" type="email" class="form-control form-control-lg" placeholder="nombre@correo.com"><div class="invalid-feedback">Ingresa un correo válido.</div></div>
+     <div class="col-md-6"><label for="actividad" class="form-label fw-semibold">Experiencia</label><select id="actividad" name="actividad" class="form-select form-select-lg"><option value="">Selecciona una opción</option><option>Canotaje en Lunahuaná</option><option>Trekking en Lomas de Lúcumo</option><option>Cuatrimotos en Cieneguilla</option><option>Parapente en Costa Verde</option><option>Ruta fotográfica</option><option>Día de playa</option></select><div class="invalid-feedback">Selecciona una experiencia.</div></div>
+     <div class="col-md-6"><label for="fecha" class="form-label fw-semibold">Fecha preferida</label><input id="fecha" name="fecha" type="date" class="form-control form-control-lg"><div class="invalid-feedback">Selecciona una fecha.</div></div>
+     <div class="col-md-6"><label for="personas" class="form-label fw-semibold">Número de personas</label><input id="personas" name="personas" type="number" value="2" class="form-control form-control-lg"><div class="invalid-feedback">Indica entre 1 y 15 personas.</div></div>
+     <div class="col-12"><label for="mensajeAdicional" class="form-label fw-semibold">Mensaje adicional</label><textarea id="mensajeAdicional" name="mensaje" rows="3" class="form-control" placeholder="Cuéntanos algún detalle (opcional)"></textarea></div>
+     <div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" id="acepto"><label class="form-check-label" for="acepto">Confirmo que los datos ingresados son correctos.</label></div>
+     <div class="col-12"><button class="btn btn-warning btn-lg fw-bold w-100" type="submit"><i class="bi bi-send me-2"></i>Preparar mi solicitud</button></div>
+    </div>
+   </form>
+   <div id="mensaje"></div>
+   <div id="bookingResult" class="d-none" role="status"></div>
+  </div></div></div>
+  <div class="col-lg-5">
+   <div class="card border-0 shadow-sm mb-4"><img src="../imagenes/imagen.jpg" class="card-img-top" style="height:220px;object-fit:cover" alt="Vista de la costa"><div class="card-body p-4"><h2 class="h5 fw-bold">¿Cómo funciona?</h2><ol class="list-group list-group-numbered list-group-flush"><li class="list-group-item px-0">Elige tu experiencia y fecha.</li><li class="list-group-item px-0">Completa tus datos de contacto.</li><li class="list-group-item px-0">Revisa el resumen de tu solicitud.</li></ol></div></div>
+   <div class="alert alert-warning border-0"><i class="bi bi-info-circle-fill me-2"></i><strong>Nota:</strong> Al enviar tu solicitud, no se realiza ningún cobro. Un asesor de AdrenaLima te contactará por WhatsApp en un máximo de 24 horas para confirmar disponibilidad, punto de encuentro y forma de pago. Tu reserva queda confirmada solo después de esa confirmación.</div>
+  </div>
+ </div>
+</section></main>
+
+<footer class="bg-dark text-white-50 py-5 mt-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6 d-flex align-items-center gap-3">
+        <img src="../imagenes/logo.png" width="58" height="58" alt="AdrenaLima">
+        <div><div class="h5 text-white fw-bold mb-1">Adrena<span class="text-warning">Lima</span></div><p class="mb-0 small">Descubre Lima. Siente la aventura.</p></div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a class="text-white-50 text-decoration-none me-3" href="destinos.html">Destinos</a>
+        <a class="text-white-50 text-decoration-none me-3" href="experiencias.html">Experiencias</a>
+        <a class="text-white-50 text-decoration-none" href="reservas.html">Reservas</a>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+      <span>© <span data-year></span> AdrenaLima. Proyecto académico.</span>
+      <span>Hecho para explorar Lima, Perú.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

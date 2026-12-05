@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa del punto de encuentro">
-  <rect width="400" height="220" fill="#e3ece9"/>
-  <path d="M0 150 Q120 120 220 160 T400 140" fill="none" stroke="#bcd3cc" stroke-width="22"/>
-  <path d="M60 0 L120 220 M260 0 L300 220 M0 60 L400 80" stroke="#fff" stroke-width="10"/>
-  <rect x="150" y="20" width="70" height="40" rx="6" fill="#cfe1db"/>
-  <rect x="310" y="100" width="60" height="30" rx="6" fill="#cfe1db"/>
-  <path d="M200 70 C182 70 170 84 170 100 C170 124 200 150 200 150 C200 150 230 124 230 100 C230 84 218 70 200 70 Z" fill="#b0472a"/>
-  <circle cx="200" cy="100" r="10" fill="#fff"/>
-</svg>

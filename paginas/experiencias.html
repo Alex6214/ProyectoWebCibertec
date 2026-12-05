@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AdrenaLima: descubre destinos, naturaleza y experiencias inolvidables en Lima, Perú.">
+  <meta name="theme-color" content="#092f3b">
+  <title>Experiencias | AdrenaLima</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../index.html">
+      <img src="../imagenes/logo.png" width="42" height="42" alt="Logo AdrenaLima">
+      <span>Adrena<span class="text-warning">Lima</span><small class="d-block text-white-50 fw-normal" style="font-size:.62rem;letter-spacing:.16em">VIVE LA AVENTURA</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinos.html">Destinos</a></li>
+        <li class="nav-item"><a class="nav-link" href="experiencias.html">Experiencias</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservas.html">Reservar</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-warning fw-semibold px-3" href="reservas.html"><i class="bi bi-calendar-check me-1"></i>Planifica tu viaje</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="bg-dark text-white py-5"><div class="container py-3"><span class="badge text-bg-warning text-dark mb-3">EXPERIENCIAS</span><h1 class="display-4 fw-bold">Elige tu forma<br><span class="text-warning">de vivir Lima.</span></h1><p class="lead text-white-50 mb-0">Planes para quienes buscan naturaleza, emoción y momentos diferentes.</p></div></header>
+<section class="container py-5">
+ <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4"><div><h2 class="h2 fw-bold mb-1">Encuentra tu experiencia</h2><p class="text-secondary mb-0">Filtra las actividades por categoría.</p></div>
+ <div class="btn-group flex-wrap" role="group" aria-label="Filtrar experiencias"><button class="btn btn-outline-dark active" data-filter="all">Todas</button><button class="btn btn-outline-dark" data-filter="naturaleza">Naturaleza</button><button class="btn btn-outline-dark" data-filter="agua">Agua</button><button class="btn btn-outline-dark" data-filter="aventura">Aventura</button></div></div>
+ <div class="row g-4" id="experienceGrid">
+  <div class="col-md-6 col-lg-4" data-category="agua"><article class="card border-0 shadow-sm h-100"><img src="../imagenes/Canotaje en Lunahuaná.jpg" class="card-img-top" style="height:220px;object-fit:cover" alt="Río en un valle"><div class="card-body"><span class="badge text-bg-info mb-2">Agua</span><h3 class="h5 fw-bold">Canotaje en Lunahuaná</h3><p class="text-secondary">Desciende por tramos habilitados del río Cañete acompañado por operadores especializados.</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Desde S/ 90</span><span class="small text-secondary"><i class="bi bi-clock me-1"></i>Medio día</span></div></div></article></div>
+  <div class="col-md-6 col-lg-4" data-category="naturaleza"><article class="card border-0 shadow-sm h-100"><img src="../imagenes/Trekking en Lomas de Lúcumo.jpg" class="card-img-top" style="height:220px;object-fit:cover" alt="Sendero entre montañas"><div class="card-body"><span class="badge text-bg-success mb-2">Naturaleza</span><h3 class="h5 fw-bold">Trekking en Lomas de Lúcumo</h3><p class="text-secondary">Recorre senderos, observa el paisaje y disfruta una jornada de caminata.</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Desde S/ 45</span><span class="small text-secondary"><i class="bi bi-clock me-1"></i>4–5 horas</span></div></div></article></div>
+  <div class="col-md-6 col-lg-4" data-category="aventura"><article class="card border-0 shadow-sm h-100"><img src="../imagenes/Cuatrimotos en Cieneguilla.png" class="card-img-top" style="height:220px;object-fit:cover" alt="Paisaje abierto para aventura"><div class="card-body"><span class="badge text-bg-warning mb-2">Aventura</span><h3 class="h5 fw-bold">Cuatrimotos en Cieneguilla</h3><p class="text-secondary">Explora rutas autorizadas en una experiencia guiada al aire libre.</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Desde S/ 120</span><span class="small text-secondary"><i class="bi bi-clock me-1"></i>2 horas</span></div></div></article></div>
+  <div class="col-md-6 col-lg-4" data-category="aventura"><article class="card border-0 shadow-sm h-100"><img src="../imagenes/Parapente en Costa Verde.png" class="card-img-top" style="height:220px;object-fit:cover" alt="Costa del Pacífico"><div class="card-body"><span class="badge text-bg-warning mb-2">Aventura</span><h3 class="h5 fw-bold">Parapente en Costa Verde</h3><p class="text-secondary">Contempla la costa desde el aire con un piloto y proveedor autorizado.</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Desde S/ 250</span><span class="small text-secondary"><i class="bi bi-clock me-1"></i>Según clima</span></div></div></article></div>
+  <div class="col-md-6 col-lg-4" data-category="naturaleza"><article class="card border-0 shadow-sm h-100"><img src="../imagenes/Ruta fotográfica.png" class="card-img-top" style="height:220px;object-fit:cover" alt="Fauna en paisaje natural"><div class="card-body"><span class="badge text-bg-success mb-2">Naturaleza</span><h3 class="h5 fw-bold">Ruta fotográfica</h3><p class="text-secondary">Descubre rincones naturales y practica fotografía de paisaje.</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Desde S/ 35</span><span class="small text-secondary"><i class="bi bi-clock me-1"></i>3 horas</span></div></div></article></div>
+  <div class="col-md-6 col-lg-4" data-category="agua"><article class="card border-0 shadow-sm h-100"><img src="../imagenes/Día de playa.jpg" class="card-img-top" style="height:220px;object-fit:cover" alt="Olas del océano"><div class="card-body"><span class="badge text-bg-info mb-2">Agua</span><h3 class="h5 fw-bold">Día de playa</h3><p class="text-secondary">Disfruta el litoral limeño y sus paisajes costeros.</p><div class="d-flex justify-content-between align-items-center"><span class="fw-bold">Desde S/ 30</span><span class="small text-secondary"><i class="bi bi-clock me-1"></i>Medio día</span></div></div></article></div>
+ </div>
+ <p class="small text-secondary mt-4">Precios y actividades referenciales para el proyecto académico; no constituyen una oferta comercial vigente.</p>
+</section></main>
+
+<footer class="bg-dark text-white-50 py-5 mt-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6 d-flex align-items-center gap-3">
+        <img src="../imagenes/logo.png" width="58" height="58" alt="AdrenaLima">
+        <div><div class="h5 text-white fw-bold mb-1">Adrena<span class="text-warning">Lima</span></div><p class="mb-0 small">Descubre Lima. Siente la aventura.</p></div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a class="text-white-50 text-decoration-none me-3" href="destinos.html">Destinos</a>
+        <a class="text-white-50 text-decoration-none me-3" href="experiencias.html">Experiencias</a>
+        <a class="text-white-50 text-decoration-none" href="reservas.html">Reservas</a>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+      <span>© <span data-year></span> AdrenaLima. Proyecto académico.</span>
+      <span>Hecho para explorar Lima, Perú.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
