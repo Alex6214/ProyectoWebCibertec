@@ -204,7 +204,7 @@ function FormularioReserva() {
 
       {/* Nuevo: renderizado condicional: cada bloque aparece solo cuando su estado lo indica. */}
       {error !== "" && <p className="alert alert-danger mt-3 mb-0" role="alert">{error}</p>}
-      {exito && <p className="alert alert-success mt-3 mb-0" role="status">Se registro correctamente!</p>}
+      {exito && <p className="alert alert-success mt-3 mb-0" role="status">¡Se registró correctamente!</p>}
       {solicitud !== null && <ResumenSolicitud solicitud={solicitud} />}
     </>
   )

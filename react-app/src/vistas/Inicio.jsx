@@ -15,7 +15,8 @@ function Inicio({ cambiarVista, verDestino }) {
     <>
       <header className="bg-dark text-white">
         <div className="container py-5">
-          <div className="row align-items-center g-5 py-lg-4">
+          {/* g-4 en celular y g-5 desde lg: con g-5 el margen negativo de la fila desbordaba la pantalla a 390 px. */}
+          <div className="row align-items-center g-4 g-lg-5 py-lg-4">
             <div className="col-lg-6">
               <span className="badge rounded-pill text-bg-warning text-dark mb-3 px-3 py-2">TU PRÓXIMA AVENTURA COMIENZA AQUÍ</span>
               <h1 className="display-3 fw-bold lh-1 mb-4">
