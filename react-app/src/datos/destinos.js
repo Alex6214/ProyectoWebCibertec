@@ -16,6 +16,9 @@
  *   ubicacion, comoLlegar, duracion, edadMinima → texto para la ficha «Ver itinerario».
  *   itinerario  → arreglo de { numero, tipo, horario, actividad }; tipo es "Básico" o "Adicional".
  *                 Si un destino no tiene este campo, su tarjeta no muestra el botón «Ver itinerario».
+ *   carrusel    → arreglo de { imagen, alt } con las fotos de la ficha (portada, actividades básicas y adicionales).
+ *   recomendaciones → arreglo de { momento, texto }; un consejo por momento del viaje.
+ *   puntosRecojo → texto con los puntos y horas de recojo (el mapa está en datos/puntosRecojo.js).
  *                 Por ahora solo los tiene Autisha; los demás destinos aún no tienen ficha.
  */
 const destinos = [
@@ -42,6 +45,15 @@ const destinos = [
     comoLlegar: "Unas 3 horas por la Carretera Central, pasando por Chaclacayo y Chosica.",
     duracion: "Día completo (unas 13 horas)",
     edadMinima: "15 años (puenting: 18 años)",
+    // Fotos de la ficha: portada, actividades básicas (basico 1 a 4) y la adicional (puenting).
+    carrusel: [
+      { imagen: "/imagenes/autisha-portada.png", alt: "Visitante con casco frente a la cascada subterránea Sheque, que cae a una poza turquesa dentro del cañón" },
+      { imagen: "/imagenes/autisha-basico-1.png", alt: "Dos visitantes con casco y arnés, de espaldas y con los brazos abiertos, frente al valle de Santa Eulalia" },
+      { imagen: "/imagenes/autisha-basico-2.png", alt: "Grupo con cascos y linternas subiendo por las escaleras de piedra de la antigua mina" },
+      { imagen: "/imagenes/autisha-basico-3.png", alt: "Visitantes descendiendo en rápel por una pared del cañón mientras el grupo observa desde abajo" },
+      { imagen: "/imagenes/autisha-basico-4.png", alt: "Dos personas con casco y arnés bajando en rápel por la roca del cañón" },
+      { imagen: "/imagenes/puenting-autisha-1.png", alt: "Salto de puenting de cabeza junto a la pared de roca, con espectadores en el puente" },
+    ],
     // Sección «2. Itinerario» del Excel. Las filas "Adicional" se cobran aparte del traslado.
     itinerario: [
       { numero: 1, tipo: "Básico", horario: "04:20 – 04:55", actividad: "Recojo en Plaza Norte (04:20) y en La Rambla San Borja (04:55)." },
@@ -55,6 +67,16 @@ const destinos = [
       { numero: 9, tipo: "Adicional", horario: "13:45 – 15:15", actividad: "Puenting en el puente Autisha (mayores de 18 años)." },
       { numero: 10, tipo: "Básico", horario: "15:15 – 19:00", actividad: "Regreso a Lima y llegada a los puntos de recojo (la hora puede variar por el tráfico)." },
     ],
+    // Sección «4. Recomendaciones» del Excel.
+    recomendaciones: [
+      { momento: "En el punto de recojo", texto: "Llega 10 minutos antes y lleva tu DNI o pasaporte. Sales de madrugada: usa ropa cómoda de media estación y una casaca." },
+      { momento: "En el trayecto", texto: "El viaje dura unas 3 horas por la Carretera Central, con curvas. Lleva agua y efectivo para el desayuno en Chosica." },
+      { momento: "En el destino", texto: "Usa calzado cerrado con buena tracción (no sandalias ni crocs), protector solar y gorra. Hay tramos sin señal de celular: sigue siempre al guía. De diciembre a marzo hay tramos húmedos y resbaladizos. No se recomienda a personas con claustrofobia o vértigo." },
+      { momento: "Al retorno a Lima", texto: "Lleva ropa de cambio y una toalla por si te mojas en la cascada. No dejes residuos en el cañón." },
+    ],
+    // Sección «5. Puntos de recojo» del Excel.
+    puntosRecojo:
+      "El recojo es a las 04:20 en Plaza Norte (Av. Tomás Valle con Panamericana Norte, Independencia) y a las 04:55 en La Rambla San Borja (Av. Javier Prado Este 2010, San Borja). El retorno a ambos puntos es aproximadamente a las 19:00, según el tráfico de la Carretera Central.",
   },
   {
     id: "destinoLomas",

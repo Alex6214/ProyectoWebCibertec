@@ -2,7 +2,8 @@
  * ActividadesAdicionales
  * Qué hace: guarda el destino elegido en el filtro y muestra solo las actividades adicionales de ese destino.
  * Reemplaza: el contenido de paginas/experiencias.html (sitio original) y la función activarFiltros().
- * Recibe (props): verDestino (función de App que abre Destinos en la tarjeta del destino elegido).
+ * Recibe (props): destinoInicial (id del destino con el que empieza el filtro, o "todos"),
+ *                 verDestino (función de App que abre Destinos en la tarjeta del destino elegido).
  */
 import { useState } from "react"
 import actividadesAdicionales from "../datos/actividadesAdicionales.js"
@@ -11,9 +12,11 @@ import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
 import FiltroDestinos from "../componentes/FiltroDestinos.jsx"
 import TarjetaActividad from "../componentes/TarjetaActividad.jsx"
 
-function ActividadesAdicionales({ verDestino }) {
+function ActividadesAdicionales({ destinoInicial, verDestino }) {
   // "todos" muestra todas las tarjetas, igual que el botón «Todas» de la página original.
-  const [destinoFiltro, setDestinoFiltro] = useState("todos")
+  // Nuevo: un prop puede ser el valor inicial de un estado; useState lo usa solo al crear la vista.
+  // Después el filtro cambia con sus botones sin importar el prop (la ficha lo trae ya puesto en su destino).
+  const [destinoFiltro, setDestinoFiltro] = useState(destinoInicial)
 
   // Se compara el destinoId de cada actividad con el destino elegido; las que no coinciden no se dibujan.
   const actividadesVisibles = actividadesAdicionales.filter(

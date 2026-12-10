@@ -3,7 +3,8 @@
  * Qué hace: muestra los 4 destinos completos, baja hasta el elegido si se llegó desde «Descubrir» o
  *           «Ver destino», y abre la ficha «Ver itinerario» del destino que se pulse.
  * Reemplaza: el contenido de paginas/destinos.html y los enlaces destinos.html#costa, #lomas, #lunahuana.
- * Recibe (props): destinoElegido (id del destino o "" si se entró desde el menú).
+ * Recibe (props): destinoElegido (id del destino o "" si se entró desde el menú),
+ *                 verActividades (función de App que se pasa a la ficha para abrir Actividades adicionales filtradas).
  */
 import { useEffect, useState } from "react"
 import destinos from "../datos/destinos.js"
@@ -11,7 +12,7 @@ import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
 import TarjetaDestino from "../componentes/TarjetaDestino.jsx"
 import FichaDestino from "../componentes/FichaDestino.jsx"
 
-function Destinos({ destinoElegido }) {
+function Destinos({ destinoElegido, verActividades }) {
   // Id del destino cuya ficha está abierta; "" significa que no hay ninguna ficha abierta.
   // Reemplaza a bootstrap.bundle.js, igual que menuAbierto en la barra.
   const [fichaAbierta, setFichaAbierta] = useState("")
@@ -50,7 +51,9 @@ function Destinos({ destinoElegido }) {
           Las fotografías son ilustrativas. Verifica accesos, temporadas y condiciones de visita antes de viajar.
         </aside>
       </section>
-      {destinoFicha && <FichaDestino destino={destinoFicha} cerrar={() => setFichaAbierta("")} />}
+      {destinoFicha && (
+        <FichaDestino destino={destinoFicha} cerrar={() => setFichaAbierta("")} verActividades={verActividades} />
+      )}
     </main>
   )
 }
