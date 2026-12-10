@@ -10,6 +10,7 @@ import PiePagina from "./componentes/PiePagina.jsx"
 import Inicio from "./vistas/Inicio.jsx"
 import Destinos from "./vistas/Destinos.jsx"
 import Experiencias from "./vistas/Experiencias.jsx"
+import Reservar from "./vistas/Reservar.jsx"
 
 function App() {
   // Nuevo: useState devuelve el valor actual (vista) y la función para cambiarlo (setVista).
@@ -42,14 +43,7 @@ function App() {
       {vista === "inicio" && <Inicio cambiarVista={cambiarVista} verDestino={verDestino} />}
       {vista === "destinos" && <Destinos destinoElegido={destinoElegido} />}
       {vista === "experiencias" && <Experiencias />}
-
-      {/* Temporal: en la Fase 5 este bloque se reemplaza por la vista Reservar. */}
-      {vista === "reservar" && (
-        <main className="container py-5">
-          <h1 className="h3 fw-bold">Vista actual: {vista}</h1>
-          <p className="text-secondary">El contenido de esta vista se agregará en las siguientes fases.</p>
-        </main>
-      )}
+      {vista === "reservar" && <Reservar />}
 
       <PiePagina cambiarVista={cambiarVista} />
     </>
