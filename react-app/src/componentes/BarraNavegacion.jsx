@@ -11,7 +11,8 @@ import { useState } from "react"
 const enlaces = [
   { vista: "inicio", texto: "Inicio" },
   { vista: "destinos", texto: "Destinos" },
-  { vista: "experiencias", texto: "Experiencias" },
+  // El texto es corto («Actividades») para que la barra no se desborde; la vista se llama actividadesAdicionales.
+  { vista: "actividadesAdicionales", texto: "Actividades" },
 ]
 
 // Nuevo: los props llegan como un objeto; con { vistaActual, cambiarVista } sacamos sus valores.

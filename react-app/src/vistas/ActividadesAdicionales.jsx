@@ -1,28 +1,28 @@
 /*
- * Experiencias
- * Qué hace: guarda la categoría elegida y muestra solo las experiencias de esa categoría.
- * Reemplaza: el contenido de paginas/experiencias.html y la función activarFiltros().
+ * ActividadesAdicionales
+ * Qué hace: guarda la categoría elegida y muestra solo las actividades adicionales de esa categoría.
+ * Reemplaza: el contenido de paginas/experiencias.html (sitio original) y la función activarFiltros().
  * Recibe (props): ninguna.
  */
 import { useState } from "react"
-import experiencias from "../datos/experiencias.js"
+import actividadesAdicionales from "../datos/actividadesAdicionales.js"
 import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
 import FiltroCategorias from "../componentes/FiltroCategorias.jsx"
-import TarjetaExperiencia from "../componentes/TarjetaExperiencia.jsx"
+import TarjetaActividad from "../componentes/TarjetaActividad.jsx"
 
-function Experiencias() {
+function ActividadesAdicionales() {
   // Empieza en "todas" porque así abría la página original (botón «Todas» activo).
   const [categoria, setCategoria] = useState("todas")
 
   // Antes se ocultaban tarjetas con la clase d-none; ahora las que no coinciden simplemente no se dibujan.
-  const experienciasVisibles = experiencias.filter(
-    (experiencia) => categoria === "todas" || experiencia.categoria === categoria,
+  const actividadesVisibles = actividadesAdicionales.filter(
+    (actividad) => categoria === "todas" || actividad.categoria === categoria,
   )
 
   return (
     <main>
       <EncabezadoPagina
-        etiqueta="EXPERIENCIAS"
+        etiqueta="ACTIVIDADES ADICIONALES"
         titulo="Elige tu forma"
         tituloResaltado="de vivir Lima."
         descripcion="Planes para quienes buscan naturaleza, emoción y momentos diferentes."
@@ -30,17 +30,17 @@ function Experiencias() {
       <section className="container py-5">
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
           <div>
-            <h2 className="h2 fw-bold mb-1">Encuentra tu experiencia</h2>
+            <h2 className="h2 fw-bold mb-1">Encuentra tu actividad</h2>
             <p className="text-secondary mb-0">Filtra las actividades por categoría.</p>
           </div>
           {/* Nuevo: se pasa setCategoria como prop para que el filtro pueda cambiar el estado de esta vista. */}
           <FiltroCategorias categoriaActual={categoria} cambiarCategoria={setCategoria} />
         </div>
         <div className="row g-4">
-          {/* El nombre sirve de key porque no se repite entre experiencias. */}
-          {experienciasVisibles.map((experiencia) => (
-            <div className="col-md-6 col-lg-4" key={experiencia.nombre}>
-              <TarjetaExperiencia experiencia={experiencia} />
+          {/* El nombre sirve de key porque no se repite entre actividades. */}
+          {actividadesVisibles.map((actividad) => (
+            <div className="col-md-6 col-lg-4" key={actividad.nombre}>
+              <TarjetaActividad actividad={actividad} />
             </div>
           ))}
         </div>
@@ -52,4 +52,4 @@ function Experiencias() {
   )
 }
 
-export default Experiencias
+export default ActividadesAdicionales

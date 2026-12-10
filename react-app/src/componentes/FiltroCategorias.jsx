@@ -15,14 +15,14 @@ const categorias = [
 
 function FiltroCategorias({ categoriaActual, cambiarCategoria }) {
   return (
-    <div className="btn-group flex-wrap" role="group" aria-label="Filtrar experiencias">
+    <div className="btn-group flex-wrap" role="group" aria-label="Filtrar actividades adicionales">
       {categorias.map((categoria) => (
         <button
           key={categoria.valor}
           type="button"
           // Antes classList.toggle("active") buscaba el botón; ahora la clase sale de comparar con el estado.
           className={`btn btn-outline-dark ${categoriaActual === categoria.valor ? "active" : ""}`}
-          // Nuevo: el botón no filtra por su cuenta: avisa a Experiencias, que es quien guarda el estado.
+          // Nuevo: el botón no filtra por su cuenta: avisa a ActividadesAdicionales, que es quien guarda el estado.
           onClick={() => cambiarCategoria(categoria.valor)}
         >
           {categoria.texto}

@@ -1,15 +1,15 @@
 /*
- * experiencias.js
- * Qué hace: guarda los datos de cada experiencia en un arreglo de objetos.
- * Reemplaza: las 6 tarjetas escritas a mano en paginas/experiencias.html y las opciones del <select> de reservas.html.
- * Recibe (props): no es un componente; Experiencias.jsx y FormularioReserva.jsx importan este arreglo.
+ * actividadesAdicionales.js
+ * Qué hace: guarda los datos de cada actividad adicional en un arreglo de objetos.
+ * Reemplaza: las 6 tarjetas escritas a mano en paginas/experiencias.html (sitio original) y las opciones del <select> de reservas.html.
+ * Recibe (props): no es un componente; ActividadesAdicionales.jsx y FormularioReserva.jsx importan este arreglo.
  *
- * Campos de cada experiencia:
+ * Campos de cada actividad:
  *   categoria → valor que usa el filtro ("agua", "naturaleza" o "aventura"); antes era data-category.
  *   etiqueta  → texto que se ve en la tarjeta ("Agua", "Naturaleza", "Aventura").
  *   color     → color de Bootstrap para la etiqueta (info, success, warning).
  */
-const experiencias = [
+const actividadesAdicionales = [
   {
     nombre: "Canotaje en Lunahuaná",
     categoria: "agua",
@@ -78,4 +78,4 @@ const experiencias = [
   },
 ]
 
-export default experiencias
+export default actividadesAdicionales

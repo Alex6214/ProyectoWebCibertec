@@ -9,7 +9,7 @@ import BarraNavegacion from "./componentes/BarraNavegacion.jsx"
 import PiePagina from "./componentes/PiePagina.jsx"
 import Inicio from "./vistas/Inicio.jsx"
 import Destinos from "./vistas/Destinos.jsx"
-import Experiencias from "./vistas/Experiencias.jsx"
+import ActividadesAdicionales from "./vistas/ActividadesAdicionales.jsx"
 import Reservar from "./vistas/Reservar.jsx"
 
 function App() {
@@ -42,7 +42,7 @@ function App() {
       {/* Nuevo: con && se dibuja la vista solo si la condición es verdadera (renderizado condicional). */}
       {vista === "inicio" && <Inicio cambiarVista={cambiarVista} verDestino={verDestino} />}
       {vista === "destinos" && <Destinos destinoElegido={destinoElegido} />}
-      {vista === "experiencias" && <Experiencias />}
+      {vista === "actividadesAdicionales" && <ActividadesAdicionales />}
       {vista === "reservar" && <Reservar />}
 
       <PiePagina cambiarVista={cambiarVista} />

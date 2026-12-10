@@ -13,7 +13,7 @@ function ResumenSolicitud({ solicitud }) {
         <p className="h5">{solicitud.nombre}</p>
         {/* Nuevo: React escribe los valores como texto, así que no hace falta armar HTML con innerHTML. */}
         <p><strong>Correo:</strong> {solicitud.correo}</p>
-        <p><strong>Experiencia:</strong> {solicitud.actividad}</p>
+        <p><strong>Actividad:</strong> {solicitud.actividad}</p>
         <p><strong>Fecha:</strong> {solicitud.fecha}</p>
         <p><strong>Personas:</strong> {solicitud.personas}</p>
         <p className="mb-0"><strong>Mensaje:</strong> {solicitud.mensajeAdicional}</p>

@@ -6,7 +6,7 @@
  * Recibe (props): ninguna.
  */
 import { useState } from "react"
-import experiencias from "../datos/experiencias.js"
+import actividadesAdicionales from "../datos/actividadesAdicionales.js"
 import { validarDatos, validarFecha, fechaMinimaHoy } from "../utilidades/validaciones.js"
 import ResumenSolicitud from "./ResumenSolicitud.jsx"
 
@@ -126,19 +126,19 @@ function FormularioReserva() {
             />
           </div>
           <div className="col-md-6">
-            <label htmlFor="selectExperiencia" className="form-label fw-semibold">Experiencia</label>
+            <label htmlFor="selectActividad" className="form-label fw-semibold">Actividad</label>
             <select
-              id="selectExperiencia"
+              id="selectActividad"
               name="actividad"
               className="form-select form-select-lg"
               value={datos.actividad}
               onChange={manejarCambio}
             >
               <option value="">Selecciona una opción</option>
-              {/* Las opciones salen del mismo arreglo que las tarjetas: si se agrega una experiencia, aparece aquí. */}
-              {experiencias.map((experiencia) => (
-                <option key={experiencia.nombre} value={experiencia.nombre}>
-                  {experiencia.nombre}
+              {/* Las opciones salen del mismo arreglo que las tarjetas: si se agrega una actividad, aparece aquí. */}
+              {actividadesAdicionales.map((actividad) => (
+                <option key={actividad.nombre} value={actividad.nombre}>
+                  {actividad.nombre}
                 </option>
               ))}
             </select>

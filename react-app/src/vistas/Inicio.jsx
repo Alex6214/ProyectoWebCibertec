@@ -32,8 +32,8 @@ function Inicio({ cambiarVista, verDestino }) {
                 <button type="button" className="btn btn-warning btn-lg fw-semibold" onClick={() => cambiarVista("destinos")}>
                   <i className="bi bi-compass me-2"></i>Explorar destinos
                 </button>
-                <button type="button" className="btn btn-outline-light btn-lg" onClick={() => cambiarVista("experiencias")}>
-                  Ver experiencias
+                <button type="button" className="btn btn-outline-light btn-lg" onClick={() => cambiarVista("actividadesAdicionales")}>
+                  Ver actividades adicionales
                 </button>
               </div>
               <div className="d-flex flex-wrap gap-4 mt-4 small text-white-50">

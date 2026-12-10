@@ -1,7 +1,7 @@
 /*
  * EncabezadoPagina
  * Qué hace: muestra la franja oscura con etiqueta, título de dos líneas y descripción.
- * Reemplaza: el <header> escrito a mano en destinos.html, experiencias.html y reservas.html.
+ * Reemplaza: el <header> escrito a mano en destinos.html, experiencias.html y reservas.html (sitio original).
  * Recibe (props): etiqueta, titulo, tituloResaltado, descripcion.
  */
 function EncabezadoPagina({ etiqueta, titulo, tituloResaltado, descripcion }) {

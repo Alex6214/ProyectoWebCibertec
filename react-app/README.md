@@ -1,6 +1,6 @@
 # AdrenaLima · Vite + React
 
-Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). Es la versión en **React** del sitio hecho con HTML, Bootstrap y JavaScript: tiene las mismas 4 vistas (**Inicio, Destinos, Experiencias y Reservar**) en una sola página que se navega sin recargar.
+Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). Es la versión en **React** del sitio hecho con HTML, Bootstrap y JavaScript: tiene las mismas 4 vistas (**Inicio, Destinos, Actividades adicionales y Reservar**) en una sola página que se navega sin recargar.
 
 ## Estructura de `src/`
 
@@ -8,11 +8,11 @@ Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). E
 src/
 ├── main.jsx          # importa Bootstrap y dibuja <App />
 ├── App.jsx           # guarda la vista activa y decide qué vista mostrar
-├── datos/            # destinos.js y experiencias.js: arreglos con el contenido de las tarjetas
+├── datos/            # destinos.js y actividadesAdicionales.js: arreglos con el contenido de las tarjetas
 ├── utilidades/       # validaciones.js: validarDatos, validarFecha, fechaMinimaHoy
 ├── componentes/      # BarraNavegacion, PiePagina, EncabezadoPagina, TarjetaDestino,
-│                     # TarjetaExperiencia, FiltroCategorias, FormularioReserva, ResumenSolicitud
-└── vistas/           # Inicio, Destinos, Experiencias, Reservar
+│                     # TarjetaActividad, FiltroCategorias, FormularioReserva, ResumenSolicitud
+└── vistas/           # Inicio, Destinos, ActividadesAdicionales, Reservar
 ```
 
 Las imágenes están en `public/imagenes/`. La explicación de cada cambio y de los conceptos de React está en [docs/MIGRACION.md](docs/MIGRACION.md).
