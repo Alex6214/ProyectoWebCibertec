@@ -6,15 +6,16 @@
  * Recibe (props): ninguna.
  */
 import { useState } from "react"
-import actividadesAdicionales from "../datos/actividadesAdicionales.js"
+import destinos from "../datos/destinos.js"
 import { validarDatos, validarFecha, fechaMinimaHoy } from "../utilidades/validaciones.js"
 import ResumenSolicitud from "./ResumenSolicitud.jsx"
+import SelectorActividades from "./SelectorActividades.jsx"
 
 // Valores con los que empieza el formulario; personas empieza en "2" como en el sitio original.
 const datosIniciales = {
   nombre: "",
   correo: "",
-  actividad: "",
+  destinoId: "",
   fecha: "",
   personas: "2",
   mensajeAdicional: "",
@@ -81,8 +82,10 @@ function FormularioReserva() {
     }
 
     // 3. Mostrar el resultado y el mensaje temporal
+    // El estado guarda el id del destino; para el resumen se busca su nombre en destinos.js.
+    const destinoElegido = destinos.find((destino) => destino.id === datos.destinoId)
     setError("")
-    setSolicitud(datos)
+    setSolicitud({ ...datos, destino: destinoElegido.nombre })
     setExito(true)
     // A los 3 segundos se oculta la alerta verde, igual que antes; el resumen se queda.
     setTimeout(() => setExito(false), 3000)
@@ -126,19 +129,19 @@ function FormularioReserva() {
             />
           </div>
           <div className="col-md-6">
-            <label htmlFor="selectActividad" className="form-label fw-semibold">Actividad</label>
+            <label htmlFor="selectDestino" className="form-label fw-semibold">Destino</label>
             <select
-              id="selectActividad"
-              name="actividad"
+              id="selectDestino"
+              name="destinoId"
               className="form-select form-select-lg"
-              value={datos.actividad}
+              value={datos.destinoId}
               onChange={manejarCambio}
             >
               <option value="">Selecciona una opción</option>
-              {/* Las opciones salen del mismo arreglo que las tarjetas: si se agrega una actividad, aparece aquí. */}
-              {actividadesAdicionales.map((actividad) => (
-                <option key={actividad.nombre} value={actividad.nombre}>
-                  {actividad.nombre}
+              {/* Las opciones salen de destinos.js: si se agrega un destino, aparece aquí sin tocar este archivo. */}
+              {destinos.map((destino) => (
+                <option key={destino.id} value={destino.id}>
+                  {destino.nombre}
                 </option>
               ))}
             </select>
@@ -166,6 +169,10 @@ function FormularioReserva() {
               value={datos.personas}
               onChange={manejarCambio}
             />
+          </div>
+          <div className="col-12 mt-4">
+            {/* Nuevo: al cambiar la key, React crea el selector desde cero; así se borra la actividad del destino anterior. */}
+            <SelectorActividades key={datos.destinoId} destinoId={datos.destinoId} personas={datos.personas} />
           </div>
           <div className="col-12">
             <label htmlFor="textareaMensaje" className="form-label fw-semibold">Mensaje adicional</label>

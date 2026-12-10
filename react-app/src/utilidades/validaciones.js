@@ -14,7 +14,7 @@ export function validarDatos(datos) {
   if (
     datos.nombre.trim() === "" ||
     datos.correo.trim() === "" ||
-    datos.actividad === "" ||
+    datos.destinoId === "" ||
     datos.fecha === "" ||
     datos.personas === ""
   ) {
