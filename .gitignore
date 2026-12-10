@@ -1,3 +1,6 @@
 #Adicional
 ~$*
 *.tmp
+
+# Prompt de trabajo para Claude Code (no se versiona)
+PROMPT_migracion_react.md
