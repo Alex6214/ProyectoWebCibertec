@@ -1,7 +1,7 @@
 /*
  * TarjetaActividad
  * Qué hace: dibuja la tarjeta de una actividad adicional con su foto, destino, precio y duración.
- * Reemplaza: las 6 tarjetas escritas a mano en paginas/experiencias.html (sitio original).
+ * Reemplaza: las tarjetas escritas a mano en paginas/experiencias.html (sitio original).
  * Recibe (props): actividad (objeto de datos/actividadesAdicionales.js), destino (su destino en datos/destinos.js).
  */
 import { formatearSoles } from "../utilidades/carrito.js"

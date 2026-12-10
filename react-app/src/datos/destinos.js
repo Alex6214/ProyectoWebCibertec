@@ -8,30 +8,38 @@
  * Campos de cada destino:
  *   id          → id del HTML; permite bajar hasta la tarjeta desde «Descubrir». Las actividades
  *                 lo usan en su campo destinoId: si se cambia aquí, hay que cambiarlo también allá.
- *   color       → color de Bootstrap para la etiqueta (info, success, warning, primary); también
+ *   color       → color de Bootstrap para la etiqueta (danger, success, warning, primary); también
  *                 colorea la etiqueta de las tarjetas de actividades de este destino.
- *   precioTraslado → número en soles por persona (ida y vuelta, referencial); lo usará el carrito.
+ *   precioTraslado → número en soles por persona (ida y vuelta, referencial); lo usa el carrito.
  *   zona, descripcion, iconos → se usan en la vista Destinos (tarjeta completa).
  *   destacado, categoria, resumen → se usan en Inicio (tarjeta resumida).
+ *   ubicacion, comoLlegar, duracion, edadMinima → texto para la ficha «Ver itinerario».
+ *                 Por ahora solo los tiene Autisha; los demás destinos aún no tienen ficha.
  */
 const destinos = [
   {
-    id: "destinoCosta",
-    nombre: "Costa Verde",
-    imagen: "/imagenes/costa-verde.webp",
-    alt: "Vista panorámica de la costa de Lima",
-    color: "info",
-    precioTraslado: 20,
-    zona: "Miraflores y Barranco",
+    // Datos tomados de la hoja «Autisha» de fichas destinos/Fichas.xlsx (sección «1. Destino»).
+    id: "destinoAutisha",
+    nombre: "Cañón de Autisha",
+    imagen: "/imagenes/autisha-portada.png",
+    alt: "Visitante con casco frente a la cascada subterránea Sheque, que cae a una poza turquesa dentro del cañón",
+    color: "danger",
+    precioTraslado: 120,
+    zona: "Huarochirí",
     descripcion:
-      "Un recorrido junto al océano Pacífico, con miradores, parques y playas urbanas. Ideal para caminar, tomar fotografías y contemplar el atardecer.",
+      "Cañón de paredes de más de 200 metros en el valle de Santa Eulalia, con túneles, una cueva de murciélagos y la cascada subterránea Sheque. Ideal para caminar, hacer rápel y vivir un día de aventura cerca de Lima.",
     iconos: [
-      { icono: "bi-camera", texto: "Miradores" },
-      { icono: "bi-water", texto: "Mar" },
+      { icono: "bi-signpost-split", texto: "Caminata" },
+      { icono: "bi-arrow-down-circle", texto: "Rápel" },
     ],
+    // Destacado para que Inicio siga mostrando 3 destinos (ocupa el lugar del destino de la costa que reemplazó).
     destacado: true,
-    categoria: "Costa",
-    resumen: "Acantilados, mar y atardeceres para disfrutar la ciudad desde otra perspectiva.",
+    categoria: "Cañón",
+    resumen: "Paredes de roca, túneles y una cascada subterránea a tres horas de Lima.",
+    ubicacion: "Valle de Santa Eulalia, provincia de Huarochirí, Lima",
+    comoLlegar: "Unas 3 horas por la Carretera Central, pasando por Chaclacayo y Chosica.",
+    duracion: "Día completo (unas 13 horas)",
+    edadMinima: "15 años (puenting: 18 años)",
   },
   {
     id: "destinoLomas",

@@ -1,7 +1,7 @@
 /*
  * actividadesAdicionales.js
  * Qué hace: guarda los datos de cada actividad adicional en un arreglo de objetos.
- * Reemplaza: las 6 tarjetas escritas a mano en paginas/experiencias.html (sitio original) y las opciones del <select> de reservas.html.
+ * Reemplaza: las tarjetas escritas a mano en paginas/experiencias.html (sitio original) y las opciones del <select> de reservas.html.
  * Recibe (props): no es un componente; ActividadesAdicionales.jsx y FormularioReserva.jsx importan este arreglo.
  *
  * Campos de cada actividad:
@@ -9,6 +9,7 @@
  *   destinoId → id del destino en datos/destinos.js. Es el ÚNICO lugar donde se dice a qué destino
  *               pertenece la actividad: el filtro de tarjetas y el formulario leen este mismo campo.
  *   precio    → número en soles por persona; el texto «Desde S/ 90.00» se arma al mostrarlo.
+ *   requisitos → texto opcional (edad, salud); solo algunas actividades lo tienen.
  */
 const actividadesAdicionales = [
   {
@@ -42,34 +43,16 @@ const actividadesAdicionales = [
     duracion: "2 horas",
   },
   {
-    id: "actividadParapente",
-    nombre: "Parapente en Costa Verde",
-    destinoId: "destinoCosta",
-    precio: 250,
-    imagen: "/imagenes/parapente-en-costa-verde.png",
-    alt: "Costa del Pacífico",
-    descripcion: "Contempla la costa desde el aire con un piloto y proveedor autorizado.",
-    duracion: "Según clima",
-  },
-  {
-    id: "actividadRutaFotografica",
-    nombre: "Ruta fotográfica",
-    destinoId: "destinoCosta",
-    precio: 35,
-    imagen: "/imagenes/ruta-fotografica.png",
-    alt: "Fauna en paisaje natural",
-    descripcion: "Descubre rincones naturales y practica fotografía de paisaje.",
-    duracion: "3 horas",
-  },
-  {
-    id: "actividadDiaPlaya",
-    nombre: "Día de playa",
-    destinoId: "destinoCosta",
-    precio: 30,
-    imagen: "/imagenes/dia-de-playa.jpg",
-    alt: "Olas del océano",
-    descripcion: "Disfruta el litoral limeño y sus paisajes costeros.",
-    duracion: "Medio día",
+    // Datos tomados de la hoja «Autisha» de fichas destinos/Fichas.xlsx (sección «3. Actividad adicional»).
+    id: "actividadPuentingAutisha",
+    nombre: "Puenting en el puente Autisha",
+    destinoId: "destinoAutisha",
+    precio: 100,
+    imagen: "/imagenes/puenting-autisha-portada.png",
+    alt: "Persona saltando en puenting desde el puente Autisha mientras los instructores la sueltan desde la baranda",
+    descripcion: "Salta desde el puente Autisha con arnés y cuerdas, bajo la supervisión de instructores.",
+    duracion: "1 hora y media",
+    requisitos: "Mayores de 18 años. No apto para personas con problemas de salud o discapacidad grave.",
   },
 ]
 
