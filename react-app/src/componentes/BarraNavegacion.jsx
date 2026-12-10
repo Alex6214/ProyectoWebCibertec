@@ -1,17 +1,17 @@
 /*
  * BarraNavegacion
- * Qué hace: muestra el logo, los enlaces y el botón «Planifica tu viaje».
+ * Qué hace: muestra el logo, los enlaces y el botón «Reserva tu viaje».
  * Reemplaza: el <nav> repetido en las 4 páginas HTML y el menú móvil de bootstrap.bundle.js.
  * Recibe (props): vistaActual, cambiarVista.
  */
 import { useState } from "react"
 
 // Lista de enlaces: así el <li> se escribe una sola vez y se repite con .map().
+// Reservar no está aquí: su único acceso en la barra es el botón «Reserva tu viaje».
 const enlaces = [
   { vista: "inicio", texto: "Inicio" },
   { vista: "destinos", texto: "Destinos" },
   { vista: "experiencias", texto: "Experiencias" },
-  { vista: "reservar", texto: "Reservar" },
 ]
 
 // Nuevo: los props llegan como un objeto; con { vistaActual, cambiarVista } sacamos sus valores.
@@ -73,8 +73,15 @@ function BarraNavegacion({ vistaActual, cambiarVista }) {
               </li>
             ))}
             <li className="nav-item ms-lg-2">
-              <a className="btn btn-warning fw-semibold px-3" href="#" onClick={(event) => irA(event, "reservar")}>
-                <i className="bi bi-calendar-check me-1"></i>Planifica tu viaje
+              {/* Como ya no hay enlace «Reservar», el botón se marca activo cuando esa es la vista actual. */}
+              {/* "active" solo aclara un poco el amarillo; el borde blanco (border-2 border-light) hace visible el cambio. */}
+              <a
+                className={`btn btn-warning fw-semibold px-3 ${vistaActual === "reservar" ? "active border-2 border-light" : ""}`}
+                aria-current={vistaActual === "reservar" ? "page" : undefined}
+                href="#"
+                onClick={(event) => irA(event, "reservar")}
+              >
+                <i className="bi bi-calendar-check me-1"></i>Reserva tu viaje
               </a>
             </li>
           </ul>

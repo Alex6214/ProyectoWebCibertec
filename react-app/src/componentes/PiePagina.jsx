@@ -35,7 +35,7 @@ function PiePagina({ cambiarVista }) {
               Experiencias
             </a>
             <a className="text-white-50 text-decoration-none" href="#" onClick={(event) => irA(event, "reservar")}>
-              Reservas
+              Reserva tu viaje
             </a>
           </nav>
         </div>
