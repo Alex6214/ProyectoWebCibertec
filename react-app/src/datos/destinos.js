@@ -14,6 +14,8 @@
  *   zona, descripcion, iconos → se usan en la vista Destinos (tarjeta completa).
  *   destacado, categoria, resumen → se usan en Inicio (tarjeta resumida).
  *   ubicacion, comoLlegar, duracion, edadMinima → texto para la ficha «Ver itinerario».
+ *   itinerario  → arreglo de { numero, tipo, horario, actividad }; tipo es "Básico" o "Adicional".
+ *                 Si un destino no tiene este campo, su tarjeta no muestra el botón «Ver itinerario».
  *                 Por ahora solo los tiene Autisha; los demás destinos aún no tienen ficha.
  */
 const destinos = [
@@ -40,6 +42,19 @@ const destinos = [
     comoLlegar: "Unas 3 horas por la Carretera Central, pasando por Chaclacayo y Chosica.",
     duracion: "Día completo (unas 13 horas)",
     edadMinima: "15 años (puenting: 18 años)",
+    // Sección «2. Itinerario» del Excel. Las filas "Adicional" se cobran aparte del traslado.
+    itinerario: [
+      { numero: 1, tipo: "Básico", horario: "04:20 – 04:55", actividad: "Recojo en Plaza Norte (04:20) y en La Rambla San Borja (04:55)." },
+      { numero: 2, tipo: "Básico", horario: "05:00 – 07:00", actividad: "Viaje por la Carretera Central hacia el valle de Santa Eulalia." },
+      { numero: 3, tipo: "Básico", horario: "07:00 – 07:30", actividad: "Parada en Chosica para desayunar y comprar productos locales (consumo por cuenta del visitante)." },
+      { numero: 4, tipo: "Básico", horario: "07:30 – 08:30", actividad: "Llegada a Autisha, charla de seguridad, entrega de equipo y caminata de 15 minutos a la entrada del cañón." },
+      { numero: 5, tipo: "Básico", horario: "08:30 – 10:00", actividad: "Descenso en rápel de unos 30 metros con instructor." },
+      { numero: 6, tipo: "Básico", horario: "10:00 – 11:45", actividad: "Recorrido por túneles, cueva de los murciélagos y cascada subterránea Sheque." },
+      { numero: 7, tipo: "Básico", horario: "11:45 – 12:45", actividad: "Ascenso por una antigua mina, con escaleras y pasadizos (esfuerzo moderado)." },
+      { numero: 8, tipo: "Básico", horario: "12:45 – 13:45", actividad: "Pausa para almorzar (consumo por cuenta del visitante)." },
+      { numero: 9, tipo: "Adicional", horario: "13:45 – 15:15", actividad: "Puenting en el puente Autisha (mayores de 18 años)." },
+      { numero: 10, tipo: "Básico", horario: "15:15 – 19:00", actividad: "Regreso a Lima y llegada a los puntos de recojo (la hora puede variar por el tráfico)." },
+    ],
   },
   {
     id: "destinoLomas",

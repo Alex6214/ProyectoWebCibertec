@@ -1,15 +1,24 @@
 /*
  * Destinos
- * Qué hace: muestra los 4 destinos completos y, si se llegó desde «Descubrir», baja hasta el elegido.
+ * Qué hace: muestra los 4 destinos completos, baja hasta el elegido si se llegó desde «Descubrir» o
+ *           «Ver destino», y abre la ficha «Ver itinerario» del destino que se pulse.
  * Reemplaza: el contenido de paginas/destinos.html y los enlaces destinos.html#costa, #lomas, #lunahuana.
  * Recibe (props): destinoElegido (id del destino o "" si se entró desde el menú).
  */
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import destinos from "../datos/destinos.js"
 import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
 import TarjetaDestino from "../componentes/TarjetaDestino.jsx"
+import FichaDestino from "../componentes/FichaDestino.jsx"
 
 function Destinos({ destinoElegido }) {
+  // Id del destino cuya ficha está abierta; "" significa que no hay ninguna ficha abierta.
+  // Reemplaza a bootstrap.bundle.js, igual que menuAbierto en la barra.
+  const [fichaAbierta, setFichaAbierta] = useState("")
+
+  // undefined si no hay ficha abierta; por eso FichaDestino se dibuja solo cuando hay un destino.
+  const destinoFicha = destinos.find((destino) => destino.id === fichaAbierta)
+
   // Nuevo: useEffect ejecuta código después de que React dibuja la vista.
   // Es necesario aquí: la tarjeta no existe en la página hasta que la vista se dibuja, y recién ahí se puede bajar hasta ella.
   useEffect(() => {
@@ -32,7 +41,7 @@ function Destinos({ destinoElegido }) {
           {destinos.map((destino) => (
             // scrollMarginTop deja espacio para la barra fija; sin él, la barra taparía el inicio de la tarjeta.
             <div className="col-lg-6" id={destino.id} key={destino.id} style={{ scrollMarginTop: "90px" }}>
-              <TarjetaDestino destino={destino} resumida={false} />
+              <TarjetaDestino destino={destino} resumida={false} alVerItinerario={setFichaAbierta} />
             </div>
           ))}
         </div>
@@ -41,6 +50,7 @@ function Destinos({ destinoElegido }) {
           Las fotografías son ilustrativas. Verifica accesos, temporadas y condiciones de visita antes de viajar.
         </aside>
       </section>
+      {destinoFicha && <FichaDestino destino={destinoFicha} cerrar={() => setFichaAbierta("")} />}
     </main>
   )
 }
