@@ -5,43 +5,72 @@
  * Recibe (props): no es un componente; FormularioReserva.jsx y SelectorActividades.jsx importan estas funciones.
  *
  * Son funciones puras: solo usan lo que reciben por parámetro y no leen ni cambian la página.
- * Las funciones del carrito devuelven el mensaje de error o "" si todo está bien.
+ * Cada función revisa UN campo y devuelve su mensaje de error o "" si está bien.
+ * validarFormulario las llama a todas y junta los resultados en el objeto errores.
  */
 import { estaEnCarrito, superaGrupo } from "./carrito.js"
 
-// Devuelve "vacio", "nombre", "correo", "personas" u "ok", igual que en el sitio original.
-export function validarDatos(datos) {
-  // personas llega como texto desde el input; "" significa que el campo quedó vacío.
-  // Antes se leía document.getElementById("personas").value; ahora el dato llega por parámetro.
-  if (
-    datos.nombre.trim() === "" ||
-    datos.correo.trim() === "" ||
-    datos.destinoId === "" ||
-    datos.fecha === "" ||
-    datos.personas === ""
-  ) {
-    return "vacio"
+// Revisa todos los campos de una vez y devuelve un mensaje por campo ("" = sin error).
+// Antes validarDatos se detenía en el primer error; así se pueden marcar todos los campos a la vez.
+export function validarFormulario(datos, actividades) {
+  return {
+    nombre: validarNombre(datos.nombre),
+    correo: validarCorreo(datos.correo),
+    destino: validarDestino(datos.destinoId),
+    fecha: validarFecha(datos.fecha),
+    personas: validarPersonas(datos.personas),
+    // Number convierte el texto del input en número para compararlo con la cantidad de cada actividad.
+    carrito: validarCarrito(actividades, Number(datos.personas)),
+    acepto: validarAcepto(datos.acepto),
   }
-
-  if (datos.nombre.trim().length < 3) {
-    return "nombre"
-  }
-
-  if (datos.correo.indexOf("@") === -1 || datos.correo.indexOf(".") === -1) {
-    return "correo"
-  }
-
-  // Number convierte el texto del input en número para poder compararlo.
-  const personas = Number(datos.personas)
-  if (personas < 1 || personas > 15) {
-    return "personas"
-  }
-
-  return "ok"
 }
 
-// Devuelve true si la fecha elegida es hoy o un día futuro.
+export function validarNombre(nombre) {
+  if (nombre.trim() === "") {
+    return "Escribe tu nombre completo."
+  }
+  if (nombre.trim().length < 3) {
+    return "El nombre debe tener al menos 3 letras"
+  }
+  return ""
+}
+
+export function validarCorreo(correo) {
+  if (correo.trim() === "" || correo.indexOf("@") === -1 || correo.indexOf(".") === -1) {
+    return "Ingresa un correo válido"
+  }
+  return ""
+}
+
+export function validarDestino(destinoId) {
+  if (destinoId === "") {
+    return "Selecciona un destino."
+  }
+  return ""
+}
+
+// personas llega como texto desde el input; "" significa que el campo quedó vacío.
+export function validarPersonas(personas) {
+  const numero = Number(personas)
+  if (personas === "" || numero < 1 || numero > 15) {
+    return "Las personas deben estar entre 1 y 15"
+  }
+  return ""
+}
+
+export function validarAcepto(acepto) {
+  if (!acepto) {
+    return "Debes confirmar que los datos son correctos"
+  }
+  return ""
+}
+
+// La fecha debe estar elegida y ser hoy o un día futuro.
 export function validarFecha(fecha) {
+  if (fecha === "") {
+    return "Selecciona una fecha."
+  }
+
   const hoy = new Date()
   hoy.setHours(0, 0, 0, 0)
   const fechaElegida = new Date(fecha + "T00:00:00")
@@ -53,10 +82,10 @@ export function validarFecha(fecha) {
   */
 
   if (fechaElegida < hoy) {
-    return false
+    return "La fecha no puede ser anterior a hoy"
   }
 
-  return true
+  return ""
 }
 
 // Devuelve la fecha de hoy en hora local con el formato "AAAA-MM-DD" que exige el atributo min.
