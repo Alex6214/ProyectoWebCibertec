@@ -7,16 +7,28 @@
 import { useState } from "react"
 import BarraNavegacion from "./componentes/BarraNavegacion.jsx"
 import PiePagina from "./componentes/PiePagina.jsx"
+import Inicio from "./vistas/Inicio.jsx"
+import Destinos from "./vistas/Destinos.jsx"
 
 function App() {
   // Nuevo: useState devuelve el valor actual (vista) y la función para cambiarlo (setVista).
   // Empieza en "inicio" porque es la página que antes abría index.html.
   const [vista, setVista] = useState("inicio")
+  // Guarda el id del destino elegido con «Descubrir»; "" significa que no hay que bajar a ninguna tarjeta.
+  const [destinoElegido, setDestinoElegido] = useState("")
 
   function cambiarVista(nombre) {
     setVista(nombre)
+    // Se limpia para que, al volver a Destinos desde el menú, no baje a una tarjeta elegida antes.
+    setDestinoElegido("")
     // Al cambiar de vista la página no se recarga, así que el navegador se quedaría a mitad de scroll.
     window.scrollTo(0, 0)
+  }
+
+  function verDestino(idDestino) {
+    setDestinoElegido(idDestino)
+    // No se sube al inicio: la vista Destinos se encarga de bajar hasta la tarjeta elegida.
+    setVista("destinos")
   }
 
   return (
@@ -25,11 +37,17 @@ function App() {
       {/* Nuevo: cambiarVista se pasa como prop para que la barra pueda cambiar el estado de App. */}
       <BarraNavegacion vistaActual={vista} cambiarVista={cambiarVista} />
 
-      {/* Temporal: en las Fases 3, 4 y 5 este bloque se reemplaza por las vistas reales. */}
-      <main className="container py-5">
-        <h1 className="h3 fw-bold">Vista actual: {vista}</h1>
-        <p className="text-secondary">El contenido de esta vista se agregará en las siguientes fases.</p>
-      </main>
+      {/* Nuevo: con && se dibuja la vista solo si la condición es verdadera (renderizado condicional). */}
+      {vista === "inicio" && <Inicio cambiarVista={cambiarVista} verDestino={verDestino} />}
+      {vista === "destinos" && <Destinos destinoElegido={destinoElegido} />}
+
+      {/* Temporal: en las Fases 4 y 5 este bloque se reemplaza por Experiencias y Reservar. */}
+      {(vista === "experiencias" || vista === "reservar") && (
+        <main className="container py-5">
+          <h1 className="h3 fw-bold">Vista actual: {vista}</h1>
+          <p className="text-secondary">El contenido de esta vista se agregará en las siguientes fases.</p>
+        </main>
+      )}
 
       <PiePagina cambiarVista={cambiarVista} />
     </>
