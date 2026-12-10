@@ -11,7 +11,7 @@ src/
 ├── datos/            # destinos.js y actividadesAdicionales.js: arreglos con el contenido de las tarjetas
 ├── utilidades/       # validaciones.js: validarDatos, validarFecha, fechaMinimaHoy
 ├── componentes/      # BarraNavegacion, PiePagina, EncabezadoPagina, TarjetaDestino,
-│                     # TarjetaActividad, FiltroCategorias, FormularioReserva, ResumenSolicitud
+│                     # TarjetaActividad, FiltroDestinos, FormularioReserva, ResumenSolicitud
 └── vistas/           # Inicio, Destinos, ActividadesAdicionales, Reservar
 ```
 

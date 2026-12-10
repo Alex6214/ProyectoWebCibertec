@@ -1,23 +1,30 @@
 /*
  * ActividadesAdicionales
- * Qué hace: guarda la categoría elegida y muestra solo las actividades adicionales de esa categoría.
+ * Qué hace: guarda el destino elegido en el filtro y muestra solo las actividades adicionales de ese destino.
  * Reemplaza: el contenido de paginas/experiencias.html (sitio original) y la función activarFiltros().
  * Recibe (props): ninguna.
  */
 import { useState } from "react"
 import actividadesAdicionales from "../datos/actividadesAdicionales.js"
+import destinos from "../datos/destinos.js"
 import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
-import FiltroCategorias from "../componentes/FiltroCategorias.jsx"
+import FiltroDestinos from "../componentes/FiltroDestinos.jsx"
 import TarjetaActividad from "../componentes/TarjetaActividad.jsx"
 
 function ActividadesAdicionales() {
-  // Empieza en "todas" porque así abría la página original (botón «Todas» activo).
-  const [categoria, setCategoria] = useState("todas")
+  // "todos" muestra todas las tarjetas, igual que el botón «Todas» de la página original.
+  const [destinoFiltro, setDestinoFiltro] = useState("todos")
 
-  // Antes se ocultaban tarjetas con la clase d-none; ahora las que no coinciden simplemente no se dibujan.
+  // Se compara el destinoId de cada actividad con el destino elegido; las que no coinciden no se dibujan.
   const actividadesVisibles = actividadesAdicionales.filter(
-    (actividad) => categoria === "todas" || actividad.categoria === categoria,
+    (actividad) => destinoFiltro === "todos" || actividad.destinoId === destinoFiltro,
   )
+
+  // Devuelve el destino al que pertenece una actividad, para mostrar su nombre y color en la tarjeta.
+  function buscarDestino(destinoId) {
+    // Nuevo: .find() devuelve el primer elemento que cumple la condición (aquí, el destino con ese id).
+    return destinos.find((destino) => destino.id === destinoId)
+  }
 
   return (
     <main>
@@ -28,19 +35,19 @@ function ActividadesAdicionales() {
         descripcion="Planes para quienes buscan naturaleza, emoción y momentos diferentes."
       />
       <section className="container py-5">
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
           <div>
             <h2 className="h2 fw-bold mb-1">Encuentra tu actividad</h2>
-            <p className="text-secondary mb-0">Filtra las actividades por categoría.</p>
+            <p className="text-secondary mb-0">Filtra las actividades por destino.</p>
           </div>
-          {/* Nuevo: se pasa setCategoria como prop para que el filtro pueda cambiar el estado de esta vista. */}
-          <FiltroCategorias categoriaActual={categoria} cambiarCategoria={setCategoria} />
+          {/* Nuevo: se pasa setDestinoFiltro como prop para que el filtro pueda cambiar el estado de esta vista. */}
+          <FiltroDestinos destinoActual={destinoFiltro} cambiarDestino={setDestinoFiltro} />
         </div>
         <div className="row g-4">
-          {/* El nombre sirve de key porque no se repite entre actividades. */}
+          {/* El id sirve de key porque no se repite entre actividades. */}
           {actividadesVisibles.map((actividad) => (
-            <div className="col-md-6 col-lg-4" key={actividad.nombre}>
-              <TarjetaActividad actividad={actividad} />
+            <div className="col-md-6 col-lg-4" key={actividad.id}>
+              <TarjetaActividad actividad={actividad} destino={buscarDestino(actividad.destinoId)} />
             </div>
           ))}
         </div>
