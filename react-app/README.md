@@ -21,6 +21,7 @@ Las imágenes están en `public/imagenes/`. La explicación de cada cambio y de 
 
 ```bash
 npm install      # instala las dependencias (solo la primera vez)
+cd react-app     # nos situamos en la carpeta con las dependencias del sitio web
 npm run dev      # servidor de desarrollo en http://localhost:5173
 npm run build    # versión final en dist/
 npm run lint     # revisa el código con ESLint
