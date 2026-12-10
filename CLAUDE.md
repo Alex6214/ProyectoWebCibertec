@@ -12,7 +12,7 @@ Mi nivel es inicial; el código debe poder explicarlo cualquier integrante.
 - **Evita:** clases, TypeScript, React Router, Context, `useReducer`, hooks personalizados, `fetch`, `async/await`, `localStorage`, PropTypes y librerías extra. La única dependencia nueva permitida es Bootstrap (y Bootstrap Icons).
 - Estilos: **solo clases de Bootstrap**. CSS propio solo si es imprescindible, en un único archivo y con un comentario que diga por qué.
 - HTML semántico (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `label`, `ol`); `div` solo para la cuadrícula de Bootstrap o cuando Bootstrap lo exija.
-- `id` descriptivos con prefijo del elemento: `formReserva`, `inputNombre`, `inputCorreo`, `selectActividad`, `inputFecha`, `inputPersonas`, `textareaMensaje`, `checkboxAcepto`.
+- `id` descriptivos con prefijo del elemento: `formReserva`, `inputNombre`, `inputCorreo`, `selectDestino`, `inputFecha`, `inputPersonas`, `selectActividad`, `inputCantidadActividad`, `buttonAgregarActividad`, `tableCarrito`, `tbodyCarrito`, `textareaMensaje`, `checkboxAcepto`.
 - Mantén el flujo del formulario: **obtener datos → validar → mostrar**.
 
 ## Comentarios en el código

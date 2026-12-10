@@ -3,33 +3,37 @@
 ## 1. Resumen
 
 El sitio pasó de 4 páginas HTML con Bootstrap y `js/app.js` a una **SPA** (aplicación de una sola página) hecha con **Vite + React**.
-El contenido, el diseño y las validaciones son los mismos; ahora la barra, el pie y las tarjetas se escriben una sola vez como componentes y se navega sin recargar.
-Los textos de destinos y experiencias están en arreglos de datos, así que agregar uno no exige copiar HTML.
+El contenido, el diseño y las validaciones se conservaron; ahora la barra, el pie y las tarjetas se escriben una sola vez como componentes y se navega sin recargar.
+Los textos de destinos y actividades adicionales están en arreglos de datos, así que agregar uno no exige copiar HTML. Después de la migración se agregó un carrito en Reservar (ver sección 7).
+
+> Los nombres de archivo del sitio original (por ejemplo `paginas/experiencias.html`) se mantienen tal cual en este documento porque así se llaman en esa carpeta.
 
 ## 2. Antes → después
 
 | Sitio original | En React |
 |---|---|
-| `index.html`, `paginas/destinos.html`, `experiencias.html`, `reservas.html` | Vistas `Inicio.jsx`, `Destinos.jsx`, `Experiencias.jsx`, `Reservar.jsx`, elegidas por el estado `vista` en `App.jsx` |
+| `index.html`, `paginas/destinos.html`, `experiencias.html`, `reservas.html` | Vistas `Inicio.jsx`, `Destinos.jsx`, `ActividadesAdicionales.jsx`, `Reservar.jsx`, elegidas por el estado `vista` en `App.jsx` |
 | Enlaces `href="paginas/…html"` | Función `cambiarVista(nombre)` en `App.jsx` |
 | Enlaces `destinos.html#costa`, `#lomas`, `#lunahuana` | Función `verDestino(id)` + estado `destinoElegido` + `useEffect` en `Destinos.jsx` |
-| `<nav>` repetido en las 4 páginas | `componentes/BarraNavegacion.jsx` |
+| `<nav>` repetido en las 4 páginas | `componentes/BarraNavegacion.jsx` (enlaces Inicio, Destinos, Actividades y botón «Reserva tu viaje») |
 | Menú móvil con `bootstrap.bundle.min.js` | Estado `menuAbierto` en `BarraNavegacion.jsx` (agrega la clase `show`) |
 | `<footer>` repetido en las 4 páginas | `componentes/PiePagina.jsx` |
 | `ponerAnio()` y `data-year` | `new Date().getFullYear()` dentro de `PiePagina.jsx` |
 | `<header>` oscuro de Destinos, Experiencias y Reservas | `componentes/EncabezadoPagina.jsx` |
 | Tarjetas de destinos escritas a mano | `datos/destinos.js` + `componentes/TarjetaDestino.jsx` |
-| Tarjetas de experiencias escritas a mano | `datos/experiencias.js` + `componentes/TarjetaExperiencia.jsx` |
-| Botones `data-filter` | `componentes/FiltroCategorias.jsx` |
-| `activarFiltros()` y la clase `d-none` | Estado `categoria` en `Experiencias.jsx` + `.filter()` del arreglo |
+| Tarjetas de `experiencias.html` escritas a mano | `datos/actividadesAdicionales.js` + `componentes/TarjetaActividad.jsx` |
+| Botones `data-filter` (por categoría) | `componentes/FiltroDestinos.jsx` (un botón por destino, generado desde `destinos.js`) |
+| `activarFiltros()` y la clase `d-none` | Estado `destinoFiltro` en `ActividadesAdicionales.jsx` + `.filter()` por `destinoId` |
 | `<form id="bookingForm">` | `componentes/FormularioReserva.jsx` (`id="formReserva"`) |
+| `<select>` de experiencias escrito a mano | Lista **Destino** desde `destinos.js` y lista **Actividad** en `SelectorActividades.jsx`, filtrada por destino |
 | `obtenerDatos()` | Estado `datos` en `FormularioReserva.jsx`, actualizado por `manejarCambio` |
 | `prepararSolicitud()` | Función `manejarEnvio` en `FormularioReserva.jsx` |
-| `validarDatos()`, `validarFecha()` | `utilidades/validaciones.js` (mismas reglas y mensajes) |
+| `validarDatos()` (se detenía en el primer error) | Una función por campo + `validarFormulario()` en `utilidades/validaciones.js`, que devuelve el objeto `errores` |
+| `validarFecha()` | `validarFecha()` en `utilidades/validaciones.js` (ahora devuelve el mensaje o `""`) |
 | `ponerFechaMinima()` | `fechaMinimaHoy()` en `utilidades/validaciones.js`, usada en `min` del input de fecha |
-| `mostrarError()` | Estado `error` → alerta roja |
+| `mostrarError()` | Estado `errores` → cada campo en rojo con `invalid-feedback` + alerta «Revisa los campos marcados en rojo» |
 | `mostrarMensaje()` con `setTimeout` | Estado `exito` → alerta verde que se oculta a los 3 segundos |
-| `mostrarResultado()` con `innerHTML` | Estado `solicitud` + `componentes/ResumenSolicitud.jsx` |
+| `mostrarResultado()` con `innerHTML` | Estado `solicitud` + `componentes/ResumenSolicitud.jsx` (con la tabla y el total) |
 | `<link>` a `css/bootstrap.min.css` y `bootstrap-icons.min.css` | `import` en `src/main.jsx` (paquetes de npm) |
 | `imagenes/` con espacios y tildes | `public/imagenes/` con nombres en minúsculas, sin tildes ni espacios |
 
@@ -37,13 +41,15 @@ Los textos de destinos y experiencias están en arreglos de datos, así que agre
 
 ```
 index.html  →  main.jsx  →  App.jsx  →  vista activa  →  componentes
-(div#root)     (Bootstrap)   (estado vista)   (Inicio, Destinos…)   (tarjetas, filtro, formulario)
+(div#root)     (Bootstrap)   (estado vista)   (Inicio, Destinos,          (tarjetas, filtro, formulario,
+                                               ActividadesAdicionales,      selector, carrito, resumen)
+                                               Reservar)
 ```
 
 1. `index.html` solo tiene `<div id="root">`; `main.jsx` importa Bootstrap y dibuja `<App />` dentro.
-2. `App.jsx` guarda `vista` y `destinoElegido`. Siempre muestra `BarraNavegacion` y `PiePagina`, y en medio solo la vista cuyo nombre coincide con `vista`.
-3. Los datos **bajan por props**: `App` le pasa `cambiarVista` a la barra; `Inicio` le pasa cada `destino` a `TarjetaDestino`.
-4. Los cambios **suben llamando funciones recibidas por props**: la barra llama a `cambiarVista("destinos")` y así cambia el estado que vive en `App`; `FiltroCategorias` llama a `cambiarCategoria`, que es el `setCategoria` de `Experiencias`.
+2. `App.jsx` guarda `vista` y `destinoElegido`. Siempre muestra `BarraNavegacion` y `PiePagina`, y en medio solo la vista cuyo nombre coincide con `vista` (`"inicio"`, `"destinos"`, `"actividadesAdicionales"` o `"reservar"`).
+3. Los datos **bajan por props**: `App` le pasa `cambiarVista` a la barra; `Inicio` le pasa cada `destino` a `TarjetaDestino`; `ActividadesAdicionales` le pasa cada `actividad` y su `destino` a `TarjetaActividad`.
+4. Los cambios **suben llamando funciones recibidas por props**: la barra llama a `cambiarVista("destinos")` y así cambia el estado que vive en `App`; `FiltroDestinos` llama a `cambiarDestino`, que es el `setDestinoFiltro` de `ActividadesAdicionales`.
 5. Cada vez que un estado cambia, React vuelve a dibujar solo lo necesario.
 
 ## 4. Conceptos nuevos de React
@@ -76,7 +82,7 @@ function BarraNavegacion({ vistaActual, cambiarVista }) { … }
 
 **`useState`.** Guarda un dato que, al cambiar con su función `set…`, hace que React vuelva a dibujar el componente.
 ```jsx
-const [categoria, setCategoria] = useState("todas")
+const [destinoFiltro, setDestinoFiltro] = useState("todos")
 ```
 
 **Eventos.** Se escriben en camelCase y reciben una función, no un texto.
@@ -87,9 +93,9 @@ const [categoria, setCategoria] = useState("todas")
 
 **`.map()` con `key`.** Convierte cada elemento de un arreglo en JSX; `key` es un valor único que ayuda a React a seguir cada elemento.
 ```jsx
-{experienciasVisibles.map((experiencia) => (
-  <div className="col-md-6 col-lg-4" key={experiencia.nombre}>
-    <TarjetaExperiencia experiencia={experiencia} />
+{actividadesVisibles.map((actividad) => (
+  <div className="col-md-6 col-lg-4" key={actividad.id}>
+    <TarjetaActividad actividad={actividad} destino={buscarDestino(actividad.destinoId)} />
   </div>
 ))}
 ```
@@ -102,7 +108,7 @@ setDatos({ ...datos, [campo]: valor })
 
 **Renderizado condicional.** Con `&&` algo se dibuja solo si la condición es verdadera; con el ternario se elige entre dos opciones.
 ```jsx
-{error !== "" && <p className="alert alert-danger mt-3 mb-0" role="alert">{error}</p>}
+{exito && <p className="alert alert-success mt-3 mb-0" role="status">¡Se registró correctamente!</p>}
 <div className={`collapse navbar-collapse ${menuAbierto ? "show" : ""}`}>
 ```
 
@@ -115,13 +121,13 @@ useEffect(() => {
 }, [destinoElegido])
 ```
 
-## 5. Cómo agregar un destino o una experiencia
+## 5. Cómo agregar un destino o una actividad adicional
 
-Solo hay que editar el arreglo en `src/datos/`; las tarjetas se dibujan solas con `.map()`.
+Solo hay que editar el arreglo en `src/datos/`; las tarjetas, los filtros y las listas del formulario se dibujan solos con `.map()`. La guía paso a paso, con ejemplos, está en [ACTUALIZAR_ACTIVIDADES.md](ACTUALIZAR_ACTIVIDADES.md).
 
-**Destino nuevo** (`src/datos/destinos.js`): copia un objeto, cambia sus valores y usa un `id` nuevo con prefijo `destino` (por ejemplo `destinoPachacamac`). Con `destacado: true` también aparece en Inicio, y entonces completa `categoria` y `resumen`.
+**Destino nuevo** (`src/datos/destinos.js`): copia un objeto, cambia sus valores, usa un `id` nuevo con prefijo `destino` (por ejemplo `destinoPachacamac`) y define su `precioTraslado`. Con `destacado: true` también aparece en Inicio, y entonces completa `categoria` y `resumen`.
 
-**Experiencia nueva** (`src/datos/experiencias.js`): copia un objeto y cambia sus valores. `categoria` debe ser `"agua"`, `"naturaleza"` o `"aventura"` para que funcione el filtro. Aparece sola en Experiencias y como opción del formulario de Reservar.
+**Actividad nueva** (`src/datos/actividadesAdicionales.js`): copia un objeto, usa un `id` nuevo con prefijo `actividad`, escribe en `destinoId` el `id` del destino al que pertenece y su `precio` como número. Aparece sola en Actividades adicionales (con el filtro de su destino) y en la lista **Actividad** del formulario.
 
 En ambos casos, guarda la foto en `public/imagenes/` (minúsculas, sin tildes ni espacios) y escribe su ruta como `"/imagenes/nombre-de-la-foto.jpg"`.
 
@@ -133,4 +139,81 @@ Desde la carpeta `react-app/`:
 npm install      # instala React, Vite y Bootstrap (solo la primera vez)
 npm run dev      # abre el servidor de desarrollo en http://localhost:5173
 npm run build    # genera la versión final en la carpeta dist/
+npm run lint     # revisa el código con ESLint
+```
+
+## 7. Cambios posteriores a la migración
+
+### 7.1 Los 6 cambios
+
+1. **Un solo acceso a Reservar en la barra.** Se quitó el enlace «Reservar» y quedó solo el botón **«Reserva tu viaje»**, que se marca activo (`active` + borde blanco) cuando la vista es Reservar. El pie y el botón «Organizar mi aventura» de Inicio siguen llevando a Reservar.
+2. **Experiencias → Actividades adicionales.** Se renombraron con `git mv` la vista (`ActividadesAdicionales.jsx`, vista `"actividadesAdicionales"`), la tarjeta (`TarjetaActividad.jsx`) y los datos (`actividadesAdicionales.js`). En la barra y el pie el enlace dice solo «Actividades» para que entre en la barra; el id `selectExperiencia` pasó a `selectActividad`.
+3. **Filtro por destino.** `FiltroCategorias.jsx` pasó a ser `FiltroDestinos.jsx`: el botón «Todos» más uno por destino, generados desde `destinos.js`. Cada actividad guarda su `destinoId` y la etiqueta de la tarjeta muestra el nombre y el color de su destino.
+4. **Listas dinámicas en Reservar.** **Destino** sale de `destinos.js`; **Actividad** muestra solo las actividades cuyo `destinoId` es el destino elegido y está deshabilitada («Primero elige un destino») mientras no haya destino.
+5. **Carrito.** La tabla «Actividades agregadas» siempre muestra el **traslado** (obligatorio, sin papelera, `S/ 0.00` si no hay destino), las actividades agregadas con su subtotal y el **total a pagar**. Una actividad no se repite, su cantidad va de 1 al número de personas, y si el grupo se reduce la fila se marca en amarillo. Cambiar de destino vacía el carrito y muestra un aviso breve.
+6. **Errores por campo.** Al pulsar «Preparar mi solicitud» se revisan todos los campos a la vez; cada campo con error se pinta de rojo (`is-invalid`) con su mensaje debajo (`invalid-feedback`), y sobre el botón aparece «Revisa los campos marcados en rojo». Los errores no cambian mientras se escribe, solo al volver a enviar.
+
+### 7.2 Cómo fluyen los datos en Reservar
+
+```
+FormularioReserva  (estado: datos, actividades, errores, aviso, exito, solicitud)
+ ├── SelectorActividades   recibe destinoId, personas, actividades, agregarActividad
+ │                         estado propio: actividadId, cantidad, errores del selector
+ │                         al pulsar «Agregar» valida y llama a agregarActividad(item)  ──┐
+ ├── CarritoActividades    recibe traslado, actividades, personas, eliminarActividad,      │ el carrito
+ │                         error, editable                                                 │ vive en
+ │                         la papelera llama a eliminarActividad(id)  ─────────────────────┤ FormularioReserva
+ └── ResumenSolicitud      recibe solicitud (copia de datos + traslado + actividades)      │
+                           reutiliza CarritoActividades con editable={false}  ◄────────────┘
+```
+
+- `FormularioReserva` es el único dueño del carrito: `SelectorActividades` y `CarritoActividades` no lo modifican, solo **llaman a las funciones** que reciben por props.
+- El **traslado no se guarda**: se calcula en cada dibujo con `crearTraslado(destinoElegido, numeroPersonas)`, por eso cambia solo cuando cambian el destino o el número de personas.
+- Todos los cálculos están en `utilidades/carrito.js` (`crearTraslado`, `calcularSubtotal`, `calcularTotal`, `formatearSoles`, `estaEnCarrito`, `superaGrupo`) y las reglas en `utilidades/validaciones.js`.
+- `SelectorActividades` recibe `key={datos.destinoId}`: al cambiar de destino, React lo crea desde cero y se borra la actividad elegida antes.
+
+### 7.3 Conceptos nuevos
+
+**Arreglos en estado.** Para agregar se crea un arreglo nuevo con lo anterior más el ítem; React solo vuelve a dibujar si recibe otro arreglo (con `push` modificaría el mismo).
+```jsx
+const [actividades, setActividades] = useState([])
+setActividades([...actividades, item])
+```
+
+**`.filter()` para eliminar.** Devuelve un arreglo nuevo sin el ítem elegido; reemplaza a `splice` y `removeChild` del ejemplo `t2`.
+```jsx
+setActividades(actividades.filter((item) => item.id !== idActividad))
+```
+
+**Objeto `errores`.** Un mensaje por campo; `""` significa sin error. Lo arma `validarFormulario` y el JSX lo usa para pintar cada campo.
+```jsx
+const nuevosErrores = validarFormulario(datos, actividades)
+setErrores(nuevosErrores)
+className={clasesCampo("form-control form-control-lg", errores.nombre)}
+{errores.nombre && <div className="invalid-feedback">{errores.nombre}</div>}
+```
+
+**`Object.values(...).some(...)`.** Convierte el objeto en un arreglo con sus valores y pregunta si alguno cumple la condición; así se sabe si hay algún error sin revisar campo por campo.
+```jsx
+return Object.values(errores).some((mensaje) => mensaje !== "")
+```
+
+**`toFixed(2)`.** Escribe un número con dos decimales, para que todos los montos se vean completos.
+```jsx
+return `S/ ${monto.toFixed(2)}`   // 90 → "S/ 90.00"
+```
+
+**`disabled`.** Con `disabled={true}` el campo no se puede usar; aquí evita elegir una actividad antes que el destino.
+```jsx
+<select id="selectActividad" disabled={sinDestino}>
+```
+
+**`.find()`.** Devuelve el primer elemento que cumple la condición; se usa para obtener el destino de una actividad.
+```jsx
+return destinos.find((destino) => destino.id === destinoId)
+```
+
+**`key` para reiniciar un componente.** Si la `key` cambia, React descarta el componente y crea uno nuevo con su estado inicial.
+```jsx
+<SelectorActividades key={datos.destinoId} destinoId={datos.destinoId} … />
 ```
