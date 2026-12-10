@@ -112,7 +112,8 @@ function FormularioReserva() {
 
     // 3. Mostrar el resultado y el mensaje temporal
     // El estado guarda el id del destino; para el resumen se usa el nombre de destinoElegido.
-    setSolicitud({ ...datos, destino: destinoElegido.nombre })
+    // Se guarda una copia del traslado y del carrito: el resumen no cambia si luego se edita el formulario.
+    setSolicitud({ ...datos, destino: destinoElegido.nombre, traslado: traslado, actividades: actividades })
     setExito(true)
     // A los 3 segundos se oculta la alerta verde, igual que antes; el resumen se queda.
     setTimeout(() => setExito(false), 3000)

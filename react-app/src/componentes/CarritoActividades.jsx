@@ -24,7 +24,8 @@ function CarritoActividades({ traslado, actividades, personas, eliminarActividad
       {/* table-responsive agrega scroll solo dentro de la tabla si no entra; así la página no se desborda. */}
       <div className="table-responsive">
         {/* El borde rojo marca la tabla cuando validarCarrito encontró un problema al enviar. */}
-        <table id="tableCarrito" className={`table align-middle mb-0 ${error !== "" ? "border border-danger" : ""}`}>
+        {/* Un id no puede repetirse en la página: la copia del resumen usa tableResumen y tbodyResumen. */}
+        <table id={editable ? "tableCarrito" : "tableResumen"} className={`table align-middle mb-0 ${error !== "" ? "border border-danger" : ""}`}>
           {/* caption-top pone el título arriba; caption es el título accesible de la tabla. */}
           <caption className="caption-top fw-bold fs-5 text-body">Actividades agregadas</caption>
           <thead>
@@ -34,7 +35,7 @@ function CarritoActividades({ traslado, actividades, personas, eliminarActividad
               <th scope="col" className="text-end">Subtotal</th>
             </tr>
           </thead>
-          <tbody id="tbodyCarrito">
+          <tbody id={editable ? "tbodyCarrito" : "tbodyResumen"}>
             {/* El traslado siempre está y no tiene papelera: es obligatorio. */}
             <tr>
               <td>

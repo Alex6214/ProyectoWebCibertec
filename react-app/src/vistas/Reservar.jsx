@@ -33,9 +33,9 @@ function Reservar() {
               <div className="card-body p-4">
                 <h2 className="h5 fw-bold">¿Cómo funciona?</h2>
                 <ol className="list-group list-group-numbered list-group-flush">
-                  <li className="list-group-item px-0">Elige tu actividad y fecha.</li>
-                  <li className="list-group-item px-0">Completa tus datos de contacto.</li>
-                  <li className="list-group-item px-0">Revisa el resumen de tu solicitud.</li>
+                  <li className="list-group-item px-0">Completa tus datos y elige tu destino, fecha y número de personas.</li>
+                  <li className="list-group-item px-0">Agrega las actividades adicionales que quieras (opcional).</li>
+                  <li className="list-group-item px-0">Revisa el total y el resumen de tu solicitud.</li>
                 </ol>
               </div>
             </article>
