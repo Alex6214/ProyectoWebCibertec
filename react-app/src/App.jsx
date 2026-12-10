@@ -42,7 +42,8 @@ function App() {
       {/* Nuevo: con && se dibuja la vista solo si la condición es verdadera (renderizado condicional). */}
       {vista === "inicio" && <Inicio cambiarVista={cambiarVista} verDestino={verDestino} />}
       {vista === "destinos" && <Destinos destinoElegido={destinoElegido} />}
-      {vista === "actividadesAdicionales" && <ActividadesAdicionales />}
+      {/* Se reutiliza verDestino: «Ver destino» de cada actividad hace lo mismo que «Descubrir» en Inicio. */}
+      {vista === "actividadesAdicionales" && <ActividadesAdicionales verDestino={verDestino} />}
       {vista === "reservar" && <Reservar />}
 
       <PiePagina cambiarVista={cambiarVista} />
