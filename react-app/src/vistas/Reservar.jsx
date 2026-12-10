@@ -45,7 +45,7 @@ function Reservar() {
               WhatsApp en un máximo de 24 horas para confirmar disponibilidad, punto de encuentro y forma de pago. Tu reserva queda
               confirmada solo después de esa confirmación.
             </p>
-            {/* El asterisco conecta esta nota con la fila del traslado en el carrito y en el resumen. */}
+            {/* Explica por qué la fila del traslado siempre está en el carrito y no se puede quitar. */}
             <p className="alert alert-warning border-0">
               <i className="bi bi-info-circle-fill me-2"></i>
               <strong>Nota:</strong> Todos los destinos tienen como actividad mandatoria el traslado, cuyo precio depende del

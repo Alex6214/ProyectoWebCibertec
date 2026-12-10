@@ -1,13 +1,16 @@
 /*
  * FormularioReserva
- * Qué hace: guarda lo que se escribe en el formulario, lo valida al enviar y muestra el error o el resumen.
+ * Qué hace: guarda lo que se escribe en el formulario y el carrito de actividades, lo valida al enviar
+ *           y muestra el error o el resumen.
  * Reemplaza: el <form id="bookingForm"> y las funciones obtenerDatos(), prepararSolicitud(),
- *            mostrarError() y mostrarMensaje() de js/app.js.
+ *            mostrarError() y mostrarMensaje() de js/app.js; el arreglo pedidos del ejemplo t2.
  * Recibe (props): ninguna.
  */
 import { useState } from "react"
 import destinos from "../datos/destinos.js"
-import { validarDatos, validarFecha, fechaMinimaHoy } from "../utilidades/validaciones.js"
+import { crearTraslado } from "../utilidades/carrito.js"
+import { validarDatos, validarFecha, validarCarrito, fechaMinimaHoy } from "../utilidades/validaciones.js"
+import CarritoActividades from "./CarritoActividades.jsx"
 import ResumenSolicitud from "./ResumenSolicitud.jsx"
 import SelectorActividades from "./SelectorActividades.jsx"
 
@@ -28,6 +31,15 @@ function FormularioReserva() {
   const [error, setError] = useState("") // "" significa que no hay error que mostrar.
   const [exito, setExito] = useState(false) // true muestra la alerta verde.
   const [solicitud, setSolicitud] = useState(null) // null significa que aún no hay resumen.
+  // Nuevo: el carrito es un arreglo en estado; empieza vacío porque las actividades adicionales son opcionales.
+  const [actividades, setActividades] = useState([])
+  const [aviso, setAviso] = useState("") // Aviso breve cuando se vacía el carrito al cambiar de destino.
+  const [errorCarrito, setErrorCarrito] = useState("") // Mensaje de validarCarrito al enviar; "" sin error.
+
+  // Se calculan en cada dibujo, así el traslado cambia solo cuando cambian el destino o las personas.
+  const destinoElegido = destinos.find((destino) => destino.id === datos.destinoId) // undefined si no hay destino.
+  const numeroPersonas = Number(datos.personas)
+  const traslado = crearTraslado(destinoElegido, numeroPersonas)
 
   // Una sola función para todos los campos: el atributo name dice qué propiedad de datos cambiar.
   function manejarCambio(event) {
@@ -38,6 +50,25 @@ function FormularioReserva() {
     // Nuevo: ...datos copia todas las propiedades y [campo] reemplaza solo la que cambió.
     // React exige un objeto nuevo para notar el cambio; por eso no se modifica datos directamente.
     setDatos({ ...datos, [campo]: valor })
+
+    // Las actividades pertenecen al destino anterior; si se cambia de destino, ya no corresponden.
+    if (campo === "destinoId" && actividades.length > 0) {
+      setActividades([])
+      setErrorCarrito("")
+      setAviso("Se quitaron las actividades adicionales porque pertenecían al destino anterior.")
+      setTimeout(() => setAviso(""), 3000)
+    }
+  }
+
+  function agregarActividad(item) {
+    // Nuevo: [...actividades, item] crea un arreglo nuevo con lo anterior más el ítem.
+    // React solo nota el cambio si recibe otro arreglo; con push modificaría el mismo y no se volvería a dibujar.
+    setActividades([...actividades, item])
+  }
+
+  function eliminarActividad(idActividad) {
+    // Nuevo: .filter() devuelve un arreglo nuevo sin el ítem elegido (reemplaza a splice y removeChild de t2).
+    setActividades(actividades.filter((item) => item.id !== idActividad))
   }
 
   function manejarEnvio(event) {
@@ -48,6 +79,9 @@ function FormularioReserva() {
 
     // 2. Validar los datos
     const validacion = validarDatos(datos)
+    // El carrito se revisa siempre, así la tabla se marca o se desmarca en cada envío.
+    const mensajeCarrito = validarCarrito(actividades, numeroPersonas)
+    setErrorCarrito(mensajeCarrito)
 
     if (validacion === "vacio") {
       mostrarError("Complete todos los campos")
@@ -75,15 +109,20 @@ function FormularioReserva() {
       return
     }
 
-    // 2.2 Validar casilla de confirmación
+    // 2.2 Validar que ninguna actividad tenga más personas que el grupo
+    if (mensajeCarrito !== "") {
+      mostrarError(mensajeCarrito)
+      return
+    }
+
+    // 2.3 Validar casilla de confirmación
     if (!datos.acepto) {
       mostrarError("Debes confirmar que los datos son correctos")
       return
     }
 
     // 3. Mostrar el resultado y el mensaje temporal
-    // El estado guarda el id del destino; para el resumen se busca su nombre en destinos.js.
-    const destinoElegido = destinos.find((destino) => destino.id === datos.destinoId)
+    // El estado guarda el id del destino; para el resumen se usa el nombre de destinoElegido.
     setError("")
     setSolicitud({ ...datos, destino: destinoElegido.nombre })
     setExito(true)
@@ -172,7 +211,24 @@ function FormularioReserva() {
           </div>
           <div className="col-12 mt-4">
             {/* Nuevo: al cambiar la key, React crea el selector desde cero; así se borra la actividad del destino anterior. */}
-            <SelectorActividades key={datos.destinoId} destinoId={datos.destinoId} personas={datos.personas} />
+            <SelectorActividades
+              key={datos.destinoId}
+              destinoId={datos.destinoId}
+              personas={numeroPersonas}
+              actividades={actividades}
+              agregarActividad={agregarActividad}
+            />
+          </div>
+          <div className="col-12">
+            {aviso !== "" && <p className="alert alert-info py-2 mb-2" role="status">{aviso}</p>}
+            <CarritoActividades
+              traslado={traslado}
+              actividades={actividades}
+              personas={numeroPersonas}
+              eliminarActividad={eliminarActividad}
+              error={errorCarrito}
+              editable={true}
+            />
           </div>
           <div className="col-12">
             <label htmlFor="textareaMensaje" className="form-label fw-semibold">Mensaje adicional</label>
