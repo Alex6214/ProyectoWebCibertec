@@ -3,8 +3,8 @@
 Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). Es la versión en **React** del sitio hecho con HTML, Bootstrap y JavaScript, con 4 vistas en una sola página que se navega sin recargar:
 
 - **Inicio** · portada y destinos destacados.
-- **Destinos** · los 4 destinos con su descripción.
-- **Actividades adicionales** («Actividades» en el menú) · tarjetas filtradas por destino.
+- **Destinos** · los 4 destinos con su descripción; los que tienen itinerario (hoy, el Cañón de Autisha) abren una ficha con carrusel, itinerario, recomendaciones y mapa de puntos de recojo.
+- **Actividades adicionales** («Actividades» en el menú) · tarjetas filtradas por destino, cada una con el botón «Ver destino».
 - **Reserva tu viaje** · formulario con carrito: traslado obligatorio, actividades adicionales del destino elegido, total a pagar y errores junto a cada campo.
 
 ## Estructura de `src/`
@@ -13,20 +13,21 @@ Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). E
 src/
 ├── main.jsx          # importa Bootstrap y dibuja <App />
 ├── App.jsx           # guarda la vista activa y decide qué vista mostrar
-├── datos/            # destinos.js y actividadesAdicionales.js (cada actividad guarda su destinoId)
+├── datos/            # destinos.js (con los datos de la ficha), actividadesAdicionales.js (cada actividad
+│                     # guarda su destinoId) y puntosRecojo.js (URL del mapa)
 ├── utilidades/       # carrito.js (traslado, subtotales, total) y validaciones.js (un mensaje por campo)
 ├── componentes/      # BarraNavegacion, PiePagina, EncabezadoPagina, TarjetaDestino, TarjetaActividad,
 │                     # FiltroDestinos, FormularioReserva, SelectorActividades, CarritoActividades,
-│                     # ResumenSolicitud
+│                     # ResumenSolicitud, FichaDestino, CarruselFotos
 └── vistas/           # Inicio, Destinos, ActividadesAdicionales, Reservar
 ```
 
-Las imágenes están en `public/imagenes/`.
+Las imágenes están en `public/imagenes/`. Los datos y las fotos originales de las fichas están en `fichas destinos/` (fuera de `react-app/`).
 
 ## Documentación
 
-- [docs/MIGRACION.md](docs/MIGRACION.md): qué cambió respecto al sitio original, cómo fluye la app, los conceptos de React usados y los cambios posteriores (carrito y actividades por destino).
-- [docs/ACTUALIZAR_ACTIVIDADES.md](docs/ACTUALIZAR_ACTIVIDADES.md): cómo agregar, mover, quitar o cambiar el precio de una actividad y cómo agregar un destino.
+- [docs/MIGRACION.md](docs/MIGRACION.md): qué cambió respecto al sitio original, cómo fluye la app, los conceptos de React usados y los cambios posteriores (carrito, actividades por destino y ficha «Ver itinerario»).
+- [docs/ACTUALIZAR_FICHA_DESTINO_Y_ACTIVIDADES.md](docs/ACTUALIZAR_FICHA_DESTINO_Y_ACTIVIDADES.md): guía paso a paso para agregar la ficha «Ver itinerario» de un destino y actualizar sus actividades adicionales, con Claude Code o editando el código.
 
 ## Comandos
 

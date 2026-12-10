@@ -4,7 +4,7 @@
 
 El sitio pasó de 4 páginas HTML con Bootstrap y `js/app.js` a una **SPA** (aplicación de una sola página) hecha con **Vite + React**.
 El contenido, el diseño y las validaciones se conservaron; ahora la barra, el pie y las tarjetas se escriben una sola vez como componentes y se navega sin recargar.
-Los textos de destinos y actividades adicionales están en arreglos de datos, así que agregar uno no exige copiar HTML. Después de la migración se agregó un carrito en Reservar (ver sección 7).
+Los textos de destinos y actividades adicionales están en arreglos de datos, así que agregar uno no exige copiar HTML. Después de la migración se agregaron un carrito en Reservar, la ficha «Ver itinerario» de los destinos y el Cañón de Autisha en lugar de Costa Verde (ver sección 7).
 
 > Los nombres de archivo del sitio original (por ejemplo `paginas/experiencias.html`) se mantienen tal cual en este documento porque así se llaman en esa carpeta.
 
@@ -20,7 +20,8 @@ Los textos de destinos y actividades adicionales están en arreglos de datos, as
 | `<footer>` repetido en las 4 páginas | `componentes/PiePagina.jsx` |
 | `ponerAnio()` y `data-year` | `new Date().getFullYear()` dentro de `PiePagina.jsx` |
 | `<header>` oscuro de Destinos, Experiencias y Reservas | `componentes/EncabezadoPagina.jsx` |
-| Tarjetas de destinos escritas a mano | `datos/destinos.js` + `componentes/TarjetaDestino.jsx` |
+| Tarjetas de destinos escritas a mano | `datos/destinos.js` + `componentes/TarjetaDestino.jsx` (con el botón «Ver itinerario») |
+| — (no existía) | Ficha emergente `componentes/FichaDestino.jsx` + carrusel `componentes/CarruselFotos.jsx` |
 | Tarjetas de `experiencias.html` escritas a mano | `datos/actividadesAdicionales.js` + `componentes/TarjetaActividad.jsx` |
 | Botones `data-filter` (por categoría) | `componentes/FiltroDestinos.jsx` (un botón por destino, generado desde `destinos.js`) |
 | `activarFiltros()` y la clase `d-none` | Estado `destinoFiltro` en `ActividadesAdicionales.jsx` + `.filter()` por `destinoId` |
@@ -121,11 +122,11 @@ useEffect(() => {
 }, [destinoElegido])
 ```
 
-## 5. Cómo agregar un destino o una actividad adicional
+## 5. Cómo agregar un destino, su ficha o una actividad adicional
 
-Solo hay que editar el arreglo en `src/datos/`; las tarjetas, los filtros y las listas del formulario se dibujan solos con `.map()`. La guía paso a paso, con ejemplos, está en [ACTUALIZAR_ACTIVIDADES.md](ACTUALIZAR_ACTIVIDADES.md).
+Solo hay que editar el arreglo en `src/datos/`; las tarjetas, los filtros, la ficha y las listas del formulario se dibujan solos con `.map()`. La guía paso a paso (con Claude Code o editando el código, con Autisha como ejemplo) está en [ACTUALIZAR_FICHA_DESTINO_Y_ACTIVIDADES.md](ACTUALIZAR_FICHA_DESTINO_Y_ACTIVIDADES.md).
 
-**Destino nuevo** (`src/datos/destinos.js`): copia un objeto, cambia sus valores, usa un `id` nuevo con prefijo `destino` (por ejemplo `destinoPachacamac`) y define su `precioTraslado`. Con `destacado: true` también aparece en Inicio, y entonces completa `categoria` y `resumen`.
+**Destino nuevo** (`src/datos/destinos.js`): copia un objeto, cambia sus valores, usa un `id` nuevo con prefijo `destino` (por ejemplo `destinoPachacamac`) y define su `precioTraslado`. Con `destacado: true` también aparece en Inicio, y entonces completa `categoria` y `resumen`. Para que tenga ficha «Ver itinerario», agrega `itinerario`, `carrusel`, `recomendaciones`, `puntosRecojo`, `ubicacion`, `comoLlegar`, `duracion` y `edadMinima`.
 
 **Actividad nueva** (`src/datos/actividadesAdicionales.js`): copia un objeto, usa un `id` nuevo con prefijo `actividad`, escribe en `destinoId` el `id` del destino al que pertenece y su `precio` como número. Aparece sola en Actividades adicionales (con el filtro de su destino) y en la lista **Actividad** del formulario.
 
@@ -144,7 +145,7 @@ npm run lint     # revisa el código con ESLint
 
 ## 7. Cambios posteriores a la migración
 
-### 7.1 Los 6 cambios
+### 7.1 Carrito: los 6 cambios
 
 1. **Un solo acceso a Reservar en la barra.** Se quitó el enlace «Reservar» y quedó solo el botón **«Reserva tu viaje»**, que se marca activo (`active` + borde blanco) cuando la vista es Reservar. El pie y el botón «Organizar mi aventura» de Inicio siguen llevando a Reservar.
 2. **Experiencias → Actividades adicionales.** Se renombraron con `git mv` la vista (`ActividadesAdicionales.jsx`, vista `"actividadesAdicionales"`), la tarjeta (`TarjetaActividad.jsx`) y los datos (`actividadesAdicionales.js`). En la barra y el pie el enlace dice solo «Actividades» para que entre en la barra; el id `selectExperiencia` pasó a `selectActividad`.
@@ -216,4 +217,64 @@ return destinos.find((destino) => destino.id === destinoId)
 **`key` para reiniciar un componente.** Si la `key` cambia, React descarta el componente y crea uno nuevo con su estado inicial.
 ```jsx
 <SelectorActividades key={datos.destinoId} destinoId={datos.destinoId} … />
+```
+
+### 7.4 Ficha «Ver itinerario», botones nuevos y Autisha
+
+1. **Autisha reemplaza a Costa Verde.** En `destinos.js`, `destinoCosta` pasó a ser `destinoAutisha` (traslado S/ 120, destacado en Inicio con la categoría «Cañón»), y sus 3 actividades se reemplazaron por `actividadPuentingAutisha` (S/ 100, con `requisitos`). Los datos salen de la hoja «Autisha» de `fichas destinos/Fichas.xlsx`; las fotos que dejaron de usarse se eliminaron con `git rm`.
+2. **Botón «Ver destino»** en cada tarjeta de actividad: reutiliza `verDestino(idDestino)` de `App.jsx`, que baja hasta la tarjeta del destino. Funciona también al repetirlo, porque `cambiarVista` limpia `destinoElegido` y la vista Destinos se crea de nuevo cada vez.
+3. **Botón «Ver itinerario»** en la tarjeta completa del destino: solo se dibuja si el destino tiene `itinerario`.
+4. **Ficha emergente** (`FichaDestino.jsx`): clases del modal de Bootstrap sin `bootstrap.bundle.js`. Contiene el carrusel (`CarruselFotos.jsx`), la descripción, la tabla Itinerario con la nota (\*), el botón «Ver actividades adicionales», las recomendaciones y el mapa de puntos de recojo (`URL_MAPA_RECOJO` en `datos/puntosRecojo.js`). Se cierra con «×», «Cerrar» o un clic en el fondo.
+5. **«Ver actividades adicionales»** abre esa vista con el filtro ya puesto en el destino de la ficha.
+
+```
+App (estado: vista, destinoElegido, filtroActividades)
+├── Destinos ← destinoElegido, verActividades          (estado: fichaAbierta)
+│   ├── TarjetaDestino ← destino, alVerItinerario       → setFichaAbierta(destino.id)
+│   └── FichaDestino ← destino, cerrar, verActividades  → verActividades(destino.id)
+│       └── CarruselFotos ← fotos                        (estado: indice)
+└── ActividadesAdicionales ← destinoInicial, verDestino (estado: destinoFiltro)
+    └── TarjetaActividad ← actividad, destino, verDestino → verDestino(actividad.destinoId)
+```
+
+### 7.5 Conceptos nuevos de la ficha
+
+**Modal controlado con estado.** En lugar de `bootstrap.bundle.js`, la vista guarda qué ficha está abierta; con `""` no se dibuja ninguna. Cerrar es volver a `""`.
+```jsx
+const [fichaAbierta, setFichaAbierta] = useState("")
+const destinoFicha = destinos.find((destino) => destino.id === fichaAbierta)
+{destinoFicha && <FichaDestino destino={destinoFicha} cerrar={() => setFichaAbierta("")} verActividades={verActividades} />}
+```
+
+**Cerrar con el fondo: `evento.target` y `evento.currentTarget`.** `target` es donde se hizo clic y `currentTarget` el elemento con el `onClick`; si son el mismo, el clic fue en el fondo y no dentro de la ficha.
+```jsx
+if (evento.target === evento.currentTarget) {
+  cerrar()
+}
+```
+
+**Índice del carrusel con `%` y ternario.** El estado guarda la posición de la foto visible; `%` (resto de la división) vuelve a 0 después de la última y el ternario salta a la última desde la primera.
+```jsx
+setIndice((indice + 1) % fotos.length)                  // con 6 fotos: (5 + 1) % 6 = 0
+setIndice(indice === 0 ? fotos.length - 1 : indice - 1)
+<div className={`carousel-item ${posicion === indice ? "active" : ""}`} key={foto.imagen}>
+```
+
+**Un prop como valor inicial de un estado.** `useState` usa `destinoInicial` solo al crear la vista; después el filtro cambia con sus botones. `App` decide ese valor: el destino de la ficha o `"todos"` al entrar desde el menú.
+```jsx
+const [destinoFiltro, setDestinoFiltro] = useState(destinoInicial)
+<ActividadesAdicionales destinoInicial={filtroActividades} verDestino={verDestino} />
+```
+
+**`useEffect` con limpieza.** Bloquea el scroll del `<body>` (que está fuera de React) mientras la ficha existe; la función que devuelve se ejecuta al cerrarla y lo desbloquea. El `[]` indica que solo se ejecuta al abrir.
+```jsx
+useEffect(() => {
+  document.body.classList.add("overflow-hidden")
+  return () => document.body.classList.remove("overflow-hidden")
+}, [])
+```
+
+**`<iframe>` en JSX.** Muestra el mapa de Google dentro de la ficha; en JSX lleva `className` y `loading="lazy"` hace que cargue solo cuando se va a ver.
+```jsx
+<iframe src={URL_MAPA_RECOJO} title="Puntos de recojo AdrenaLima" loading="lazy" className="w-100 border-0 rounded"></iframe>
 ```
