@@ -19,24 +19,24 @@
   <tr>
     <td width="50%" align="center">
       <img src="imagenes/lomas-de-lucumo.webp" alt="Paisaje de las Lomas de Lúcumo en Pachacámac" width="370"><br>
-      <strong> Lomas de Lúcumo</strong><br>
+      <strong>🟩 Lomas de Lúcumo</strong><br>
       <sub>Senderos y vegetación de temporada en Pachacámac.</sub>
     </td>
     <td width="50%" align="center">
       <img src="imagenes/lunahuana.webp" alt="Valle de Lunahuaná rodeado de montañas" width="370"><br>
-      <strong> Lunahuaná</strong><br>
+      <strong>🟦 Lunahuaná</strong><br>
       <sub>Valle y canotaje en el río Cañete.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="imagenes/Costa-Verde.webp" alt="Acantilados y playas urbanas de la Costa Verde" width="370"><br>
-      <strong> Costa Verde</strong><br>
+      <strong>🟨 Costa Verde</strong><br>
       <sub>Miradores, acantilados y playas urbanas.</sub>
     </td>
     <td width="50%" align="center">
       <img src="imagenes/Valle%20de%20Cieneguilla.webp" alt="Paisaje del valle de Cieneguilla" width="370"><br>
-      <strong> Valle de Cieneguilla</strong><br>
+      <strong>🟧 Valle de Cieneguilla</strong><br>
       <sub>Paseos al aire libre y gastronomía campestre.</sub>
     </td>
   </tr>
@@ -44,11 +44,11 @@
 
 ## Carrito de reservas
 
-1. Elige una experiencia, una fecha y la cantidad de personas.
+1. Usa **Reservar** en una tarjeta de Experiencias para abrir el carrito con esa actividad preseleccionada. También puedes elegirla directamente en Reservar. Indica la fecha y la cantidad de personas.
 2. Agrega la actividad al carrito. Puedes ajustar cantidades, quitar actividades y revisar el total estimado en soles.
 3. Completa los datos de contacto y descarga el resumen de la solicitud en formato `.txt`.
 
-El carrito admite de **1 a 15 personas por experiencia y fecha**. La selección se conserva en el navegador mediante `localStorage`. Los datos de contacto se usan para generar el resumen y el visitante puede compartirlo con AdrenaLima para consultar disponibilidad.
+El presupuesto se puede imprimir antes de completar los datos de contacto. El carrito admite de **1 a 15 personas por experiencia y fecha**. La selección se conserva en el navegador mediante `localStorage`. Los datos de contacto se usan para generar el resumen y el visitante puede compartirlo con AdrenaLima para consultar disponibilidad.
 
 | Experiencia | Precio referencial por persona |
 | :--- | ---: |
@@ -65,38 +65,32 @@ El carrito admite de **1 a 15 personas por experiencia y fecha**. La selección 
 
 1. Extrae el ZIP completo o abre la carpeta del repositorio.
 2. Abre `index.html` en el navegador. También puedes usar **Live Server** en VS Code.
-3. Entra a **Reservar** para probar el carrito. La versión empaquetada carga Bootstrap y Bootstrap Icons desde CDN.
+3. Entra a **Reservar** para probar el carrito. Bootstrap 5.3.3 y Bootstrap Icons 1.13.2 se cargan desde los archivos incluidos en el proyecto.
 
 ## Estructura
 
 | Archivo o carpeta | Contenido |
 | :--- | :--- |
 | `index.html` | Portada, destinos destacados y acceso a reservas |
-| `destinos.html` | Cuatro destinos de Lima y sus alrededores |
-| `experiencias.html` | Seis actividades con filtros de agua, naturaleza y aventura |
-| `reservas.html` | Selección de actividades, carrito y solicitud |
-| `js/app.js` | Año del pie de página, filtros y lógica del carrito |
+| `paginas/destinos.html` | Cinco destinos y fichas con carrusel e itinerario |
+| `paginas/actividades.html` | Catorce actividades con filtros por destino y categoría |
+| `paginas/reservar.html` | Selección de actividades, carrito y solicitud |
+| `css/` | Bootstrap, Bootstrap Icons, fuentes y estilos visuales de AdrenaLima |
+| `js/bootstrap.bundle.min.js` | Menú móvil de Bootstrap |
+| `js/catalogo.js` | Datos centralizados de destinos y actividades |
+| `js/componentes.js` | Fichas, carruseles y catálogo con React |
+| `js/app.js` | Validación, carrito, impresión y descarga |
 | `imagenes/` | Logo y fotografías del sitio |
 
 Las cuatro páginas comparten la navegación y el pie de página. Si modificas estos elementos, aplica el cambio en cada HTML.
 
-## JavaScript
+## React y JavaScript
 
-| Acción | Implementación en `js/app.js` |
-| :--- | :--- |
-| Actualizar el año | El script rellena los elementos con `data-year`. |
-| Filtrar experiencias | `filterExperiences()` compara `data-filter` con `data-category` y actualiza la visibilidad de las tarjetas. |
-| Cargar y agregar experiencias | `cargarExperiencias()` llena el catálogo. `agregarReserva()` valida fecha y cantidad antes de actualizar la selección. |
-| Mostrar el carrito | `mostrarReservas()` actualiza las filas. `calcularSubtotal()` y `actualizarTotal()` presentan los importes. |
-| Conservar la selección | `guardarCarrito()` guarda las reservas en `localStorage`. |
-| Preparar la solicitud | El formulario de contacto genera un resumen descargable. |
+React 18 se carga localmente en Destinos y Actividades. Los componentes administran el estado de los filtros y el carrusel de la ficha. El formulario dependiente de destino y actividad y el carrito se ejecutan con JavaScript en Reservar.
 
-## Próximos pasos
+La carta de Atushita es una propuesta académica pendiente de validación territorial. Los horarios, precios y puntos de encuentro del prototipo son referenciales.
 
-- Migrar las cuatro páginas a una SPA con **React**.
-- Revisar el desborde horizontal de la portada en pantallas pequeñas y ajustar el espaciado de la fila principal.
-
-El informe y los wireframes están en el [Drive del grupo](https://drive.google.com/open?id=1O8suXa0BqZWtSUtbqyHdLAbKf54Qj0pX&usp=drive_fs).
+Los documentos actualizados se incluyen con la entrega. Los materiales de referencia iniciales están en el [Drive del grupo](https://drive.google.com/open?id=1O8suXa0BqZWtSUtbqyHdLAbKf54Qj0pX&usp=drive_fs).
 
 <div align="center">
   <sub>AdrenaLima · Cibertec 2026</sub>
