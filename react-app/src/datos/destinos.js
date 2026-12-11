@@ -19,7 +19,7 @@
  *   carrusel    → arreglo de { imagen, alt } con las fotos de la ficha (portada, actividades básicas y adicionales).
  *   recomendaciones → arreglo de { momento, texto }; un consejo por momento del viaje.
  *   puntosRecojo → texto con los puntos y horas de recojo (el mapa está en datos/puntosRecojo.js).
- *                 Por ahora solo los tiene Autisha; los demás destinos aún no tienen ficha.
+ *                 Por ahora solo los tienen Autisha y Lomas de Lúcumo; los demás destinos aún no tienen ficha.
  */
 const destinos = [
   {
@@ -79,22 +79,61 @@ const destinos = [
       "El recojo es a las 04:20 en Plaza Norte (Av. Tomás Valle con Panamericana Norte, Independencia) y a las 04:55 en La Rambla San Borja (Av. Javier Prado Este 2010, San Borja). El retorno a ambos puntos es aproximadamente a las 19:00, según el tráfico de la Carretera Central.",
   },
   {
+    // Datos tomados de la hoja «Lomas de Lúcumo» de fichas destinos/Fichas.xlsx (sección «1. Destino»).
     id: "destinoLomas",
     nombre: "Lomas de Lúcumo",
-    imagen: "/imagenes/lomas-de-lucumo.jpg",
-    alt: "Paisaje de lomas verdes",
+    imagen: "/imagenes/lomas-portada.png",
+    alt: "Formaciones rocosas cubiertas de musgo y plantas en las lomas verdes, con el valle cubierto de neblina al fondo",
     color: "success",
     precioTraslado: 35,
     zona: "Pachacámac",
     descripcion:
-      "Un espacio natural perfecto para practicar trekking, observar formaciones rocosas y disfrutar de la vegetación de temporada.",
+      "Lomas costeras en la comunidad de Quebrada Verde que se cubren de verde con la neblina del invierno. Un espacio natural perfecto para practicar trekking, observar formaciones rocosas y disfrutar de la vegetación de temporada a poco más de una hora de Lima.",
     iconos: [
       { icono: "bi-signpost-split", texto: "Senderismo" },
       { icono: "bi-tree", texto: "Naturaleza" },
+      { icono: "bi-bicycle", texto: "Ciclismo" },
     ],
     destacado: true,
+    // El Excel no tiene la fila categoria: se conserva la que ya tenía el destino.
     categoria: "Naturaleza",
     resumen: "Caminos naturales, formaciones rocosas y vistas para respirar aire puro.",
+    ubicacion: "Comunidad de Quebrada Verde, distrito de Pachacámac, Lima",
+    comoLlegar: "Alrededor de 1 hora y media por la Panamericana Sur hasta el pueblo de Pachacámac y luego hacia Quebrada Verde.",
+    duracion: "Medio día largo (unas 9 horas)",
+    edadMinima: "8 años (ciclismo de montaña: 14 años)",
+    // Fotos de la ficha: portada, actividades básicas (basico 1 y 2) y una por cada actividad adicional.
+    carrusel: [
+      { imagen: "/imagenes/lomas-portada.png", alt: "Formaciones rocosas cubiertas de musgo y plantas en las lomas verdes, con el valle cubierto de neblina al fondo" },
+      { imagen: "/imagenes/lomas-basico-1.png", alt: "Visitantes caminando por un sendero de tierra entre laderas verdes y rocas, bajo un cielo nublado" },
+      { imagen: "/imagenes/lomas-basico-2.png", alt: "Grupo con mochilas caminando en fila entre grandes formaciones rocosas y pasto verde" },
+      { imagen: "/imagenes/trekking-lomas-portada.png", alt: "Grupo de excursionistas subiendo una ladera verde de las lomas entre la neblina" },
+      { imagen: "/imagenes/ciclismo-lomas-portada.png", alt: "Dos ciclistas con casco junto a sus bicicletas de montaña en un camino de tierra frente a un valle verde" },
+      { imagen: "/imagenes/aves-lomas-portada.png", alt: "Persona observando con binoculares un ave pequeña posada en una rama al amanecer" },
+    ],
+    // Sección «2. Itinerario» del Excel. Las 3 filas "Adicional" son opciones a elegir en la tarde.
+    itinerario: [
+      { numero: 1, tipo: "Básico", horario: "06:30 – 07:05", actividad: "Recojo en Plaza Norte (06:30) y en La Rambla San Borja (07:05)." },
+      { numero: 2, tipo: "Básico", horario: "07:05 – 08:30", actividad: "Viaje por la Panamericana Sur hacia Pachacámac y la comunidad de Quebrada Verde." },
+      { numero: 3, tipo: "Básico", horario: "08:30 – 09:00", actividad: "Llegada al centro de visitantes, registro, charla de seguridad y calentamiento." },
+      { numero: 4, tipo: "Básico", horario: "09:00 – 10:30", actividad: "Caminata guiada por el circuito principal de las lomas hasta el mirador." },
+      { numero: 5, tipo: "Básico", horario: "10:30 – 11:30", actividad: "Descenso por la quebrada observando las formaciones rocosas y la flora de temporada." },
+      { numero: 6, tipo: "Básico", horario: "11:30 – 12:30", actividad: "Pausa para almorzar en la zona de picnic (consumo por cuenta del visitante)." },
+      { numero: 7, tipo: "Adicional", horario: "12:30 – 14:30", actividad: "Trekking extendido a la parte alta de las lomas (opción 1, a elegir)." },
+      { numero: 8, tipo: "Adicional", horario: "12:30 – 14:30", actividad: "Ciclismo de montaña por los caminos de Quebrada Verde (opción 2, mayores de 14 años)." },
+      { numero: 9, tipo: "Adicional", horario: "12:30 – 14:30", actividad: "Observación de aves y flora de las lomas con guía (opción 3, a elegir)." },
+      { numero: 10, tipo: "Básico", horario: "14:30 – 16:00", actividad: "Regreso a Lima y llegada a los puntos de recojo (la hora puede variar por el tráfico)." },
+    ],
+    // Sección «4. Recomendaciones» del Excel.
+    recomendaciones: [
+      { momento: "En el punto de recojo", texto: "Llega 10 minutos antes y lleva tu DNI o pasaporte. En la mañana hay neblina y frío: usa ropa en capas y una casaca ligera." },
+      { momento: "En el trayecto", texto: "El viaje dura alrededor de 1 hora y media por la Panamericana Sur. Desayuna antes de salir y lleva agua." },
+      { momento: "En el destino", texto: "Usa zapatillas de trekking o calzado cerrado con buena tracción, protector solar y gorra aunque esté nublado. Los senderos pueden estar húmedos y resbaladizos. No arranques plantas ni salgas de los caminos señalizados. La mejor temporada para ver las lomas verdes es de julio a octubre." },
+      { momento: "Al retorno a Lima", texto: "Lleva ropa de cambio y una bolsa para tus residuos: no dejes basura en las lomas." },
+    ],
+    // Sección «5. Puntos de recojo» del Excel.
+    puntosRecojo:
+      "El recojo es a las 06:30 en Plaza Norte (Av. Tomás Valle con Panamericana Norte, Independencia) y a las 07:05 en La Rambla San Borja (Av. Javier Prado Este 2010, San Borja). El retorno a ambos puntos es aproximadamente a las 16:00, según el tráfico de la Panamericana Sur.",
   },
   {
     id: "destinoLunahuana",
