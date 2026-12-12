@@ -19,24 +19,24 @@
   <tr>
     <td width="50%" align="center">
       <img src="imagenes/lomas-de-lucumo.webp" alt="Paisaje de las Lomas de Lúcumo en Pachacámac" width="370"><br>
-      <strong>🟩 Lomas de Lúcumo</strong><br>
+      <strong> Lomas de Lúcumo</strong><br>
       <sub>Senderos y vegetación de temporada en Pachacámac.</sub>
     </td>
     <td width="50%" align="center">
       <img src="imagenes/lunahuana.webp" alt="Valle de Lunahuaná rodeado de montañas" width="370"><br>
-      <strong>🟦 Lunahuaná</strong><br>
+      <strong> Lunahuaná</strong><br>
       <sub>Valle y canotaje en el río Cañete.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="imagenes/Costa-Verde.webp" alt="Acantilados y playas urbanas de la Costa Verde" width="370"><br>
-      <strong>🟨 Costa Verde</strong><br>
+      <strong>Costa Verde</strong><br>
       <sub>Miradores, acantilados y playas urbanas.</sub>
     </td>
     <td width="50%" align="center">
       <img src="imagenes/Valle%20de%20Cieneguilla.webp" alt="Paisaje del valle de Cieneguilla" width="370"><br>
-      <strong>🟧 Valle de Cieneguilla</strong><br>
+      <strong> Valle de Cieneguilla</strong><br>
       <sub>Paseos al aire libre y gastronomía campestre.</sub>
     </td>
   </tr>
