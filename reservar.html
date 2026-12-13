@@ -4,7 +4,7 @@
   Qué hace: formulario de solicitud con carrito de actividades, validaciones y resumen.
   Reemplaza: vistas/Reservar.jsx, componentes/FormularioReserva.jsx, SelectorActividades.jsx,
              CarritoActividades.jsx y ResumenSolicitud.jsx.
-  Estado: Etapa 1 (solo barra, encabezado y pie). El formulario llega en la Etapa 3.
+  Scripts: Bootstrap, datos, comunes.js, carrito.js, validaciones.js y pagReservar.js (formulario, carrito y resumen).
 -->
 <html lang="es">
 <head>
@@ -16,7 +16,12 @@
   <link rel="stylesheet" href="css/estilos.css">
   <!-- Nuevo: defer hace que el script corra después de leer todo el HTML y respeta el orden de la lista. -->
   <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/datos/destinos.js" defer></script>
+  <script src="js/datos/actividadesAdicionales.js" defer></script>
   <script src="js/utilidades/comunes.js" defer></script>
+  <script src="js/utilidades/carrito.js" defer></script>
+  <script src="js/utilidades/validaciones.js" defer></script>
+  <script src="js/paginas/pagReservar.js" defer></script>
 </head>
 <body>
 
@@ -81,8 +86,138 @@
     </div>
   </header>
 
-  <main>
-    <!-- Contenido de la Etapa 3: formulario, selector de actividades, carrito y resumen. -->
+  <main class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <article class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-lg-5">
+            <h2 class="h3 fw-bold mb-1">Solicitud de reserva</h2>
+            <p class="text-secondary mb-4">Completa tus datos. Te mostraremos un resumen antes de enviar.</p>
+
+            <!-- noValidate desactiva los avisos del navegador para que se vean nuestros mensajes junto a cada campo. -->
+            <form id="formReserva" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="inputNombre" class="form-label fw-semibold">Nombre completo</label>
+                  <input id="inputNombre" name="nombre" class="form-control form-control-lg" placeholder="Tu nombre">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inputCorreo" class="form-label fw-semibold">Correo electrónico</label>
+                  <input id="inputCorreo" name="correo" type="email" class="form-control form-control-lg" placeholder="nombre@correo.com">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="selectDestino" class="form-label fw-semibold">Destino</label>
+                  <!-- Las opciones las llena pagReservar.js a partir de js/datos/destinos.js. -->
+                  <select id="selectDestino" name="destinoId" class="form-select form-select-lg"></select>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inputFecha" class="form-label fw-semibold">Fecha preferida</label>
+                  <input id="inputFecha" name="fecha" type="date" class="form-control form-control-lg">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inputPersonas" class="form-label fw-semibold">Número de personas</label>
+                  <input id="inputPersonas" name="personas" type="number" class="form-control form-control-lg" value="2">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Selector de actividades adicionales: empieza deshabilitado hasta elegir un destino. -->
+                <fieldset class="col-12 mt-4">
+                  <legend class="h5 fw-bold mb-3">Seleccionar actividades adicionales</legend>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="selectActividad" class="form-label fw-semibold">Actividad</label>
+                      <select id="selectActividad" class="form-select form-select-lg" disabled></select>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="inputCantidadActividad" class="form-label fw-semibold">Cantidad de personas</label>
+                      <input id="inputCantidadActividad" type="number" min="1" value="1" class="form-control form-control-lg" disabled>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 text-center">
+                      <!-- type="button": dentro del formulario, un botón sin type enviaría toda la solicitud. -->
+                      <button type="button" id="buttonAgregarActividad" class="btn btn-dark px-5" disabled>
+                        <i class="bi bi-plus-lg me-1"></i>Agregar
+                      </button>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Carrito: pagReservar.js dibuja aquí la tabla con el traslado, las actividades y el total. -->
+                <div class="col-12">
+                  <p id="avisoCarrito" class="alert alert-info py-2 mb-2 d-none" role="status"></p>
+                  <div id="contenedorCarrito"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="textareaMensaje" class="form-label fw-semibold">Mensaje adicional</label>
+                  <textarea id="textareaMensaje" name="mensajeAdicional" rows="3" class="form-control" placeholder="Cuéntanos algún detalle (opcional)"></textarea>
+                </div>
+
+                <div class="col-12 form-check ms-2">
+                  <input class="form-check-input" type="checkbox" id="checkboxAcepto" name="acepto">
+                  <label class="form-check-label" for="checkboxAcepto">Confirmo que los datos ingresados son correctos.</label>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Alerta general corta sobre el botón; los detalles están junto a cada campo. -->
+                <div class="col-12">
+                  <p id="alertaErrores" class="alert alert-danger mb-0 d-none" role="alert">
+                    <i class="bi bi-exclamation-circle-fill me-2"></i>Revisa los campos marcados en rojo
+                  </p>
+                </div>
+
+                <div class="col-12">
+                  <button class="btn btn-warning btn-lg fw-bold w-100" type="submit">
+                    <i class="bi bi-send me-2"></i>Preparar mi solicitud
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Nuevo: la alerta verde y el resumen aparecen solo después de un envío correcto. -->
+            <p id="alertaExito" class="alert alert-success mt-3 mb-0 d-none" role="status">¡Se registró correctamente!</p>
+            <div id="resumenSolicitud"></div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="col-lg-5">
+        <article class="card border-0 shadow-sm mb-4">
+          <div class="ratio ratio-16x9">
+            <img src="imagenes/reservas-costa.jpg" class="card-img-top object-fit-cover" alt="Vista de la costa">
+          </div>
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold">¿Cómo funciona?</h2>
+            <ol class="list-group list-group-numbered list-group-flush">
+              <li class="list-group-item px-0">Completa tus datos y elige tu destino, fecha y número de personas.</li>
+              <li class="list-group-item px-0">Agrega las actividades adicionales que quieras (opcional).</li>
+              <li class="list-group-item px-0">Revisa el total y el resumen de tu solicitud.</li>
+            </ol>
+          </div>
+        </article>
+        <p class="alert alert-warning border-0">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          <strong>Nota:</strong> Al enviar tu solicitud, no se realiza ningún cobro. Un asesor de AdrenaLima te contactará por
+          WhatsApp en un máximo de 24 horas para confirmar disponibilidad, punto de encuentro y forma de pago. Tu reserva queda
+          confirmada solo después de esa confirmación.
+        </p>
+        <p class="alert alert-warning border-0">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          <strong>Nota:</strong> Todos los destinos tienen como actividad mandatoria el traslado, cuyo precio depende del
+          destino seleccionado y del número de personas. El traslado incluye el costo del itinerario, con excepción de las
+          actividades adicionales en el destino.
+        </p>
+      </aside>
+    </div>
   </main>
 
   <!-- Pie de página: el año lo escribe comunes.js en el <span id="spanAnio">. -->
