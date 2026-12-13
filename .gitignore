@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-.claude/
-=======
 #Adicional
 ~$*
 *.tmp
@@ -12,4 +9,3 @@ PROMPT_ficha_destinos.md
 PROMPT_fichas_pendientes_y_diseno.md
 PROMPT_mpa_javascript.md
 CLAUDE.md
->>>>>>> JavaScript
