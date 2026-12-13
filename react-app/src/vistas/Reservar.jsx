@@ -2,12 +2,12 @@
  * Reservar
  * Qué hace: muestra el formulario de reserva y, al lado, los pasos y la nota sobre el pago.
  * Reemplaza: el contenido de paginas/reservas.html.
- * Recibe (props): ninguna.
+ * Recibe (props): destinoInicial (id del destino ya elegido al pulsar «Reservar» en una actividad, o "" si no hay).
  */
 import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
 import FormularioReserva from "../componentes/FormularioReserva.jsx"
 
-function Reservar() {
+function Reservar({ destinoInicial = "" }) {
   return (
     <main>
       <EncabezadoPagina
@@ -23,7 +23,7 @@ function Reservar() {
               <div className="card-body p-4 p-lg-5">
                 <h2 className="h3 fw-bold mb-1">Solicitud de reserva</h2>
                 <p className="text-secondary mb-4">Completa tus datos. Te mostraremos un resumen antes de enviar.</p>
-                <FormularioReserva />
+                <FormularioReserva destinoInicial={destinoInicial} />
               </div>
             </article>
           </div>

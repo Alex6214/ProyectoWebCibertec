@@ -15,7 +15,7 @@ function PiePagina({ cambiarVista }) {
   }
 
   return (
-    <footer className="bg-dark text-white-50 py-5 mt-5">
+    <footer className="adrena-ink text-white-50 py-5 mt-5">
       <div className="container">
         <div className="row g-4 align-items-center">
           <div className="col-md-6 d-flex align-items-center gap-3">

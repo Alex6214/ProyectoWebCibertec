@@ -20,6 +20,8 @@ function App() {
   const [destinoElegido, setDestinoElegido] = useState("")
   // Destino con el que se abre el filtro de Actividades adicionales; "todos" muestra todas las actividades.
   const [filtroActividades, setFiltroActividades] = useState("todos")
+  // Destino que llega al formulario de Reserva desde el botón «Reservar» de una actividad; "" = sin destino.
+  const [destinoReserva, setDestinoReserva] = useState("")
 
   function cambiarVista(nombre) {
     setVista(nombre)
@@ -27,6 +29,8 @@ function App() {
     setDestinoElegido("")
     // Desde el menú, Actividades adicionales siempre se abre con todas las actividades.
     setFiltroActividades("todos")
+    // Desde la barra o el pie, Reserva empieza sin destino elegido.
+    setDestinoReserva("")
     // Al cambiar de vista la página no se recarga, así que el navegador se quedaría a mitad de scroll.
     window.scrollTo(0, 0)
   }
@@ -45,6 +49,13 @@ function App() {
     window.scrollTo(0, 0)
   }
 
+  // La usa el botón «Reservar» de cada tarjeta: abre el formulario con el destino de la actividad ya elegido.
+  function reservarActividad(idDestino) {
+    setDestinoReserva(idDestino)
+    setVista("reservar")
+    window.scrollTo(0, 0)
+  }
+
   return (
     <>
       {/* Nuevo: <> </> (fragmento) agrupa varios elementos sin agregar un <div> extra a la página. */}
@@ -56,9 +67,10 @@ function App() {
       {vista === "destinos" && <Destinos destinoElegido={destinoElegido} verActividades={verActividades} />}
       {/* Se reutiliza verDestino: «Ver destino» de cada actividad hace lo mismo que «Descubrir» en Inicio. */}
       {vista === "actividadesAdicionales" && (
-        <ActividadesAdicionales destinoInicial={filtroActividades} verDestino={verDestino} />
+        <ActividadesAdicionales destinoInicial={filtroActividades} reservar={reservarActividad} verDestino={verDestino} />
       )}
-      {vista === "reservar" && <Reservar />}
+      {/* Nuevo: destinoInicial llega al formulario como valor de partida; luego el usuario puede cambiarlo. */}
+      {vista === "reservar" && <Reservar destinoInicial={destinoReserva} />}
 
       <PiePagina cambiarVista={cambiarVista} />
     </>

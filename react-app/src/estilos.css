@@ -1,0 +1,31 @@
+/*
+ * estilos.css
+ * Qué hace: define las variables de color de AdrenaLima (--adrena-*), el fondo crema y el degradado de las portadas.
+ * Por qué es imprescindible: Bootstrap no tiene las variables de la paleta de Arly ni un degradado de dos colores,
+ *                            así que este es el único CSS propio del proyecto. Todo lo demás son clases de Bootstrap.
+ * Se importa en main.jsx después de Bootstrap, para que sus reglas tengan prioridad.
+ */
+
+:root {
+  --adrena-ink: #122228;
+  --adrena-deep: #132126;
+  --adrena-teal: #12434a;
+  --adrena-gold: #ffc107;
+  --adrena-sand: #f7f5ef;
+  --adrena-border: #e8e4d9;
+}
+
+/* Fondo crema en todas las páginas; las tarjetas blancas destacan sobre él. */
+body {
+  background-color: var(--adrena-sand);
+}
+
+/* Color oscuro de la barra de navegación y del pie de página. */
+.adrena-ink {
+  background-color: var(--adrena-ink);
+}
+
+/* Degradado verde oscuro para la portada de cada vista (de ink a teal). */
+.adrena-portada {
+  background: linear-gradient(135deg, var(--adrena-ink) 0%, var(--adrena-teal) 100%);
+}

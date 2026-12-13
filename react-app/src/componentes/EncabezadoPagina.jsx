@@ -6,7 +6,8 @@
  */
 function EncabezadoPagina({ etiqueta, titulo, tituloResaltado, descripcion }) {
   return (
-    <header className="bg-dark text-white py-5">
+    // Nuevo: adrena-portada pone el degradado verde de estilos.css; la línea amarilla es border-warning.
+    <header className="adrena-portada text-white py-5 border-bottom border-4 border-warning">
       <div className="container py-3">
         <span className="badge text-bg-warning text-dark mb-3">{etiqueta}</span>
         <h1 className="display-4 fw-bold">

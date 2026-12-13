@@ -3,6 +3,7 @@
  * Qué hace: guarda el destino elegido en el filtro y muestra solo las actividades adicionales de ese destino.
  * Reemplaza: el contenido de paginas/experiencias.html (sitio original) y la función activarFiltros().
  * Recibe (props): destinoInicial (id del destino con el que empieza el filtro, o "todos"),
+ *                 reservar (función de App que abre Reserva tu viaje con el destino de la actividad),
  *                 verDestino (función de App que abre Destinos en la tarjeta del destino elegido).
  */
 import { useState } from "react"
@@ -12,7 +13,7 @@ import EncabezadoPagina from "../componentes/EncabezadoPagina.jsx"
 import FiltroDestinos from "../componentes/FiltroDestinos.jsx"
 import TarjetaActividad from "../componentes/TarjetaActividad.jsx"
 
-function ActividadesAdicionales({ destinoInicial, verDestino }) {
+function ActividadesAdicionales({ destinoInicial, reservar, verDestino }) {
   // "todos" muestra todas las tarjetas, igual que el botón «Todas» de la página original.
   // Nuevo: un prop puede ser el valor inicial de un estado; useState lo usa solo al crear la vista.
   // Después el filtro cambia con sus botones sin importar el prop (la ficha lo trae ya puesto en su destino).
@@ -22,6 +23,9 @@ function ActividadesAdicionales({ destinoInicial, verDestino }) {
   const actividadesVisibles = actividadesAdicionales.filter(
     (actividad) => destinoFiltro === "todos" || actividad.destinoId === destinoFiltro,
   )
+
+  // Cuántas tarjetas se ven con el filtro actual; se usa para el texto «N actividades».
+  const cantidad = actividadesVisibles.length
 
   // Devuelve el destino al que pertenece una actividad, para mostrar su nombre y color en la tarjeta.
   function buscarDestino(destinoId) {
@@ -46,12 +50,21 @@ function ActividadesAdicionales({ destinoInicial, verDestino }) {
           {/* Nuevo: se pasa setDestinoFiltro como prop para que el filtro pueda cambiar el estado de esta vista. */}
           <FiltroDestinos destinoActual={destinoFiltro} cambiarDestino={setDestinoFiltro} />
         </div>
+        {/* Nuevo: el conteo cambia entre singular y plural con un ternario. */}
+        <p className="small text-secondary mb-4">
+          {cantidad === 1 ? "1 actividad" : `${cantidad} actividades`}
+        </p>
         <div className="row g-4">
           {/* El id sirve de key porque no se repite entre actividades. */}
           {actividadesVisibles.map((actividad) => (
             <div className="col-md-6 col-lg-4" key={actividad.id}>
-              {/* verDestino solo pasa por esta vista: quien la usa es el botón de cada tarjeta. */}
-              <TarjetaActividad actividad={actividad} destino={buscarDestino(actividad.destinoId)} verDestino={verDestino} />
+              {/* reservar y verDestino solo pasan por esta vista: los usa cada botón de la tarjeta. */}
+              <TarjetaActividad
+                actividad={actividad}
+                destino={buscarDestino(actividad.destinoId)}
+                reservar={reservar}
+                verDestino={verDestino}
+              />
             </div>
           ))}
         </div>

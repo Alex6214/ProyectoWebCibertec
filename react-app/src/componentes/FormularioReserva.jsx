@@ -4,7 +4,7 @@
  *           marca en rojo cada campo con error y, si todo está bien, muestra el resumen.
  * Reemplaza: el <form id="bookingForm"> y las funciones obtenerDatos(), prepararSolicitud(),
  *            mostrarError() y mostrarMensaje() de js/app.js; el arreglo pedidos del ejemplo t2.
- * Recibe (props): ninguna.
+ * Recibe (props): destinoInicial (id del destino con el que empieza el formulario, o "").
  */
 import { useState } from "react"
 import destinos from "../datos/destinos.js"
@@ -48,9 +48,10 @@ function clasesCampo(clasesBase, mensaje) {
   return mensaje !== "" ? `${clasesBase} is-invalid` : clasesBase
 }
 
-function FormularioReserva() {
+function FormularioReserva({ destinoInicial = "" }) {
   // Un solo objeto guarda todos los campos; así no hace falta un useState por cada input.
-  const [datos, setDatos] = useState(datosIniciales)
+  // Nuevo: destinoId empieza con el destino de la actividad elegida; con "" el formulario empieza sin destino.
+  const [datos, setDatos] = useState({ ...datosIniciales, destinoId: destinoInicial })
   const [errores, setErrores] = useState(erroresIniciales) // Solo cambia al pulsar «Preparar mi solicitud».
   const [exito, setExito] = useState(false) // true muestra la alerta verde.
   const [solicitud, setSolicitud] = useState(null) // null significa que aún no hay resumen.

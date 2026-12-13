@@ -13,7 +13,7 @@ function Inicio({ cambiarVista, verDestino }) {
 
   return (
     <>
-      <header className="bg-dark text-white">
+      <header className="adrena-portada text-white border-bottom border-4 border-warning">
         <div className="container py-5">
           {/* g-4 en celular y g-5 desde lg: con g-5 el margen negativo de la fila desbordaba la pantalla a 390 px. */}
           <div className="row align-items-center g-4 g-lg-5 py-lg-4">

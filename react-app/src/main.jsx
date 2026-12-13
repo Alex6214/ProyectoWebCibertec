@@ -12,6 +12,8 @@ import App from "./App.jsx"
 // No importamos bootstrap.bundle.js: el menú móvil se abrirá con estado de React.
 import "bootstrap/dist/css/bootstrap.min.css"
 import "bootstrap-icons/font/bootstrap-icons.min.css"
+// Nuevo: estilos.css va después de Bootstrap; es el único CSS propio y define la paleta --adrena-*.
+import "./estilos.css"
 
 // Nuevo: createRoot conecta React con el <div id="root"> de index.html; desde ahí React dibuja toda la página.
 ReactDOM.createRoot(document.getElementById("root")).render(

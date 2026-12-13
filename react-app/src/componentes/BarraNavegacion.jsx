@@ -30,7 +30,8 @@ function BarraNavegacion({ vistaActual, cambiarVista }) {
   }
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    // Nuevo: adrena-ink es la clase de estilos.css con el color oscuro de la paleta; reemplaza a bg-dark.
+    <nav className="navbar navbar-expand-lg navbar-dark adrena-ink sticky-top shadow">
       {/* Nuevo: className reemplaza a class porque "class" es palabra reservada en JavaScript. */}
       <div className="container">
         {/* Nuevo: onClick recibe una función; la flecha permite pasarle el nombre de la vista. */}
@@ -63,7 +64,12 @@ function BarraNavegacion({ vistaActual, cambiarVista }) {
             {enlaces.map((enlace) => (
               <li className="nav-item" key={enlace.vista}>
                 <a
-                  className={`nav-link ${vistaActual === enlace.vista ? "active" : ""}`}
+                  // Página activa: blanca con subrayado amarillo; las demás, blanco tenue (text-white-50).
+                  className={
+                    vistaActual === enlace.vista
+                      ? "nav-link active text-white border-bottom border-2 border-warning"
+                      : "nav-link text-white-50"
+                  }
                   // aria-current indica a los lectores de pantalla cuál es la página actual.
                   aria-current={vistaActual === enlace.vista ? "page" : undefined}
                   href="#"
