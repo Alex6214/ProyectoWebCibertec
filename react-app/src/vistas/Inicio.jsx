@@ -52,7 +52,7 @@ function Inicio({ cambiarVista, verDestino }) {
                 />
                 <aside className="position-absolute bottom-0 start-0 m-3 bg-white text-dark rounded-3 p-3 shadow">
                   <p className="fw-bold mb-0"><i className="bi bi-sun-fill text-warning me-1"></i> Vive el momento</p>
-                  <small className="text-secondary">Cada ruta tiene una historia.</small>
+                  <small className="text-secondary">Cada destino tiene una historia.</small>
                 </aside>
               </div>
             </div>
