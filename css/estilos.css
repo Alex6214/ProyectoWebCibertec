@@ -4,7 +4,7 @@
  * Por qué es imprescindible: Bootstrap no tiene las variables de la paleta de Arly ni un degradado de dos colores,
  *                            así que este es el único CSS propio del proyecto. Todo lo demás son clases de Bootstrap.
  * Se enlaza en el <head> de las 4 páginas (index, destinos, actividades y reservar) después de Bootstrap,
- * para que sus reglas tengan prioridad. Reemplaza: react-app/src/estilos.css y el import de main.jsx.
+ * para que sus reglas tengan prioridad. Reemplaza: el estilos.css de la versión React (ya eliminada).
  */
 
 :root {

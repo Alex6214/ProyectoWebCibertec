@@ -1,32 +1,40 @@
 # CLAUDE.md
 
-Reglas para trabajar en la migración de AdrenaLima a Vite + React. Responde siempre en español.
+Reglas para trabajar en AdrenaLima, un sitio de 4 páginas HTML (MPA) con HTML, CSS, JavaScript y Bootstrap. Responde siempre en español.
 
 ## Reglas de código (obligatorias)
 
 Mi nivel es inicial; el código debe poder explicarlo cualquier integrante.
 
-- Componentes **funcionales**, uno por archivo `.jsx`, nombre en PascalCase.
-- Solo estas herramientas de React: `props`, `useState`, eventos de JSX (`onClick`, `onChange`, `onSubmit`), renderizado condicional (`&&` y ternario), listas con `.map()` y `key`, inputs controlados. `useEffect` solo si es imprescindible y explicando por qué.
-- JavaScript simple: `let/const`, funciones de una sola tarea con datos por parámetros, `if/else`, `return`, ternario, `every/some`, `Number`, `trim`, template literals.
-- **Evita:** clases, TypeScript, React Router, Context, `useReducer`, hooks personalizados, `fetch`, `async/await`, `localStorage`, PropTypes y librerías extra. La única dependencia nueva permitida es Bootstrap (y Bootstrap Icons).
-- Estilos: **solo clases de Bootstrap**. CSS propio solo si es imprescindible, en un único archivo y con un comentario que diga por qué. Ese archivo es `src/estilos.css` (variables `--adrena-*`, fondo crema y degradado de las portadas).
-- Colores: usa las variables `--adrena-*` de `estilos.css` en lugar de colores sueltos. Para el amarillo y el texto blanco, usa las clases de Bootstrap (`text-warning`, `border-warning`, `text-white`).
-- HTML semántico (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `label`, `ol`); `div` solo para la cuadrícula de Bootstrap o cuando Bootstrap lo exija.
-- `id` descriptivos con prefijo del elemento: `formReserva`, `inputNombre`, `inputCorreo`, `selectDestino`, `inputFecha`, `inputPersonas`, `selectActividad`, `inputCantidadActividad`, `buttonAgregarActividad`, `tableCarrito`, `tbodyCarrito`, `textareaMensaje`, `checkboxAcepto`, `modalFichaDestino`, `tituloFichaDestino`, `tableItinerario`, `buttonVerActividades`. Si un botón se repite en varias tarjetas, su id lleva al final el id del destino o de la actividad: `buttonVerItinerario-destinoAutisha`, `buttonVerDestino-actividadPuentingAutisha`. Ids del diseño y de las tarjetas nuevas: `selectDestino` (filtro de Actividades), `buttonReservar-<idActividad>` y `buttonVerDestino-<idActividad>`.
+- Solo HTML, CSS, JavaScript y Bootstrap (con Bootstrap Icons). **Sin** React, Vite, npm, módulos (`import`/`export`) ni librerías extra.
+- Estilos: **clases de Bootstrap primero**. `css/estilos.css` solo tiene la paleta `--adrena-*`, el degradado de las portadas (`.adrena-portada`), los colores de la barra y el pie (`.adrena-ink`) y la regla `.ancla-destino`. Cualquier CSS nuevo va en ese archivo y con un comentario que diga por qué es imprescindible. No uses `style=""` en el HTML.
+- Colores: usa las variables `--adrena-*`. Para el amarillo y el texto blanco, usa `text-warning`, `border-warning` y `text-white`.
+- Scripts clásicos con `defer`, en este orden: Bootstrap, datos, utilidades y el script de la página. Los datos son constantes globales (`const destinos = [...]`).
+- Usa: `getElementById`, `querySelector`, `addEventListener`, `let/const`, `if/else`, `return`, ternario, `map`, `filter`, `find`, `some`, `every`, `Number`, `trim`, template literals, `innerHTML` para dibujar listas, `URLSearchParams` para `?destino=` y `location.hash` para `#id`.
+- Para los botones creados con `innerHTML`, agrega sus eventos **después** de dibujarlos. Nunca uses `onclick` dentro del HTML.
+- Modal, carrusel y menú móvil: atributos `data-bs-*` de Bootstrap. Si hace falta su API, usa `bootstrap.Modal.getOrCreateInstance(...)`.
+- **Evita:** clases, módulos, `async/await`, `fetch`, `localStorage`, `sessionStorage`, `onclick` en el HTML y librerías distintas de Bootstrap.
+- HTML semántico (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `label`, `ol`, `table` con `caption`). `div` solo para la cuadrícula de Bootstrap o cuando Bootstrap lo exija.
+- `id` descriptivos con prefijo del elemento: `formReserva`, `inputNombre`, `inputCorreo`, `selectDestino`, `inputFecha`, `inputPersonas`, `selectActividad`, `inputCantidadActividad`, `buttonAgregarActividad`, `tableCarrito`, `tbodyCarrito`, `textareaMensaje`, `checkboxAcepto`, `modalFichaDestino`, `tituloFichaDestino`, `tableItinerario`, `buttonVerActividades`.
+- Si un botón se repite en varias tarjetas, su id termina en el id del destino o de la actividad: `buttonVerItinerario-destinoAutisha`, `buttonVerDestino-actividadPuentingAutisha`, `buttonReservar-<idActividad>`, `buttonQuitar-<idActividad>`.
 - Mantén el flujo del formulario: **obtener datos → validar → mostrar**.
+
+## Datos y rutas
+
+- Los destinos están en `js/datos/destinos.js` y las actividades en `js/datos/actividadesAdicionales.js`. Cada actividad pertenece a un destino por su `destinoId`.
+- Las rutas de imagen son **relativas** (`imagenes/…`). Nunca empiecen con `/`, porque no funcionan al abrir el sitio con doble clic.
 
 ## Comentarios en el código
 
-- Al inicio de cada archivo, un bloque corto:
-  ```jsx
+- Al inicio de cada archivo `.js` y `.css`, un bloque corto:
+  ```js
   /*
-   * BarraNavegacion
-   * Qué hace: muestra el logo, los enlaces y el botón «Reserva tu viaje».
-   * Reemplaza: el <nav> repetido en las 4 páginas HTML.
-   * Recibe (props): vistaActual, cambiarVista.
+   * pagInicio
+   * Qué hace: dibuja los 3 destinos destacados de la portada.
+   * Reemplaza: vistas/Inicio.jsx (su .map() de destacados).
+   * Se usa en: index.html.
    */
   ```
 - Dentro del código, comentarios cortos en español que expliquen **por qué**, no qué.
-- Cada vez que aparezca algo de React que no existía en el sitio original, márcalo así (máximo 2 líneas):
+- Cada concepto que no estaba en el sitio original o en la versión de React se marca así (máximo 2 líneas):
   `// Nuevo: className reemplaza a class porque "class" es palabra reservada en JavaScript.`
