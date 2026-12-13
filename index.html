@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  index.html · Inicio
+  Qué hace: portada de AdrenaLima con 3 destinos destacados y la invitación a reservar.
+  Reemplaza: App.jsx + vistas/Inicio.jsx (la vista Inicio de React).
+  Scripts: Bootstrap, datos de destinos, comunes.js (año del pie) y pagInicio.js (destacados).
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · AdrenaLima</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Nuevo: defer hace que el script corra después de leer todo el HTML y respeta el orden de la lista. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/datos/destinos.js" defer></script>
+  <script src="js/utilidades/comunes.js" defer></script>
+  <script src="js/paginas/pagInicio.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra de navegación: el enlace de la página actual va en blanco y subrayado (active). -->
+  <nav class="navbar navbar-expand-lg navbar-dark adrena-ink sticky-top shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="imagenes/logo.png" width="42" height="42" alt="Logo AdrenaLima">
+        <span>
+          Adrena<span class="text-warning">Lima</span>
+          <small class="d-block text-white-50 fw-normal" style="font-size: .62rem; letter-spacing: .16em">VIVE LA AVENTURA</small>
+        </span>
+      </a>
+
+      <!-- Nuevo: data-bs-toggle="collapse" hace que Bootstrap abra y cierre el menú en celular; ya no hay estado de React. -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active text-white border-bottom border-2 border-warning" aria-current="page" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white-50" href="destinos.html">Destinos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white-50" href="actividades.html">Actividades</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-warning fw-semibold px-3" href="reservar.html">
+              <i class="bi bi-calendar-check me-1"></i>Reserva tu viaje
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="adrena-portada text-white border-bottom border-4 border-warning">
+    <div class="container py-5">
+      <div class="row align-items-center g-4 g-lg-5 py-lg-4">
+        <div class="col-lg-6">
+          <span class="badge rounded-pill text-bg-warning text-dark mb-3 px-3 py-2">TU PRÓXIMA AVENTURA COMIENZA AQUÍ</span>
+          <h1 class="display-3 fw-bold lh-1 mb-4">
+            Lima te espera.
+            <br>
+            <span class="text-warning">Sal a descubrirla.</span>
+          </h1>
+          <p class="lead text-white-50 mb-4">
+            Explora paisajes increíbles, playas, valles y rincones llenos de historia. Vive experiencias que recordarás siempre.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-warning btn-lg fw-semibold" href="destinos.html">
+              <i class="bi bi-compass me-2"></i>Explorar destinos
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="actividades.html">Ver actividades adicionales</a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 mt-4 small text-white-50">
+            <span><i class="bi bi-geo-alt text-warning me-1"></i>Lima, Perú</span>
+            <span><i class="bi bi-camera text-warning me-1"></i>Paisajes únicos</span>
+            <span><i class="bi bi-heart text-warning me-1"></i>Momentos inolvidables</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <img
+              class="img-fluid rounded-4 shadow-lg w-100"
+              style="height: 440px; object-fit: cover"
+              src="imagenes/costa-acantilados-atardecer.png"
+              alt="Costa y acantilados de Lima al atardecer"
+            >
+            <aside class="position-absolute bottom-0 start-0 m-3 bg-white text-dark rounded-3 p-3 shadow">
+              <p class="fw-bold mb-0"><i class="bi bi-sun-fill text-warning me-1"></i> Vive el momento</p>
+              <small class="text-secondary">Cada destino tiene una historia.</small>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container py-5">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-primary fw-bold small">Lugares que inspiran</span>
+        <h2 class="display-6 fw-bold">Escápate sin salir de Lima</h2>
+        <p class="text-secondary mx-auto" style="max-width: 650px">
+          Desde la costa del Pacífico hasta valles verdes y paisajes naturales, encuentra tu próxima aventura.
+        </p>
+      </div>
+      <!-- Las tarjetas destacadas las dibuja pagInicio.js a partir de js/datos/destinos.js. -->
+      <div class="row g-4" id="listaDestacados"></div>
+    </section>
+
+    <section class="bg-white py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <img class="img-fluid rounded-4 shadow" src="imagenes/lunahuana-02.png" alt="Lunahuaná" loading="lazy">
+          </div>
+          <div class="col-lg-6">
+            <span class="text-uppercase text-primary fw-bold small">Tu viaje, a tu manera</span>
+            <h2 class="display-6 fw-bold mt-2">No necesitas ir lejos para vivir algo extraordinario.</h2>
+            <p class="text-secondary">
+              Encuentra rutas para caminar, explorar, fotografiar y compartir. Elige el plan que más se adapte a ti.
+            </p>
+            <a class="btn btn-dark btn-lg" href="reservar.html">
+              Organizar mi aventura <i class="bi bi-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página: el año lo escribe comunes.js en el <span id="spanAnio">. -->
+  <footer class="adrena-ink text-white-50 py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6 d-flex align-items-center gap-3">
+          <img src="imagenes/logo.png" width="58" height="58" alt="AdrenaLima">
+          <div>
+            <p class="h5 text-white fw-bold mb-1">Adrena<span class="text-warning">Lima</span></p>
+            <p class="mb-0 small">Descubre Lima. Siente la aventura.</p>
+          </div>
+        </div>
+        <nav class="col-md-6 text-md-end" aria-label="Enlaces del pie de página">
+          <a class="text-white-50 text-decoration-none me-3" href="destinos.html">Destinos</a>
+          <a class="text-white-50 text-decoration-none me-3" href="actividades.html">Actividades</a>
+          <a class="text-white-50 text-decoration-none" href="reservar.html">Reserva tu viaje</a>
+        </nav>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+        <span>© <span id="spanAnio"></span> AdrenaLima. Proyecto académico.</span>
+        <span>Hecho para explorar Lima, Perú.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
