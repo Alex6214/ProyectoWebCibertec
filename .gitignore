@@ -1,1 +1,15 @@
+<<<<<<< HEAD
 .claude/
+=======
+#Adicional
+~$*
+*.tmp
+
+# Prompt de trabajo para Claude Code (no se versiona)
+PROMPT_migracion_react.md
+PROMPT_carrito_reservar.md
+PROMPT_ficha_destinos.md
+PROMPT_fichas_pendientes_y_diseno.md
+PROMPT_mpa_javascript.md
+CLAUDE.md
+>>>>>>> JavaScript

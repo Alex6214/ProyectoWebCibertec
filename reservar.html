@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  reservar.html · Reserva tu viaje
+  Qué hace: formulario de solicitud con carrito de actividades, validaciones y resumen.
+  Reemplaza: vistas/Reservar.jsx, componentes/FormularioReserva.jsx, SelectorActividades.jsx,
+             CarritoActividades.jsx y ResumenSolicitud.jsx.
+  Scripts: Bootstrap, datos, comunes.js, carrito.js, validaciones.js y pagReservar.js (formulario, carrito y resumen).
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserva tu viaje · AdrenaLima</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Nuevo: defer hace que el script corra después de leer todo el HTML y respeta el orden de la lista. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/datos/destinos.js" defer></script>
+  <script src="js/datos/actividadesAdicionales.js" defer></script>
+  <script src="js/utilidades/comunes.js" defer></script>
+  <script src="js/utilidades/carrito.js" defer></script>
+  <script src="js/utilidades/validaciones.js" defer></script>
+  <script src="js/paginas/pagReservar.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra de navegación: el enlace de la página actual va en blanco y subrayado (active). -->
+  <nav class="navbar navbar-expand-lg navbar-dark adrena-ink sticky-top shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="imagenes/logo.png" width="42" height="42" alt="Logo AdrenaLima">
+        <span>
+          Adrena<span class="text-warning">Lima</span>
+          <small class="d-block text-white-50 fw-normal">VIVE LA AVENTURA</small>
+        </span>
+      </a>
+
+      <!-- Nuevo: data-bs-toggle="collapse" hace que Bootstrap abra y cierre el menú en celular; ya no hay estado de React. -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link text-white-50" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white-50" href="destinos.html">Destinos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white-50" href="actividades.html">Actividades</a>
+          </li>
+          <!-- Como no hay enlace «Reservar» en la lista, el botón se marca activo en esta página. -->
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-warning fw-semibold px-3 active border-2 border-light" aria-current="page" href="reservar.html">
+              <i class="bi bi-calendar-check me-1"></i>Reserva tu viaje
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="adrena-portada text-white py-5 border-bottom border-4 border-warning">
+    <div class="container py-3">
+      <span class="badge text-bg-warning text-dark mb-3">PLANIFICA TU SALIDA</span>
+      <h1 class="display-4 fw-bold">
+        Tu próxima historia
+        <br>
+        <span class="text-warning">empieza aquí.</span>
+      </h1>
+      <!-- row + col-lg-8 limita el ancho del texto; así no hace falta max-width en línea. -->
+      <div class="row">
+        <p class="lead text-white-50 mb-0 col-lg-8">Cuéntanos qué aventura te gustaría vivir.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <article class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-lg-5">
+            <h2 class="h3 fw-bold mb-1">Solicitud de reserva</h2>
+            <p class="text-secondary mb-4">Completa tus datos. Te mostraremos un resumen antes de enviar.</p>
+
+            <!-- noValidate desactiva los avisos del navegador para que se vean nuestros mensajes junto a cada campo. -->
+            <form id="formReserva" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="inputNombre" class="form-label fw-semibold">Nombre completo</label>
+                  <input id="inputNombre" name="nombre" class="form-control form-control-lg" placeholder="Tu nombre">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inputCorreo" class="form-label fw-semibold">Correo electrónico</label>
+                  <input id="inputCorreo" name="correo" type="email" class="form-control form-control-lg" placeholder="nombre@correo.com">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="selectDestino" class="form-label fw-semibold">Destino</label>
+                  <!-- Las opciones las llena pagReservar.js a partir de js/datos/destinos.js. -->
+                  <select id="selectDestino" name="destinoId" class="form-select form-select-lg"></select>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inputFecha" class="form-label fw-semibold">Fecha preferida</label>
+                  <input id="inputFecha" name="fecha" type="date" class="form-control form-control-lg">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inputPersonas" class="form-label fw-semibold">Número de personas</label>
+                  <input id="inputPersonas" name="personas" type="number" class="form-control form-control-lg" value="2">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Selector de actividades adicionales: empieza deshabilitado hasta elegir un destino. -->
+                <fieldset class="col-12 mt-4">
+                  <legend class="h5 fw-bold mb-3">Seleccionar actividades adicionales</legend>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="selectActividad" class="form-label fw-semibold">Actividad</label>
+                      <select id="selectActividad" class="form-select form-select-lg" disabled></select>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="inputCantidadActividad" class="form-label fw-semibold">Cantidad de personas</label>
+                      <input id="inputCantidadActividad" type="number" min="1" value="1" class="form-control form-control-lg" disabled>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 text-center">
+                      <!-- type="button": dentro del formulario, un botón sin type enviaría toda la solicitud. -->
+                      <button type="button" id="buttonAgregarActividad" class="btn btn-dark px-5" disabled>
+                        <i class="bi bi-plus-lg me-1"></i>Agregar
+                      </button>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Carrito: pagReservar.js dibuja aquí la tabla con el traslado, las actividades y el total. -->
+                <div class="col-12">
+                  <p id="avisoCarrito" class="alert alert-info py-2 mb-2 d-none" role="status"></p>
+                  <div id="contenedorCarrito"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="textareaMensaje" class="form-label fw-semibold">Mensaje adicional</label>
+                  <textarea id="textareaMensaje" name="mensajeAdicional" rows="3" class="form-control" placeholder="Cuéntanos algún detalle (opcional)"></textarea>
+                </div>
+
+                <div class="col-12 form-check ms-2">
+                  <input class="form-check-input" type="checkbox" id="checkboxAcepto" name="acepto">
+                  <label class="form-check-label" for="checkboxAcepto">Confirmo que los datos ingresados son correctos.</label>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <!-- Alerta general corta sobre el botón; los detalles están junto a cada campo. -->
+                <div class="col-12">
+                  <p id="alertaErrores" class="alert alert-danger mb-0 d-none" role="alert">
+                    <i class="bi bi-exclamation-circle-fill me-2"></i>Revisa los campos marcados en rojo
+                  </p>
+                </div>
+
+                <div class="col-12">
+                  <button class="btn btn-warning btn-lg fw-bold w-100" type="submit">
+                    <i class="bi bi-send me-2"></i>Preparar mi solicitud
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Nuevo: la alerta verde y el resumen aparecen solo después de un envío correcto. -->
+            <p id="alertaExito" class="alert alert-success mt-3 mb-0 d-none" role="status">¡Se registró correctamente!</p>
+            <div id="resumenSolicitud"></div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="col-lg-5">
+        <article class="card border-0 shadow-sm mb-4">
+          <div class="ratio ratio-16x9">
+            <img src="imagenes/reservas-costa.jpg" class="card-img-top object-fit-cover" alt="Vista de la costa">
+          </div>
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold">¿Cómo funciona?</h2>
+            <ol class="list-group list-group-numbered list-group-flush">
+              <li class="list-group-item px-0">Completa tus datos y elige tu destino, fecha y número de personas.</li>
+              <li class="list-group-item px-0">Agrega las actividades adicionales que quieras (opcional).</li>
+              <li class="list-group-item px-0">Revisa el total y el resumen de tu solicitud.</li>
+            </ol>
+          </div>
+        </article>
+        <p class="alert alert-warning border-0">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          <strong>Nota:</strong> Al enviar tu solicitud, no se realiza ningún cobro. Un asesor de AdrenaLima te contactará por
+          WhatsApp en un máximo de 24 horas para confirmar disponibilidad, punto de encuentro y forma de pago. Tu reserva queda
+          confirmada solo después de esa confirmación.
+        </p>
+        <p class="alert alert-warning border-0">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          <strong>Nota:</strong> Todos los destinos tienen como actividad mandatoria el traslado, cuyo precio depende del
+          destino seleccionado y del número de personas. El traslado incluye el costo del itinerario, con excepción de las
+          actividades adicionales en el destino.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Pie de página: el año lo escribe comunes.js en el <span id="spanAnio">. -->
+  <footer class="adrena-ink text-white-50 py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6 d-flex align-items-center gap-3">
+          <img src="imagenes/logo.png" width="58" height="58" alt="AdrenaLima">
+          <div>
+            <p class="h5 text-white fw-bold mb-1">Adrena<span class="text-warning">Lima</span></p>
+            <p class="mb-0 small">Descubre Lima. Siente la aventura.</p>
+          </div>
+        </div>
+        <nav class="col-md-6 text-md-end" aria-label="Enlaces del pie de página">
+          <a class="text-white-50 text-decoration-none me-3" href="destinos.html">Destinos</a>
+          <a class="text-white-50 text-decoration-none me-3" href="actividades.html">Actividades</a>
+          <a class="text-white-50 text-decoration-none" href="reservar.html">Reserva tu viaje</a>
+        </nav>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-2 small">
+        <span>© <span id="spanAnio"></span> AdrenaLima. Proyecto académico.</span>
+        <span>Hecho para explorar Lima, Perú.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
