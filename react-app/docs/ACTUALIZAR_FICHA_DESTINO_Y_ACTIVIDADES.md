@@ -21,9 +21,9 @@ En la vista **Destinos**, la tarjeta de un destino con ficha muestra el botón *
 | Destino | `id` | ¿Tiene ficha? |
 |---|---|---|
 | Cañón de Autisha | `destinoAutisha` | **Sí** (es el ejemplo de esta guía) |
-| Lomas de Lúcumo | `destinoLomas` | No |
-| Lunahuaná | `destinoLunahuana` | No |
-| Valle de Cieneguilla | `destinoCieneguilla` | No |
+| Lomas de Lúcumo | `destinoLomas` | **Sí** (vía B, código de Alexander) |
+| Lunahuaná | `destinoLunahuana` | **Sí** (vía B, código de Junior) |
+| Valle de Cieneguilla | `destinoCieneguilla` | **Sí** (vía A, Excel y fotos del equipo) |
 
 ### Qué se actualiza solo al cambiar los datos
 
@@ -115,6 +115,13 @@ No hagas commit hasta que yo lo apruebe.
 4. Recorre la **lista de verificación** de la sección 4 en el navegador.
 5. Si todo está bien, aprueba el commit.
 
+### Lecciones de Lomas de Lúcumo, Lunahuaná y Valle de Cieneguilla
+
+- **Nombres de foto:** siempre en minúsculas, con el prefijo del destino. Revisa la carpeta de fotos del equipo: un nombre con errores de escritura (como «Mrador») no debe pasar a `public/imagenes/`.
+- **Precios como número:** el Excel dice `"S/ 70.00"`, pero en `destinos.js` y `actividadesAdicionales.js` se escribe `70`. El texto «S/» lo agrega el código.
+- **Textos alternativos según la foto:** en las tres fichas, varios `alt` describían una foto distinta de la que se usaba (por ejemplo, un ciclismo con «dos ciclistas» cuando salía un grupo). Abre cada foto y describe lo que se ve.
+- **Sin datos «por confirmar»:** solo se publica lo que está confirmado. Si un dato falta, conviene pedirlo al operador antes de publicarlo. Lunahuaná aún tiene `edadMinima` con «Por confirmar con el operador»; queda pendiente.
+- **Pesos:** si una foto pasa de 1 MB, avisa antes de agregarla. Varias fotos de las fichas pesan entre 1 y 4 MB.
 ## 3. Vía B · Actualización en código
 
 En cada paso, el ejemplo es Autisha.
@@ -133,6 +140,8 @@ Copia las fotos de `fichas destinos/Fotos <Destino>/` a `react-app/public/imagen
 | `adicional1.png` | `puenting-autisha-1.png` |
 
 En el código, la ruta siempre empieza por `/imagenes/`, por ejemplo `"/imagenes/autisha-portada.png"`.
+
+Las fichas nuevas siguieron la misma regla. Por ejemplo, en Lomas de Lúcumo la foto de la actividad de trekking se llama `lomas-trekking-portada.jpg` (prefijo del destino, no de la actividad) y la foto de aves, que corresponde a una parada básica, `lomas-basico-3.jpg`. Un nombre como `trekking-lomas-portada.png` no sigue la regla.
 
 ### Paso 2 · `src/datos/destinos.js`: tarjeta y ficha
 

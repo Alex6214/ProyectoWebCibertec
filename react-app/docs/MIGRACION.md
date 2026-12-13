@@ -278,3 +278,50 @@ useEffect(() => {
 ```jsx
 <iframe src={URL_MAPA_RECOJO} title="Puntos de recojo AdrenaLima" loading="lazy" className="w-100 border-0 rounded"></iframe>
 ```
+
+### 7.6 Fichas de Lomas de Lúcumo, Lunahuaná y Valle de Cieneguilla
+
+Las tres fichas usan los mismos campos que Autisha (carrusel, itinerario, recomendaciones y puntos de recojo) y no necesitaron código nuevo: solo datos y fotos. Por eso la lista de destinos del filtro y las tarjetas de actividades se actualizaron solas.
+
+**Un `<select>` controlado en lugar de botones.** El valor del campo sale del estado y `onChange` lo cambia. La vista de Actividades usa este mismo patrón.
+```jsx
+<select id="selectDestino" className="form-select" value={destinoActual} onChange={(event) => cambiarDestino(event.target.value)}>
+  <option value="todos">Todos los destinos</option>
+  {destinos.map((destino) => (
+    <option key={destino.id} value={destino.id}>{destino.nombre}</option>
+  ))}
+</select>
+```
+
+**El conteo con singular y plural.** Un ternario elige la forma del texto según la cantidad.
+```jsx
+{cantidad === 1 ? "1 actividad" : `${cantidad} actividades`}
+```
+
+### 7.7 Nuevo diseño (paleta de Arly)
+
+**Variables CSS en `src/estilos.css`.** Las variables se definen una sola vez en `:root` y se usan con `var()`. Así, si cambia un color, se edita en un solo lugar.
+```css
+:root {
+  --adrena-ink: #122228;
+  --adrena-sand: #f7f5ef;
+}
+.adrena-ink {
+  background-color: var(--adrena-ink);
+}
+```
+Bootstrap no tiene estos colores, por eso es el único CSS propio del proyecto. `estilos.css` se importa en `main.jsx` después de Bootstrap; así sus reglas ganan cuando hay empate.
+
+**Degradado en la portada.** Bootstrap no tiene un degradado de dos colores, así que la clase `adrena-portada` usa `linear-gradient` con las variables. La línea amarilla bajo la portada sí sale de Bootstrap: `border-bottom border-4 border-warning`.
+
+**Enlace activo con subrayado.** Con una condición en el `className`, la página actual va blanca con subrayado amarillo y las demás van en blanco tenue.
+```jsx
+className={vistaActual === enlace.vista ? "nav-link active text-white border-bottom border-2 border-warning" : "nav-link text-white-50"}
+```
+
+**Un prop como valor inicial del formulario.** El botón «Reservar» de una tarjeta llama a `reservarActividad(idDestino)`. `App` guarda ese destino y lo pasa a `Reservar`, que lo entrega al formulario. El formulario lo usa solo al crearse, igual que el filtro de Actividades. Desde la barra o el pie, el valor es `""` y el formulario empieza sin destino.
+```jsx
+const [datos, setDatos] = useState({ ...datosIniciales, destinoId: destinoInicial })
+```
+
+**Dos botones por tarjeta con ids propios.** Como la tarjeta se repite, el id lleva el id de la actividad: `buttonReservar-actividadTrekking` y `buttonVerDestino-actividadTrekking`.

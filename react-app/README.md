@@ -3,7 +3,7 @@
 Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). Es la versión en **React** del sitio hecho con HTML, Bootstrap y JavaScript, con 4 vistas en una sola página que se navega sin recargar:
 
 - **Inicio** · portada y destinos destacados.
-- **Destinos** · los 4 destinos con su descripción; los que tienen itinerario (hoy, el Cañón de Autisha) abren una ficha con carrusel, itinerario, recomendaciones y mapa de puntos de recojo.
+- **Destinos** · los 4 destinos con su descripción; todos tienen una ficha (Cañón de Autisha, Lomas de Lúcumo, Lunahuaná y Valle de Cieneguilla) con carrusel, itinerario, recomendaciones y mapa de puntos de recojo.
 - **Actividades adicionales** («Actividades» en el menú) · tarjetas filtradas por destino, cada una con el botón «Ver destino».
 - **Reserva tu viaje** · formulario con carrito: traslado obligatorio, actividades adicionales del destino elegido, total a pagar y errores junto a cada campo.
 
@@ -11,7 +11,8 @@ Sitio de turismo de aventura en Lima, Perú (proyecto académico de Cibertec). E
 
 ```
 src/
-├── main.jsx          # importa Bootstrap y dibuja <App />
+├── main.jsx          # importa Bootstrap, estilos.css y dibuja <App />
+├── estilos.css       # único CSS propio: variables --adrena-*, fondo crema y degradado de las portadas
 ├── App.jsx           # guarda la vista activa y decide qué vista mostrar
 ├── datos/            # destinos.js (con los datos de la ficha), actividadesAdicionales.js (cada actividad
 │                     # guarda su destinoId) y puntosRecojo.js (URL del mapa)
