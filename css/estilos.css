@@ -30,3 +30,9 @@ body {
 .adrena-portada {
   background: linear-gradient(135deg, var(--adrena-ink) 0%, var(--adrena-teal) 100%);
 }
+
+/* Bootstrap no tiene una utilidad para el margen al hacer scroll: al ir a #destinoLomas,
+   la barra fija taparía el inicio de la tarjeta; este margen deja ese espacio libre. */
+.ancla-destino {
+  scroll-margin-top: 90px;
+}

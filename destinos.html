@@ -3,7 +3,7 @@
   destinos.html · Destinos
   Qué hace: muestra los 4 destinos, la ficha «Ver itinerario» y baja hasta el destino elegido con #id.
   Reemplaza: vistas/Destinos.jsx y componentes/TarjetaDestino.jsx, FichaDestino.jsx, CarruselFotos.jsx.
-  Estado: Etapa 1 (solo barra, encabezado y pie). El contenido llega en la Etapa 2.
+  Scripts: Bootstrap, datos, comunes.js y pagDestinos.js (dibuja las tarjetas y la ficha).
 -->
 <html lang="es">
 <head>
@@ -15,7 +15,10 @@
   <link rel="stylesheet" href="css/estilos.css">
   <!-- Nuevo: defer hace que el script corra después de leer todo el HTML y respeta el orden de la lista. -->
   <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/datos/destinos.js" defer></script>
+  <script src="js/datos/puntosRecojo.js" defer></script>
   <script src="js/utilidades/comunes.js" defer></script>
+  <script src="js/paginas/pagDestinos.js" defer></script>
 </head>
 <body>
 
@@ -26,7 +29,7 @@
         <img src="imagenes/logo.png" width="42" height="42" alt="Logo AdrenaLima">
         <span>
           Adrena<span class="text-warning">Lima</span>
-          <small class="d-block text-white-50 fw-normal" style="font-size: .62rem; letter-spacing: .16em">VIVE LA AVENTURA</small>
+          <small class="d-block text-white-50 fw-normal">VIVE LA AVENTURA</small>
         </span>
       </a>
 
@@ -72,14 +75,29 @@
         <br>
         <span class="text-warning">por descubrir.</span>
       </h1>
-      <p class="lead text-white-50 mb-0" style="max-width: 650px">
-        Una selección de lugares turísticos de Lima Metropolitana y sus alrededores.
-      </p>
+      <div class="row">
+        <p class="lead text-white-50 mb-0 col-lg-8">Una selección de lugares turísticos de Lima Metropolitana y sus alrededores.</p>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Contenido de la Etapa 2: tarjetas de destino, ficha y bajada con #. -->
+    <section class="container py-5">
+      <!-- Las 4 tarjetas las dibuja pagDestinos.js a partir de js/datos/destinos.js. -->
+      <div class="row g-4" id="listaDestinos"></div>
+      <aside class="alert alert-info mt-4 mb-0">
+        <i class="bi bi-info-circle me-2"></i>
+        Las fotografías son ilustrativas. Verifica accesos, temporadas y condiciones de visita antes de viajar.
+      </aside>
+    </section>
+
+    <!-- Ficha «Ver itinerario». Está vacía al cargar: pagDestinos.js la llena al pulsar el botón.
+         Nuevo: sin la clase fade la ficha aparece al instante, como en la versión de React. -->
+    <div class="modal" id="modalFichaDestino" tabindex="-1" aria-labelledby="tituloFichaDestino" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <article class="modal-content" id="contenidoFichaDestino"></article>
+      </div>
+    </div>
   </main>
 
   <!-- Pie de página: el año lo escribe comunes.js en el <span id="spanAnio">. -->

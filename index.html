@@ -28,7 +28,7 @@
         <img src="imagenes/logo.png" width="42" height="42" alt="Logo AdrenaLima">
         <span>
           Adrena<span class="text-warning">Lima</span>
-          <small class="d-block text-white-50 fw-normal" style="font-size: .62rem; letter-spacing: .16em">VIVE LA AVENTURA</small>
+          <small class="d-block text-white-50 fw-normal">VIVE LA AVENTURA</small>
         </span>
       </a>
 
@@ -93,12 +93,10 @@
         </div>
         <div class="col-lg-6">
           <div class="position-relative">
-            <img
-              class="img-fluid rounded-4 shadow-lg w-100"
-              style="height: 440px; object-fit: cover"
-              src="imagenes/costa-acantilados-atardecer.png"
-              alt="Costa y acantilados de Lima al atardecer"
-            >
+            <!-- ratio-4x3 da la altura de la portada; overflow-hidden y rounded-4 recortan las esquinas de la foto. -->
+            <div class="ratio ratio-4x3 rounded-4 shadow-lg overflow-hidden">
+              <img class="object-fit-cover" src="imagenes/costa-acantilados-atardecer.png" alt="Costa y acantilados de Lima al atardecer">
+            </div>
             <aside class="position-absolute bottom-0 start-0 m-3 bg-white text-dark rounded-3 p-3 shadow">
               <p class="fw-bold mb-0"><i class="bi bi-sun-fill text-warning me-1"></i> Vive el momento</p>
               <small class="text-secondary">Cada destino tiene una historia.</small>
@@ -114,9 +112,12 @@
       <div class="text-center mb-4">
         <span class="text-uppercase text-primary fw-bold small">Lugares que inspiran</span>
         <h2 class="display-6 fw-bold">Escápate sin salir de Lima</h2>
-        <p class="text-secondary mx-auto" style="max-width: 650px">
-          Desde la costa del Pacífico hasta valles verdes y paisajes naturales, encuentra tu próxima aventura.
-        </p>
+        <!-- row + col-lg-8 + mx-auto limitan el ancho del texto y lo centran; reemplaza al max-width en línea. -->
+        <div class="row">
+          <p class="text-secondary col-lg-8 mx-auto">
+            Desde la costa del Pacífico hasta valles verdes y paisajes naturales, encuentra tu próxima aventura.
+          </p>
+        </div>
       </div>
       <!-- Las tarjetas destacadas las dibuja pagInicio.js a partir de js/datos/destinos.js. -->
       <div class="row g-4" id="listaDestacados"></div>

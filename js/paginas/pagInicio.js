@@ -10,7 +10,10 @@ function crearTarjetaResumida(destino) {
   return `
     <div class="col-md-6 col-lg-4">
       <article class="card h-100 border-0 shadow-sm">
-        <img src="${destino.imagen}" class="card-img-top" style="height: 230px; object-fit: cover" alt="${destino.alt}">
+        <!-- Nuevo: ratio-16x9 reserva un marco con proporción fija; object-fit-cover recorta la foto sin deformarla. -->
+        <div class="ratio ratio-16x9">
+          <img src="${destino.imagen}" class="card-img-top object-fit-cover" alt="${destino.alt}">
+        </div>
         <div class="card-body">
           <span class="badge text-bg-${destino.color} mb-2">${destino.categoria}</span>
           <h3 class="h5 fw-bold">${destino.nombre}</h3>
