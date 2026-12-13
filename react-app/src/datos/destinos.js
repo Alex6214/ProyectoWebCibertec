@@ -119,9 +119,9 @@ const destinos = [
       { numero: 4, tipo: "Básico", horario: "09:00 – 10:30", actividad: "Caminata guiada por el circuito principal de las lomas hasta el mirador." },
       { numero: 5, tipo: "Básico", horario: "10:30 – 11:30", actividad: "Descenso por la quebrada observando las formaciones rocosas y la flora de temporada." },
       { numero: 6, tipo: "Básico", horario: "11:30 – 12:30", actividad: "Pausa para almorzar en la zona de picnic (consumo por cuenta del visitante)." },
-      { numero: 7, tipo: "Adicional", horario: "12:30 – 14:30", actividad: "Trekking extendido a la parte alta de las lomas (opción 1, a elegir)." },
-      { numero: 8, tipo: "Adicional", horario: "12:30 – 14:30", actividad: "Ciclismo de montaña por los caminos de Quebrada Verde (opción 2, mayores de 14 años)." },
-      { numero: 9, tipo: "Adicional", horario: "12:30 – 14:30", actividad: "Observación de aves y flora de las lomas con guía (opción 3, a elegir)." },
+      { numero: 7, tipo: "Adicional", horario: "12:30 – 13:30", actividad: "Trekking extendido a la parte alta de las lomas (opción 1)." },
+      { numero: 8, tipo: "Adicional", horario: "12:30 – 13:30", actividad: "Ciclismo de montaña por los caminos de Quebrada Verde (opción 2, mayores de 14 años)." },
+      { numero: 9, tipo: "Básico", horario: "13:30 – 14:30", actividad: "Observación de aves y flora de las lomas con guía." },
       { numero: 10, tipo: "Básico", horario: "14:30 – 16:00", actividad: "Regreso a Lima y llegada a los puntos de recojo (la hora puede variar por el tráfico)." },
     ],
     // Sección «4. Recomendaciones» del Excel.

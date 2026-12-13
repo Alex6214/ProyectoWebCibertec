@@ -68,18 +68,7 @@ const actividadesAdicionales = [
     descripcion: "Recorre en bicicleta de montaña los caminos de tierra de Quebrada Verde, con casco y guía.",
     duracion: "2 horas",
     requisitos: "Mayores de 14 años. Saber manejar bicicleta.",
-  },
-  {
-    // Sección «3. Actividad adicional», 3 de 3 (sin requisitos).
-    id: "actividadAvesLomas",
-    nombre: "Observación de aves y flora en las lomas",
-    destinoId: "destinoLomas",
-    precio: 35,
-    imagen: "/imagenes/aves-lomas-portada.png",
-    alt: "Persona observando con binoculares un ave pequeña posada en una rama al amanecer",
-    descripcion: "Recorrido tranquilo con guía y binoculares para reconocer aves y plantas propias de las lomas costeras.",
-    duracion: "2 horas",
-  },
+  }
 ]
 
 export default actividadesAdicionales
